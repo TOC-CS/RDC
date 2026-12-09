@@ -6,3 +6,7 @@
 
 # Preserve unified diff context lines.
 *.patch -whitespace
+
+# Preserve reviewed Android catalogue bytes when Git converts text on checkout.
+/native-mobile/installers/android-build-5/manifest.json text eol=lf
+/native-mobile/installers/android-build-5/SHA256SUMS text eol=lf
