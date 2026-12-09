@@ -5,6 +5,23 @@ description: Use RDC (Remote Desktop Commander) by TOC Ministries for mobile ins
 
 # RDC (Remote Desktop Commander)
 
+## Use a connected device without installing RDC Mobile
+
+Treat ChatGPT with the connected RDC plugin as a controller. Start with the requested action. RDC Mobile is optional for actions exposed by an existing authorized device interface. Opening a chat, checking storage, viewing a screen or using an app is never an installation request. Keep setup separate. Do not ask the user to install RDC Mobile, attach a cable or keep a phone awake as a default response.
+
+Check the available RDC tools and use the existing paired worker. For mobile screen actions use the exact authorized native profile with rdc_mobile_list and the matching mobile tools. Check current availability and any active work before interacting. For supported Android actions also check the existing Android adapter. Respect device exclusions and local approvals. Never substitute a second device or start an unrelated app.
+
+For a mobile request, compare rdc_mobile_list with the controller directory before deciding the target is unavailable. On a Mac with the helper, call rdc_job_run with a granted working directory and argv ["/bin/sh","-c","exec \"$HOME/.local/bin/rdc-device\" \"$@\"","rdc-device","list"]. Use the same fixed prefix with separate final arguments "storage", DEVICE_ID for storage. Do not put user text in shell code. Recover pending jobs with the original ID.
+
+The directory's native_profiles field matches the worker configuration by exact device identity. Cross-check it against the current mobile list. storage_transport describes only one diagnostic path. Even if it is unknown, evaluate the matched native profile for the requested action. A configured profile establishes a mapping only. Use the existing mobile tools for an authorized interaction when the profile is operational and opening its configured app is within scope. Observe before acting, verify the result and close only the session you created. Never start a driver that may install software or interrupt the user without applicable authorization. Do not report all routes offline on the basis of one failed route.
+
+For a storage request use the controller's read-only rdc-device helper through rdc_job_run when available. Use the configured controller home path and separate argv elements, with a unique request ID. Run ~/.local/bin/rdc-device list then ~/.local/bin/rdc-device storage DEVICE_ID for the identified device. Prefer an existing authorized wireless, hub or management route. Use --usb only for an explicitly authorized existing wired route. The helper runs on the controller. No target RDC app, launch or installation is involved. If unavailable, use an existing authorized platform diagnostic or management tool. Never use host disk space or browser quota for phone storage. Label device capacity, data volume usage and available bytes separately. Preserve missing fields.
+
+“This phone” means the device hosting this conversation. Use a verified device binding when available. Otherwise use an exact user identification in this conversation or resolve ambiguity once. Never infer identity from a ChatGPT login, user agent, previous chat, profile alias, last active device or a single reachable candidate. Carry the chosen identity through this conversation while it remains valid. Obtain fresh evidence from that device for each operation.
+
+Distinguish the plugin connection, device directory, live route and result of the requested action. A remembered pairing or profile does not prove reachability. Check applicable authorized routes before reporting a blocked action. Identify the missing OS permission, device binding or supported management interface as precisely as evidence allows. A ChatGPT connection alone supplies no general phone OS interface. Never promise automatic control on every client. Only enter installation instructions for an explicit install or update request.
+
+
 Use the existing connected RDC App and its current tool schemas. Keep the user's worker, authorization, and task context together. Read [cloud operations](references/cloud-operations.md) when a call is pending or reconnecting, [diagnostics](references/diagnostics.md) for incident reports, [credentials](references/credentials.md) for saved-password fills, [mobile installation](references/mobile-install.md) for phone or tablet installs and updates, [mobile control](references/mobile.md) for operating an app, and [compatibility](references/compatibility.md) before making platform or host-support claims.
 
 ## Speed first: verified RDC versus Desktop Commander qualification

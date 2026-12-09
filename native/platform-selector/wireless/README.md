@@ -22,6 +22,8 @@ rdc-install discover | rdc-install resolve "my Fire Stick"
 
 Multiple transports for one ID count once. Nearby advertisements remain onboarding hints. A match establishes neither pairing nor reachability. Recheck the current route and compatible package before installation. Keep the original operation ID when recovering a pending update.
 
+For direct device actions without target installation, see [Read live storage](../../../docs/DIRECT-DEVICE.md).
+
 ## Build
 
 Run from the repository root with Rust 1.89 or later and Python 3.11 or later. Use the organization's existing build admission and dependency review process. The example installs for one Unix account.

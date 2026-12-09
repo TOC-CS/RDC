@@ -1,5 +1,7 @@
 # RDC (Remote Desktop Commander)
 
+[Use the plugin with an authorized device without installing RDC Mobile on it](docs/DIRECT-DEVICE.md).
+
 <img src="rdc/assets/rdc-logo.png" alt="RDC logo" width="96">
 
 ## December 2026 alpha 14
