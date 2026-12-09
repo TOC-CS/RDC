@@ -5,6 +5,7 @@ WebDriver profile/desktop isolation depends on the owner-configured driver.
 """
 from __future__ import annotations
 import base64
+import copy
 import io
 import json
 import math
@@ -13,13 +14,14 @@ import queue
 import re
 import subprocess
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
 from concurrent.futures import Future
 from .errors import RDCError
-from .mobile import Mobile, _native_tree, _png_dimensions, MAX_XML_BYTES, MESSAGES as MOBILE_MESSAGES
+from .mobile import Mobile, _native_tree, _png_dimensions, MAX_XML_BYTES, MESSAGES as MOBILE_MESSAGES, compact_preview_available
 
 MAX_SESSIONS = 8
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
@@ -99,16 +101,23 @@ POINTER=XY | {'action':{'type':'string','enum':['move','click','wheel']}, 'butto
 def _tools():
     rows=[
       ('browser_start','Create a dedicated browser session. Playwright is headless with a fresh context. WebDriver uses the configured driver and capabilities.',True,{'browser':S,'width':{'type':'integer','minimum':320,'maximum':2560},'height':{'type':'integer','minimum':240,'maximum':1600}},()),
+      ('browser_start_navigate_observe','Start a browser session, navigate once and return fresh page controls in one request. A post-start failure retains its session ID for inspection without retry.',True,{'url':S,'browser':S,'width':{'type':'integer','minimum':320,'maximum':2560},'height':{'type':'integer','minimum':240,'maximum':1600}},('url',)),
       ('browser_list','List active sessions in this daemon.',False,{},()),
       ('browser_observe','Read visible page text and current observation-bound control handles. Refresh before using stale handles.',False,SESSION,('session_id',)),
       ('browser_navigate','Navigate a session. Has worker network access, including local networks.',True,SESSION|{'url':S},('session_id','url')),
+      ('browser_navigate_observe','Navigate once and return a fresh page observation and control handles in the same request. Never retry uncertain navigation.',True,SESSION|{'url':S},('session_id','url')),
       ('browser_click','Click a current observed control once. Uncertain failures are never retried.',True,OBS|{'handle':S},('session_id','observation_id','handle')),
+      ('browser_click_observe','Click one observed control once and return a fresh page observation in the same request. Never retry an uncertain click.',True,OBS|{'handle':S},('session_id','observation_id','handle')),
       ('browser_fill','Fill a current observed editable control once.',True,OBS|{'handle':S,'text':S},('session_id','observation_id','handle','text')),
+      ('browser_fill_observe','Fill one observed editable control once and return a fresh page observation in the same request. Never retry uncertain input.',True,OBS|{'handle':S,'text':S},('session_id','observation_id','handle','text')),
       ('browser_pointer','Control the workspace pointer by CSS viewport coordinates, with a current observation.',True,OBS|POINTER,('session_id','observation_id','x','y')),
       ('browser_keys','Press a supported key or chord in the session; e.g. Enter, Tab, Control+A.',True,OBS|{'keys':S},('session_id','observation_id','keys')),
       ('browser_screenshot','Capture the viewport. Returns bounded base64 image data.',False,SESSION,('session_id',)),
       ('browser_close','Close and discard one browser session.',True,SESSION,('session_id',)),
       ('desktop_status','Report explicit desktop mode and whether input is shared.',False,{},()),
+      ('window_list','List native app windows with short-lived opaque targets. Use the exact task window, never a desktop fallback.',False,{},()),
+      ('window_open','Bind a live preview to one previously listed native window. resize_to_view authorizes resizing that exact app window to the preview pane. Does not activate it.',True,{'target_id':S,'resize_to_view':{'type':'boolean'}},('target_id',)),
+      ('window_close','Forget one native preview binding. Does not close the app or its window.',True,SESSION,('session_id',)),
       ('desktop_screenshot','Capture the explicitly enabled host desktop.',False,{},()),
       ('desktop_pointer','Control the explicitly enabled host desktop cursor in logical input coordinates. Scale screenshot positions by input_scale_x/y from a fresh desktop_screenshot. Shared mode uses the owner cursor.',True,POINTER,('x','y')),
       ('desktop_keys','Press a key or chord on the explicitly enabled desktop.',True,{'keys':S},('keys',)),
@@ -140,7 +149,7 @@ def _validate(schema,args):
         if name not in args: raise RDCError('invalid_arguments',f'Missing argument: {name}')
     for name,value in args.items():
         p=schema['properties'][name]; t=p['type']
-        good = isinstance(value,str) if t=='string' else type(value) is int if t=='integer' else type(value) in (int,float) and math.isfinite(value)
+        good = isinstance(value,str) if t=='string' else type(value) is bool if t=='boolean' else type(value) is int if t=='integer' else type(value) in (int,float) and math.isfinite(value)
         if not good: raise RDCError('invalid_arguments',f'Invalid {name} type')
         if isinstance(value,str) and len(value)>32000: raise RDCError('invalid_arguments',f'{name} exceeds 32000 characters')
         if 'enum' in p and value not in p['enum']: raise RDCError('invalid_arguments',f'Invalid {name}')
@@ -154,7 +163,11 @@ class Adapters:
         self.settings=settings
         self._queue=queue.Queue(); self._thread=None; self._start_lock=threading.Lock()
         self._native_lock=threading.RLock(); self._closed=False
+        self._browser_status_lock=threading.Lock()
+        self._browser_status={**_Browsers(settings).status(),'busy':False,'status_stale':False,'updated_at':time.time()}
         self.mobile=Mobile(settings); self._adb_sensitive=False
+        from .windows import Windows
+        self.windows=Windows(settings)
         self._catalog={t['name']:t for t in [*_tools(),*self.mobile.catalog()]}
     def catalog(self): return list(self._catalog.values())
     def _browser(self,method,*args):
@@ -168,15 +181,39 @@ class Adapters:
         worker=_Browsers(self.settings)
         while True:
             future,method,args=self._queue.get()
-            try: future.set_result(getattr(worker,method)(*args))
-            except RDCError as exc: future.set_exception(exc)
-            except Exception as exc: future.set_exception(_adapter_error(exc))
+            self._publish_browser_status(worker,busy=True)
+            try:
+                result=getattr(worker,method)(*args)
+            except RDCError as exc:
+                self._publish_browser_status(worker,busy=False)
+                future.set_exception(exc)
+            except Exception as exc:
+                self._publish_browser_status(worker,busy=False)
+                future.set_exception(_adapter_error(exc))
+            else:
+                self._publish_browser_status(worker,busy=False)
+                future.set_result(result)
             if method=='close': return
+    def _publish_browser_status(self,worker,busy):
+        with self._browser_status_lock:
+            self._browser_status=copy.deepcopy({**worker.status(),'busy':busy,'status_stale':busy,'updated_at':time.time()})
+    def activity_status(self):
+        # Never join the browser command queue to describe ongoing work.
+        with self._browser_status_lock:
+            browser=copy.deepcopy(self._browser_status)
+        return {'browser':browser,'mobile':self.mobile.status(),'window':self.windows.status(),
+                'desktop':self._desktop_status(),'android':{'configured':bool(self.settings.adb_serial)}}
     def call(self,name,args):
         descriptor=self._catalog.get(name)
         if descriptor is None: raise RDCError('unknown_tool',f'Unknown adapter tool: {name}')
-        _validate(descriptor['inputSchema'],args)
+        # Native mobile calls use their own full JSON Schema validators, including nested inputs.
+        if not name.startswith('rdc_mobile_'):
+            _validate(descriptor['inputSchema'],args)
         if name.startswith('rdc_browser_'): return self._browser('call',name.removeprefix('rdc_browser_'),args)
+        if name.startswith('rdc_window_'):
+            with self._native_lock:
+                if self._closed: raise RDCError('closed','Adapters are closed')
+                return getattr(self.windows,name.removeprefix('rdc_window_'))(**args)
         if name == 'rdc_mobile_list':
             if self._closed: raise RDCError('closed','Adapters are closed')
             return self.mobile.call(name,args)
@@ -192,10 +229,37 @@ class Adapters:
         browser=self._browser('status')
         return {'browser':browser,'desktop':self._desktop_status(),'android':{'configured':bool(self.settings.adb_serial),'serial':self.settings.adb_serial},'mobile':self.mobile.status()}
     def snapshot(self,session_id=None):
-        if isinstance(session_id,str) and session_id.startswith('mobile-'):
+        if isinstance(session_id,str) and session_id.startswith('window-'):
             with self._native_lock:
                 if self._closed: raise RDCError('closed','Adapters are closed')
-                return self.mobile.snapshot(session_id)
+                return self.windows.snapshot(session_id)
+        if session_id in ('desktop','android-adb'):
+            name='rdc_desktop_screenshot' if session_id=='desktop' else 'rdc_android_screenshot'
+            return {**self.call(name,{}),'session_id':session_id}
+        if isinstance(session_id,str) and session_id.startswith('mobile-'):
+            from .mobile_preview_feed import waiting
+            if self._closed: raise RDCError('closed','Adapters are closed')
+            generation = self.mobile._local_preview_generation()
+            local = self.mobile.local_preview_snapshot(session_id)
+            if self._closed: raise RDCError('closed','Adapters are closed')
+            self.mobile._validate_local_preview_delivery(session_id, generation, local is not None)
+            if self._closed: raise RDCError('closed','Adapters are closed')
+            if local is not None:
+                return local
+            if not self._native_lock.acquire(blocking=False):
+                raise waiting()
+            try:
+                if self._closed: raise RDCError('closed','Adapters are closed')
+                delivery = self.mobile._local_preview_feed.idle_delivery(session_id)
+                result = self.mobile.preview_snapshot(session_id,max_edge=1280 if compact_preview_available() else None,
+                                                      _delivery=delivery)
+                if self._closed: raise RDCError('closed','Adapters are closed')
+                self.mobile._validate_local_preview_delivery(
+                    session_id, delivery, result.get('preview_only') is True)
+                if self._closed: raise RDCError('closed','Adapters are closed')
+                return result
+            finally:
+                self._native_lock.release()
         return self._browser('snapshot',session_id)
     def credentials_validate(self,target):
         return self._browser('credentials_validate',target)
@@ -213,8 +277,11 @@ class Adapters:
             future.result();self._thread.join(timeout=5)
     def _desktop_status(self):
         mode=self.settings.desktop_mode
-        return {'mode':mode,'available':mode!='disabled','independent_input':mode=='isolated',
-                'isolation':'Owner must provision a separate desktop/display or VM.' if mode=='isolated' else 'Uses the owner OS cursor.' if mode=='shared' else 'Disabled by owner configuration.'}
+        return {'mode':mode,'available':mode!='disabled','independent_input':False,
+                'background_only':self.settings.background_only,
+                'input_available':mode!='disabled' and not self.settings.background_only,
+                'owner_input_approval_required':mode!='disabled',
+                'isolation':'Isolation is not verified by RDC. Each native input requires owner approval.' if mode=='isolated' else 'Uses the owner OS cursor; each native input requires owner approval.' if mode=='shared' else 'Disabled by owner configuration.'}
     def _desktop(self,action,args):
         if action=='status': return self._desktop_status()
         if self.settings.desktop_mode=='disabled': raise RDCError('adapter_disabled','Native desktop control is disabled. Owner must explicitly configure shared or isolated desktop mode.')
@@ -349,7 +416,7 @@ def _key_parts(keys,desktop=False):
 class _Browsers:
     def __init__(self,settings): self.settings=settings;self.sessions={};self.playwright=None
     def status(self):
-        return {'backend':self.settings.browser_backend,'available':self.settings.browser_backend=='playwright' or bool(self.settings.webdriver_url),
+        return {'backend':self.settings.browser_backend,'available':self.settings.browser_backend=='playwright' or bool(getattr(self.settings,'webdriver_url',None)),
                 'sessions':[self.info(s) for s in self.sessions.values()],
                 'independent_input':self.settings.browser_backend=='playwright','isolation_notice':'Dedicated headless context' if self.settings.browser_backend=='playwright' else 'Driver-controlled browser windows may share or interfere with the owner desktop; provision a VM for isolation.','profile_isolation': 'fresh contexts' if self.settings.browser_backend=='playwright' else 'depends on configured driver',
                 'persistence':'Browser sessions end when the daemon exits.'}
@@ -409,12 +476,38 @@ class _Browsers:
             raise RDCError(code,MESSAGES[code]) from None
     def call(self,action,args):
         if action=='start': return self.start(args)
+        if action=='start_navigate_observe':
+            # Reject unsupported URLs before creating any browser process.
+            url=args['url']
+            scheme=urllib.parse.urlsplit(url).scheme.lower()
+            if scheme not in ('http','https','data','about') or scheme=='about' and url!='about:blank':
+                raise RDCError('invalid_arguments','Browser URL must use http, https, data, or about:blank')
+            # This is one mutation for the cloud journal. Any failure after
+            # startup preserves its exact session ID for readback; no replay.
+            started=self.start({k:args[k] for k in ('browser','width','height') if k in args})
+            session_id=started['session_id']
+            try:
+                self.call('navigate',{'session_id':session_id,'url':url})
+            except Exception:
+                return {'ok':False,'session_id':session_id,'failure_stage':'navigation',
+                        'error_code':'navigation_failed','recover_with':'rdc_browser_list'}
+            try:
+                return {'ok':True,**self.observe(self.sessions[session_id])}
+            except Exception:
+                return {'ok':False,'session_id':session_id,'failure_stage':'observation',
+                        'error_code':'observation_failed','recover_with':'rdc_browser_list'}
         if action=='list': return {'sessions':[self.info(s) for s in self.sessions.values()]}
         s=self.sessions.get(args['session_id'])
         if s is None: raise RDCError('session_not_found','Browser session does not exist in this daemon')
         if action!='close' and s.get('setup_status')=='cleanup_required':
             raise RDCError('webdriver_cleanup_required','This driver session did not finish setup. Close it before starting a replacement.')
         if action=='observe': return self.observe(s)
+        if action in ('navigate_observe','click_observe','fill_observe'):
+            # Execute the existing guarded mutation, then observe on the same
+            # serialized browser-owner thread. A failed observation must never
+            # dispatch the mutation again; the cloud request ID stays authoritative.
+            self.call(action.removesuffix('_observe'), args)
+            return self.observe(s)
         if action=='screenshot': return self.snapshot(s['session_id'])
         if action=='close':
             self.destroy(s);self.sessions.pop(s['session_id']);return {'session_id':s['session_id'],'closed':True}
@@ -422,6 +515,9 @@ class _Browsers:
             url=args['url'];scheme=urllib.parse.urlsplit(url).scheme.lower()
             if scheme not in ('http','https','data','about') or scheme=='about' and url!='about:blank': raise RDCError('invalid_arguments','Browser URL must use http, https, data, or about:blank')
             self.invalidate(s)
+            # Navigation may replace the rendered source before the next pointer
+            # command. A former page's cursor must not linger in the new page.
+            s['cursor']={**s['cursor'],'visible':False}
             if s['backend']=='playwright': s['page'].goto(url,wait_until='domcontentloaded',timeout=30000)
             else: self.wd(s,'POST','/url',{'url':url})
             s['url']=self.url(s); return self.info(s)
@@ -434,7 +530,6 @@ class _Browsers:
         if action=='pointer':
             if args['x']>=s['width'] or args['y']>=s['height']: raise RDCError('invalid_arguments','Pointer outside viewport')
             pointer_action=args.get('action','click')
-            s['cursor']={'x':args['x'],'y':args['y']}
             if pointer_action!='move': self.invalidate(s)
             if s['backend']=='playwright':
                 mouse=s['page'].mouse;mouse.move(args['x'],args['y'])
@@ -449,6 +544,8 @@ class _Browsers:
                         b={'left':0,'middle':1,'right':2}[args.get('button','left')];acts += [{'type':'pointerDown','button':b},{'type':'pointerUp','button':b}]
                     sequence={'type':'pointer','id':'rdc-pointer','parameters':{'pointerType':'mouse'},'actions':acts}
                 self.wd(s,'POST','/actions',{'actions':[sequence]})
+            # Only a successful source-bound pointer action produces a visible marker.
+            s['cursor']={'x':args['x'],'y':args['y'],'visible':True}
         elif action=='keys':
             parts=_key_parts(args['keys']);self.invalidate(s)
             if s['backend']=='playwright': s['page'].keyboard.press(args['keys'])
@@ -467,14 +564,20 @@ class _Browsers:
                     if action=='click':
                         handle.scroll_into_view_if_needed(timeout=10000)
                         box = handle.bounding_box()
-                        if box:
-                            s['cursor']={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}
                         handle.click(timeout=10000)
+                        if box:
+                            s['cursor']={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2,'visible':True}
+                        else:
+                            s['cursor']={**s['cursor'],'visible':False}
                     else: handle.fill(args['text'],timeout=10000)
                 finally:handle.dispose()
             else:
                 path='/element/'+urllib.parse.quote(handle,safe='')
-                if action=='click':self.wd(s,'POST',path+'/click',{})
+                if action=='click':
+                    self.wd(s,'POST',path+'/click',{})
+                    # WebDriver does not return click coordinates. Suppress the
+                    # earlier marker rather than drawing it at a stale position.
+                    s['cursor']={**s['cursor'],'visible':False}
                 else:
                     self.wd(s,'POST',path+'/clear',{})
                     self.wd(s,'POST',path+'/value',{'text':args['text'],'value':list(args['text'])})
@@ -482,10 +585,14 @@ class _Browsers:
     def start(self,args):
         if len(self.sessions)>=MAX_SESSIONS: raise RDCError('session_limit','At most 8 browser sessions may run; close an existing session')
         backend=self.settings.browser_backend
+        if self.settings.background_only and backend=='webdriver':
+            raise RDCError('background_required',
+                'Background-only mode requires the independent Playwright browser. '
+                'WebDriver isolation is not verified; no shared desktop fallback was started.')
         if backend=='disabled': raise RDCError('adapter_disabled','Browser control is disabled by owner configuration')
         browser=args.get('browser') or ('chromium' if backend=='playwright' else (self.settings.webdriver_capabilities or {}).get('browserName',''))
         width,height=args.get('width',1280),args.get('height',800)
-        s={'session_id':str(uuid.uuid4()),'backend':backend,'browser':browser,'url':'about:blank','width':width,'height':height,'observation_id':None,'cursor':{'x':0,'y':0},'handles':{}}
+        s={'session_id':str(uuid.uuid4()),'backend':backend,'browser':browser,'url':'about:blank','width':width,'height':height,'observation_id':None,'cursor':{'x':0,'y':0,'visible':False},'handles':{}}
         if backend=='playwright':
             if browser not in ('chromium','firefox','webkit'): raise RDCError('invalid_arguments','Playwright supports chromium, firefox, webkit. Actual Safari requires owner-configured WebDriver.')
             try:

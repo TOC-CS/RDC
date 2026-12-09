@@ -1,0 +1,234 @@
+--- a/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.h
++++ b/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.h
+@@ -11,6 +11,9 @@
+ #import <WebDriverAgentLib/FBXCElementSnapshotWrapper.h>
+ 
+ NS_ASSUME_NONNULL_BEGIN
++
++/** Exact reported-frame conversion from one already obtained native sample. */
++CGRect FBReportedFrameForNativeFrame(CGRect frame);
+ 
+ @interface XCUIElement (WebDriverAttributes) <FBElement>
+ 
+--- a/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.m
++++ b/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.m
+@@ -28,6 +28,15 @@
+ 
+ #define BROKEN_RECT CGRectMake(-1, -1, 0, 0)
+ 
++CGRect FBReportedFrameForNativeFrame(CGRect frame)
++{
++  // Preserve the exact existing wdFrame conversion, including broken rectangles.
++  return (isinf(frame.size.width) || isinf(frame.size.height)
++          || isinf(frame.origin.x) || isinf(frame.origin.y))
++    ? CGRectIntegral(BROKEN_RECT)
++    : CGRectIntegral(frame);
++}
++
+ @implementation XCUIElement (WebDriverAttributesForwarding)
+ 
+ - (id<FBXCElementSnapshot>)fb_snapshotForAttributeName:(NSString *)name
+@@ -158,14 +167,7 @@
+ 
+ - (CGRect)wdFrame
+ {
+-  CGRect frame = self.frame;
+-  // It is mandatory to replace all Infinity values with numbers to avoid JSON parsing
+-  // exceptions like https://github.com/facebook/WebDriverAgent/issues/639#issuecomment-314421206
+-  // caused by broken element dimensions returned by XCTest
+-  return (isinf(frame.size.width) || isinf(frame.size.height)
+-          || isinf(frame.origin.x) || isinf(frame.origin.y))
+-    ? CGRectIntegral(BROKEN_RECT)
+-    : CGRectIntegral(frame);
++  return FBReportedFrameForNativeFrame(self.frame);
+ }
+ 
+ - (CGRect)wdNativeFrame
+--- a/WebDriverAgentLib/Utilities/FBConfiguration.h
++++ b/WebDriverAgentLib/Utilities/FBConfiguration.h
+@@ -63,6 +63,9 @@
+ /** Private opt-in request-local geometry for the bounded anchored action shape. */
+ @property (atomic, assign) BOOL rdcStableRecordGeometryEnabled;
+ 
++/** Private opt-in: one fresh native frame sample for each validated contact. */
++@property (atomic, assign) BOOL rdcSingleFrameSampleEnabled;
++
+ /*! The shared configuration instance */
+ @property (class, nonatomic, readonly) FBConfiguration *sharedInstance;
+ 
+--- a/WebDriverAgentLib/Utilities/FBConfiguration.m
++++ b/WebDriverAgentLib/Utilities/FBConfiguration.m
+@@ -655,6 +655,7 @@
+   FBRDCResetActionPhaseMetrics();
+   self.rdcCompleteSourceEnabled = NO;
+   self.rdcStableRecordGeometryEnabled = NO;
++  self.rdcSingleFrameSampleEnabled = NO;
+   self.shouldTerminateApp = YES;
+   self.shouldUseCompactResponses = YES;
+   self.elementResponseAttributes = @"type,label";
+--- a/WebDriverAgentLib/Utilities/FBMathUtils.h
++++ b/WebDriverAgentLib/Utilities/FBMathUtils.h
+@@ -78,6 +78,16 @@
+     CGRect * _Nullable reportedFrame,
+     id<FBXCElementSnapshot> _Nullable __autoreleasing * _Nullable snapshot,
+     NSError **error);
++
++/** Same native normalization and snapshot read, using a fresh local frame sample. */
++XCUICoordinate * _Nullable FBCoordinateWithAnchorOffsetCapturingFrameFromSample(
++    XCUIElement *element,
++    CGVector anchorOffset,
++    CGVector pointsOffset,
++    CGRect nativeFrameSample,
++    CGRect * _Nullable reportedFrame,
++    id<FBXCElementSnapshot> _Nullable __autoreleasing * _Nullable snapshot,
++    NSError **error);
+ #endif
+ 
+ /*!
+--- a/WebDriverAgentLib/Utilities/FBMathUtils.m
++++ b/WebDriverAgentLib/Utilities/FBMathUtils.m
+@@ -92,13 +92,16 @@
+     XCUIElement *element,
+     CGVector anchorOffset,
+     CGVector pointsOffset,
++    const CGRect *nativeFrameSample,
+     CGRect *reportedFrame,
+     id<FBXCElementSnapshot> __autoreleasing *snapshot,
+     NSError **error)
+ {
+   // wdFrame matches the coordinate space pointsOffset was measured in; element.frame alone
+   // can already be pre-scaled for a compatibility-mode window mismatch, double-applying it.
+-  CGRect frame = element.wdFrame;
++  CGRect frame = NULL == nativeFrameSample
++    ? element.wdFrame
++    : FBReportedFrameForNativeFrame(*nativeFrameSample);
+   if (CGRectIsEmpty(frame)) {
+     [[[FBErrorBuilder builder]
+       withDescriptionFormat:@"The element '%@' is not visible on the screen and thus is not interactable", element.description]
+@@ -121,7 +124,7 @@
+                                           CGVector pointsOffset,
+                                           NSError **error)
+ {
+-  return FBCoordinateWithAnchorOffsetImpl(element, anchorOffset, pointsOffset, NULL, NULL, error);
++  return FBCoordinateWithAnchorOffsetImpl(element, anchorOffset, pointsOffset, NULL, NULL, NULL, error);
+ }
+ 
+ XCUICoordinate *FBCoordinateWithAnchorOffsetCapturingFrame(
+@@ -133,7 +136,22 @@
+     NSError **error)
+ {
+   return FBCoordinateWithAnchorOffsetImpl(element, anchorOffset, pointsOffset,
+-                                        reportedFrame, snapshot, error);
++                                        NULL, reportedFrame, snapshot, error);
++}
++
++XCUICoordinate *FBCoordinateWithAnchorOffsetCapturingFrameFromSample(
++    XCUIElement *element,
++    CGVector anchorOffset,
++    CGVector pointsOffset,
++    CGRect nativeFrameSample,
++    CGRect *reportedFrame,
++    id<FBXCElementSnapshot> __autoreleasing *snapshot,
++    NSError **error)
++{
++  // Only the bounded stable-record caller supplies a fresh per-contact frame.
++  // Native coordinate construction and snapshot retrieval are unchanged.
++  return FBCoordinateWithAnchorOffsetImpl(element, anchorOffset, pointsOffset,
++                                        &nativeFrameSample, reportedFrame, snapshot, error);
+ }
+ #endif
+ 
+--- a/WebDriverAgentLib/Utilities/FBSettingsHandler.m
++++ b/WebDriverAgentLib/Utilities/FBSettingsHandler.m
+@@ -71,6 +71,15 @@
+       FBConfiguration.sharedInstance.rdcStableRecordGeometryEnabled = [value boolValue];
+       return nil;
+     };
++    map[@"rdcSingleFrameSampleEnabled"] = ^FBCommandStatus *(FBSession *session, id value) {
++      if (![value isKindOfClass:NSNumber.class]
++          || CFGetTypeID((__bridge CFTypeRef)value) != CFBooleanGetTypeID()) {
++        return [FBCommandStatus invalidArgumentErrorWithMessage:
++                @"rdcSingleFrameSampleEnabled must be a boolean" traceback:nil];
++      }
++      FBConfiguration.sharedInstance.rdcSingleFrameSampleEnabled = [value boolValue];
++      return nil;
++    };
+     map[@"rdcCompleteSourceEnabled"] = ^FBCommandStatus *(FBSession *session, id value) {
+       if (![value isKindOfClass:NSNumber.class]
+           || CFGetTypeID((__bridge CFTypeRef)value) != CFBooleanGetTypeID()) {
+@@ -299,6 +308,9 @@
+     };
+     map[@"rdcStableRecordGeometryEnabled"] = ^id(FBSession *session) {
+       return @(FBConfiguration.sharedInstance.rdcStableRecordGeometryEnabled);
++    };
++    map[@"rdcSingleFrameSampleEnabled"] = ^id(FBSession *session) {
++      return @(FBConfiguration.sharedInstance.rdcSingleFrameSampleEnabled);
+     };
+     map[@"rdcCompleteSourceEnabled"] = ^id(FBSession *session) {
+       return @(FBConfiguration.sharedInstance.rdcCompleteSourceEnabled);
+--- a/WebDriverAgentLib/Utilities/FBW3CActionsSynthesizer.m
++++ b/WebDriverAgentLib/Utilities/FBW3CActionsSynthesizer.m
+@@ -181,6 +181,7 @@
+ @property (nonatomic, strong) FBGestureCoordinateContext *coordinateContext;
+ @property (nonatomic, copy) NSString *expectedUID;
+ @property (nonatomic, assign) NSUInteger expectedContacts;
++@property (nonatomic, readonly) BOOL usesSingleFrameSample;
+ - (BOOL)captureInitialContextWithOrientation:(UIInterfaceOrientation)orientation error:(NSError **)error;
+ - (BOOL)captureElement:(XCUIElement *)element
+           nativeFrame:(CGRect)nativeFrame
+@@ -192,6 +193,7 @@
+ 
+ @implementation FBRDCStableRecordGeometry {
+   BOOL _contextCaptured;
++  BOOL _usesSingleFrameSample;
+   BOOL _enforceCustomSnapshots;
+   NSNumber *_selectedDisplay;
+   long long _displayID;
+@@ -224,8 +226,14 @@
+   _orientation = orientation;
+   _selectedDisplay = [FBConfiguration.sharedInstance.currentDisplayId copy];
+   _enforceCustomSnapshots = FBConfiguration.sharedInstance.enforceCustomSnapshots;
++  _usesSingleFrameSample = FBConfiguration.sharedInstance.rdcSingleFrameSampleEnabled;
+   _contextCaptured = YES;
+   return YES;
++}
++
++- (BOOL)usesSingleFrameSample
++{
++  return _usesSingleFrameSample;
+ }
+ 
+ - (BOOL)captureElement:(XCUIElement *)element
+@@ -266,7 +274,9 @@
+   // Keep native and reported representations distinct. They may legitimately
+   // differ in compatibility mode; each must remain equal to its own initial value.
+   CGRect nativeFrame = _element.frame;
+-  CGRect reportedFrame = _element.wdFrame;
++  CGRect reportedFrame = _usesSingleFrameSample
++    ? FBReportedFrameForNativeFrame(nativeFrame)
++    : _element.wdFrame;
+   id<FBXCElementSnapshot> snapshot = (id<FBXCElementSnapshot>)_element.lastSnapshot;
+   if (nil == snapshot || ![self.expectedUID isEqualToString:
+                            [FBXCElementSnapshotWrapper wdUIDWithSnapshot:snapshot]]
+@@ -279,6 +289,7 @@
+   FBConfiguration *configuration = FBConfiguration.sharedInstance;
+   NSNumber *selectedDisplay = configuration.currentDisplayId;
+   if (!configuration.rdcStableRecordGeometryEnabled
++      || configuration.rdcSingleFrameSampleEnabled != _usesSingleFrameSample
+       || configuration.enforceCustomSnapshots != _enforceCustomSnapshots
+       || !((_selectedDisplay == nil && selectedDisplay == nil)
+            || [_selectedDisplay isEqual:selectedDisplay])) {
+@@ -504,8 +515,11 @@
+   if (nil != self.rdcStableRecord) {
+     CGRect reportedFrame;
+     id<FBXCElementSnapshot> snapshot = nil;
+-    XCUICoordinate *coordinate = FBCoordinateWithAnchorOffsetCapturingFrame(
+-      element, CGVectorMake(0.5, 0.5), offset, &reportedFrame, &snapshot, error);
++    XCUICoordinate *coordinate = self.rdcStableRecord.usesSingleFrameSample
++      ? FBCoordinateWithAnchorOffsetCapturingFrameFromSample(
++          element, CGVectorMake(0.5, 0.5), offset, nativeFrame, &reportedFrame, &snapshot, error)
++      : FBCoordinateWithAnchorOffsetCapturingFrame(
++          element, CGVectorMake(0.5, 0.5), offset, &reportedFrame, &snapshot, error);
+     if (nil == coordinate || ![self.rdcStableRecord captureElement:element
+                                                        nativeFrame:nativeFrame
+                                                      reportedFrame:reportedFrame

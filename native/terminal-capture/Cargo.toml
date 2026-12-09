@@ -1,0 +1,12 @@
+[package]
+name = "rdc-terminal-capture"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[lib]
+crate-type = ["rlib"]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rdc-macos-exit = { path = "macos-exit" }

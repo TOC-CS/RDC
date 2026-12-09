@@ -15,7 +15,7 @@ from mcp import types
 from rdc.relay import (
     Gateway, Journal, Operation, RelayConfig, RelayError, RelayMissingOperation, RelayPermanentError,
     RelayPump, RelayTransientError, error_result, validate_gateway_url,
-    validate_worker_url, run_relay, _worker_session,
+    validate_worker_url, run_relay, _worker_session, _idle_poll_sleep,
 )
 
 
@@ -56,6 +56,228 @@ class FakeGateway:
     async def poll(self, claim=True):
         self.polls.append(claim)
         return None, .25
+
+
+class HostedWaitTests(unittest.TestCase):
+    def exercise(self, schema, args, name='rdc_job_run'):
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Journal(Path(tmp) / 'relay.sqlite3', 'test')
+            try:
+                worker = FakeWorker()
+                pump = RelayPump(config(), journal, FakeGateway(), worker, {name:schema})
+                op = operation(name=name, arguments=args)
+                async def run():
+                    await pump.handle(op)
+                    await pump.handle(op)
+                    await pump.flush()
+                anyio.run(run)
+                self.assertEqual(op.request['arguments'], args)
+                self.assertEqual(len(worker.calls), 1)
+                return worker.calls[0][1]
+            finally:
+                journal.close()
+
+    def test_shared_relay_caps_observation_without_changing_execution(self):
+        schema = {'type':'object', 'properties':{'wait_ms':{'type':'integer','minimum':0,'maximum':3000}}}
+        args = {'idempotency_key':'stable-job','timeout':97,'output_limit':1234}
+        self.assertEqual(self.exercise(schema, args), dict(args, wait_ms=200))
+        for wait in (0, 1, 199, 200, 201, 1500, 2500, 3000):
+            explicit = dict(args, wait_ms=wait)
+            self.assertEqual(self.exercise(schema, explicit), dict(args, wait_ms=min(wait,200)))
+        self.assertEqual(self.exercise(schema, args, 'rdc_fixture_write'), args)
+
+    def test_preserve_other_catalog_contracts(self):
+        for schema in ({'type':'object'}, {'properties':{'wait_ms':{'default':100}}},
+                       {'properties':{'wait_ms':{'minimum':500}}}):
+            self.assertEqual(self.exercise(schema, {}), {})
+
+
+    def test_respect_catalog_constraints_and_explicit_default(self):
+        constrained = {'properties':{'wait_ms':{'type':'integer','minimum':500}}}
+        declared = {'properties':{'wait_ms':{'type':'integer','default':50}}}
+        self.assertEqual(self.exercise(constrained, {'wait_ms':800}), {'wait_ms':800})
+        self.assertEqual(self.exercise(declared, {}), {})
+        long_default = {'properties':{'wait_ms':{'type':'integer','default':1500}}}
+        self.assertEqual(self.exercise(long_default, {}), {'wait_ms':200})
+        self.assertEqual(self.exercise(declared, {'wait_ms':900}), {'wait_ms':200})
+        self.assertEqual(self.exercise(declared, {'wait_ms':900}, 'rdc_fixture_write'), {'wait_ms':900})
+
+
+class RelayObservationTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.journal = Journal(Path(self.directory.name) / 'relay.sqlite3', 'observer-test')
+        self.catalog = CATALOG | {'rdc_preview_activity': {
+            'type': 'object', 'properties': {}, 'additionalProperties': False}}
+
+    def tearDown(self):
+        self.journal.close()
+        self.directory.cleanup()
+
+    def test_activity_is_claimed_and_delivered_before_blocked_primary_finishes(self):
+        async def run():
+            started, release, observed = anyio.Event(), anyio.Event(), anyio.Event()
+            primary = operation('primary-blocked')
+            activity = operation('activity-live', {}, name='rdc_preview_activity')
+            calls = []
+            class Worker:
+                async def call_tool(inner, name, arguments, **kwargs):
+                    calls.append(name)
+                    if name == 'rdc_fixture_write':
+                        started.set()
+                        await release.wait()
+                    return types.CallToolResult(content=[], structured_content={'ok': True, 'source': name})
+            class GatewayFixture(FakeGateway):
+                supports_activity_observer = True
+                async def poll(inner, claim=True, observation_only=False):
+                    self.assertTrue(claim)
+                    self.assertTrue(observation_only)
+                    return (activity if not inner.polls else None), .25
+                async def submit(inner, op, result_json):
+                    inner.polls.append(True)
+                    await super().submit(op, result_json)
+                    if op.operation_id == activity.operation_id:
+                        observed.set()
+            gateway = GatewayFixture(failures=1)
+            pump = RelayPump(config(), self.journal, gateway, Worker(), self.catalog)
+            with patch('rdc.relay.OBSERVER_POLL_SECONDS', .01, create=True):
+                async with anyio.create_task_group() as tasks:
+                    tasks.start_soon(pump.handle, primary)
+                    await started.wait()
+                    with anyio.fail_after(1):
+                        await observed.wait()
+                    self.assertEqual(self.journal.get(primary.operation_id)['state'], 'executing')
+                    self.assertEqual(self.journal.get(activity.operation_id)['state'], 'delivered')
+                    self.assertEqual(calls, ['rdc_fixture_write', 'rdc_preview_activity'])
+                    self.assertEqual(gateway.results[0], gateway.results[1])
+                    release.set()
+            await pump.flush()
+            self.assertFalse(pump.worker_lost)
+            self.assertEqual(self.journal.get(primary.operation_id)['state'], 'delivered')
+        anyio.run(run)
+
+    def test_observer_rejects_mutation_before_touching_existing_primary_identity(self):
+        primary = operation('same-primary')
+        self.journal.remember(primary)
+        self.journal.mark_executing(primary.operation_id)
+        worker, gateway = FakeWorker(), FakeGateway()
+        pump = RelayPump(config(), self.journal, gateway, worker, self.catalog)
+        async def run():
+            with self.assertRaises(RelayPermanentError):
+                await pump.observe(primary)
+        anyio.run(run)
+        self.assertEqual(worker.calls, [])
+        self.assertEqual(self.journal.get(primary.operation_id)['state'], 'executing')
+        self.assertIsNone(self.journal.get(primary.operation_id)['result_json'])
+
+    def test_observer_failure_does_not_mark_primary_worker_lost_or_replay(self):
+        worker, gateway = FakeWorker(error=RuntimeError('private details')), FakeGateway()
+        pump = RelayPump(config(), self.journal, gateway, worker, self.catalog)
+        activity = operation('activity-error', {}, name='rdc_preview_activity')
+        async def run():
+            await pump.observe(activity)
+            await pump.observe(activity)
+        anyio.run(run)
+        self.assertFalse(pump.worker_lost)
+        self.assertEqual(worker.calls, [('rdc_preview_activity', {})])
+        self.assertEqual(gateway.results[0], gateway.results[1])
+        self.assertNotIn('private details', gateway.results[0][1])
+        self.assertEqual(json.loads(gateway.results[0][1])['structuredContent']['error']['code'], 'outcome_unknown')
+
+    def test_primary_completion_cancels_observer_into_retained_terminal_result(self):
+        async def run():
+            started, observer_started, release = anyio.Event(), anyio.Event(), anyio.Event()
+            primary = operation('primary-finishes')
+            activity = operation('activity-cancelled', {}, name='rdc_preview_activity')
+            calls = []
+            class Worker:
+                async def call_tool(inner, name, arguments, **kwargs):
+                    calls.append(name)
+                    if name == 'rdc_fixture_write':
+                        started.set()
+                        await release.wait()
+                        return types.CallToolResult(content=[], structured_content={'ok': True, 'value': 'actual primary result'})
+                    observer_started.set()
+                    await anyio.sleep_forever()
+            class GatewayFixture(FakeGateway):
+                supports_activity_observer = True
+                async def poll(inner, claim=True, observation_only=False):
+                    self.assertTrue(observation_only)
+                    return activity, .25
+            gateway = GatewayFixture()
+            pump = RelayPump(config(), self.journal, gateway, Worker(), self.catalog)
+            with patch('rdc.relay.OBSERVER_POLL_SECONDS', .01, create=True):
+                async with anyio.create_task_group() as tasks:
+                    tasks.start_soon(pump.handle, primary)
+                    await started.wait()
+                    with anyio.fail_after(1):
+                        await observer_started.wait()
+                    release.set()
+            self.assertEqual(self.journal.get(activity.operation_id)['state'], 'ready')
+            await pump.flush()
+            await pump.observe(activity)
+            self.assertFalse(pump.worker_lost)
+            self.assertEqual(calls, ['rdc_fixture_write', 'rdc_preview_activity'])
+            primary_result = json.loads(next(value for identifier, value in gateway.results if identifier == primary.operation_id))
+            self.assertEqual(primary_result['structuredContent']['value'], 'actual primary result')
+            observed_result = json.loads(next(value for identifier, value in gateway.results if identifier == activity.operation_id))
+            self.assertEqual(observed_result['structuredContent']['error']['code'], 'observation_interrupted')
+        anyio.run(run)
+
+    def test_observer_retains_schema_deadline_and_local_allowlist(self):
+        worker, gateway = FakeWorker(), FakeGateway()
+        pump = RelayPump(config(), self.journal, gateway, worker, self.catalog)
+        cases = [operation('activity-schema', {'unexpected': True}, name='rdc_preview_activity'),
+                 operation('activity-expired', {}, name='rdc_preview_activity', remaining=-1)]
+        async def run():
+            for op in cases:
+                await pump.observe(op)
+            restricted = RelayPump(config(allowed_tools=('rdc_fixture_write',)), self.journal, gateway, worker, self.catalog)
+            await restricted.observe(operation('activity-forbidden', {}, name='rdc_preview_activity'))
+        anyio.run(run)
+        self.assertEqual(worker.calls, [])
+        codes = [json.loads(result)['structuredContent']['error']['code'] for _, result in gateway.results]
+        self.assertEqual(codes, ['invalid_arguments', 'operation_expired', 'tool_forbidden'])
+
+    def test_gateway_requires_observer_advertisement_before_sending_a_claim(self):
+        requests = []
+        def respond(request):
+            requests.append(json.loads(request.content))
+            return httpx2.Response(200, json={'ok': True, 'device_id': 'device-test',
+                'server_time_ms': int(time.time()*1000), 'operation': None})
+        async def run():
+            async with httpx2.AsyncClient(transport=httpx2.MockTransport(respond)) as client:
+                gateway = Gateway(config(), client)
+                await gateway.poll(claim=False)
+                self.assertFalse(gateway.supports_activity_observer)
+                with self.assertRaises(RelayPermanentError):
+                    await gateway.poll(observation_only=True)
+        anyio.run(run)
+        self.assertEqual(len(requests), 1)
+        self.assertFalse(requests[0]['claim'])
+        self.assertNotIn('observation_only', requests[0])
+
+    def test_gateway_observer_claim_requires_explicit_activity_only_confirmation(self):
+        requests = []
+        def respond(request):
+            payload = json.loads(request.content)
+            requests.append(payload)
+            return httpx2.Response(200, json={'ok': True, 'device_id': 'device-test',
+                'server_time_ms': int(time.time()*1000), 'operation': None,
+                'observation_tools': ['rdc_preview_activity'],
+                'observation_only': payload.get('observation_only') is True and len(requests) == 2})
+        async def run():
+            async with httpx2.AsyncClient(transport=httpx2.MockTransport(respond)) as client:
+                gateway = Gateway(config(), client)
+                await gateway.poll(claim=False)
+                self.assertTrue(gateway.supports_activity_observer)
+                await gateway.poll(observation_only=True)
+                with self.assertRaises(RelayPermanentError):
+                    await gateway.poll(observation_only=True)
+        anyio.run(run)
+        self.assertEqual(len(requests), 3)
+        self.assertTrue(requests[1]['claim'])
+        self.assertTrue(requests[1]['observation_only'])
 
 
 class RelayDurabilityTests(unittest.TestCase):
@@ -369,7 +591,7 @@ class RelayBoundaryTests(unittest.TestCase):
 
 
 class RelayTransportTests(unittest.TestCase):
-    def test_idle_poll_backoff_reduces_call_rate_and_resets_immediately_on_work(self):
+    def test_idle_poll_backoff_credits_long_poll_time_and_resets_on_work(self):
         """Run the real loop and journal with a virtual wait boundary, not real delays."""
         with tempfile.TemporaryDirectory() as directory:
             state = Path(directory) / 'state'; state.mkdir(mode=0o700)
@@ -389,16 +611,19 @@ class RelayTransportTests(unittest.TestCase):
 
             async def run():
                 stop = anyio.Event()
-                replies = [(None, .25)] * 8 + [(operation('wake-one'), .25),
-                    (None, .25), (None, 1.5), (operation('wake-two'), .25), (None, .25)]
+                replies = [(None, .25, 0)] * 8 + [(None, .25, 10), (None, 1.5, 10),
+                    (operation('wake-one'), .25, 0), (None, .25, 0), (None, 1.5, 0),
+                    (operation('wake-two'), .25, 0), (None, .25, 0)]
                 class GatewayFixture(FakeGateway):
                     async def poll(self, claim=True):
+                        nonlocal virtual_time
                         if not claim:
                             return None, .25
                         poll_times.append(virtual_time)
-                        reply = replies.pop(0)
+                        work, minimum_delay, elapsed = replies.pop(0)
+                        virtual_time += elapsed
                         if not replies: stop.set()
-                        return reply
+                        return work, minimum_delay
                 gateway = GatewayFixture()
 
                 async def clocked_sleep(seconds):
@@ -410,15 +635,33 @@ class RelayTransportTests(unittest.TestCase):
 
                 with patch('rdc.relay.Gateway', return_value=gateway), \
                      patch('rdc.relay._worker_session', worker_session), \
-                     patch('rdc.relay.anyio.sleep', clocked_sleep):
+                     patch('rdc.relay.anyio.sleep', clocked_sleep), \
+                     patch('rdc.relay.time', wraps=time) as relay_clock:
+                    relay_clock.monotonic.side_effect = lambda: virtual_time
                     await run_relay(cfg, state, stop_event=stop)
 
             anyio.run(run)
             self.assertEqual(scheduled_waits[:8], [.25, .5, 1, 2, 4, 5, 5, 5])
             self.assertGreaterEqual(poll_times[8], 22, 'Eight idle polls must not remain a four-per-second loop')
-            self.assertEqual(poll_times[9], poll_times[8], 'After work, the next claim must have no idle delay')
-            self.assertEqual(scheduled_waits[8:], [.25, 1.5, .25], 'Activity resets local delay while preserving the server minimum')
+            self.assertEqual(poll_times[9] - poll_times[8], 10,
+                'A ten-second gateway wait must not incur an extra quarter second')
+            self.assertEqual(poll_times[10] - poll_times[9], 10,
+                'Repeated long-poll completions must immediately re-arm the next claim')
+            self.assertEqual(poll_times[11], poll_times[10], 'After work, the next claim must have no idle delay')
+            self.assertEqual(scheduled_waits[8:], [.25, 1.5, .25],
+                'Immediate empty replies still back off, but genuine long polls introduce no extra gap')
             self.assertEqual(worker.calls, [('rdc_fixture_write', {'text': 'hello'})] * 2)
+
+
+    def test_p0_long_poll_credits_wait_without_extra_250ms_gap(self):
+        # A server that held the connection for >= poll_after_ms has already
+        # throttled the loop. Another 250ms of local sleep delays the very
+        # next queue claim, even with a healthy worker.
+        self.assertEqual(_idle_poll_sleep(.25, .25, 10), 0)
+        self.assertEqual(_idle_poll_sleep(.25, 5, 10), 0)
+        self.assertEqual(_idle_poll_sleep(.25, 5, .15), 4.85)
+        self.assertEqual(_idle_poll_sleep(.25, 1, .01), .99)
+        self.assertEqual(_idle_poll_sleep(.25, 1, 0), 1)
 
     def test_legacy_session_delete_has_a_finite_socket_read_deadline(self):
         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

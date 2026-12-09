@@ -1,0 +1,22 @@
+{
+  "wda/WebDriverAgentLib/Commands/FBScreenshotCommands.m": {
+    "before_sha256": "8c1835c1ba2027832e3427d8d8ca861463460dcf544e85b321294168c1c26f87",
+    "after_sha256": "fbae37c922e52fa34720823909a97e582ac72e544188615988933e2612021006"
+  },
+  "appium/lib/commands/proxy-helper.ts": {
+    "before_sha256": "bf7735fd63b1ab53f056b7661422d4600d3fa99ca5255db9611747f9fb3c2e27",
+    "after_sha256": "838a739b6994cc157ea924edcef2c53fdb271312a9eca4d2d4d68c4745a5d11c"
+  },
+  "appium/lib/execute-method-map.ts": {
+    "before_sha256": "7aa0a8ed81c2dd17fa46906efe6070d372cd9d3e205842fa34125efe403879a7",
+    "after_sha256": "1c88e9ab682f9bab76b050a803a187e513df5a33f6199da5c158c83de63baa22"
+  },
+  "appium/lib/driver.ts": {
+    "before_sha256": "267ef75f4ae4a4e6249dbf3369ad564bbe4e36a7e508e7539cd1c81edb7d8b2e",
+    "after_sha256": "b9510861468b765432e28b2c31cf8c32afc5b489f690ae50767b993ebbaad939"
+  },
+  "appium/lib/commands/rdc-native-jpeg-feedback.ts": {
+    "before_sha256": null,
+    "after_sha256": "2dc100ee1903f2b2622e8b6501a1bb87b37c583525b57040fce3119a437599a6"
+  }
+}

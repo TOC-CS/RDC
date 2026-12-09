@@ -95,7 +95,7 @@ class SharedWorkerContracts(unittest.TestCase):
 
     def parameters(self, state, url, *extra):
         return StdioServerParameters(command=sys.executable,
-            args=['-m', 'rdc', 'connect', '--state-dir', str(state), '--url', url + '/mcp', *extra])
+            args=['-B', '-m', 'rdc', 'connect', '--state-dir', str(state), '--url', url + '/mcp', *extra])
 
     def test_stdio_browser_actions_share_owner_preview_and_outlive_disconnect(self):
         engine = BrowserWorkerFixture()
@@ -256,6 +256,9 @@ class SharedWorkerContracts(unittest.TestCase):
             return types.ListToolsResult(tools=[types.Tool.model_validate(item) for item in engine.catalog()])
 
         async def call_tool(context, params):
+            if params.arguments.get('action') == 'offline':
+                raise MCPError(code=-32000, message='RDC request unavailable',
+                               data={'code': 'device_offline'})
             if params.arguments.get('action') == 'reject':
                 raise MCPError(code=-32602, message='Fixture action rejected', data={'field': 'action'})
             value = engine.call(params.name, params.arguments)
@@ -272,6 +275,9 @@ class SharedWorkerContracts(unittest.TestCase):
                             await session.call_tool('rdc_browser', {'action': 'reject'})
                         self.assertEqual(rejected.exception.code, -32602)
                         self.assertEqual(rejected.exception.data, {'field': 'action'})
+                        with self.assertRaises(MCPError) as offline:
+                            await session.call_tool('rdc_browser', {'action': 'offline'})
+                        self.assertEqual(offline.exception.data, {'code': 'device_offline'})
                         opened = await session.call_tool('rdc_browser', {'action': 'open'})
                         self.assertEqual(opened.structured_content['text'], 'initial page')
                         self.assertEqual(len((await session.list_tools()).tools), 1)

@@ -13,3 +13,16 @@ test-results/
 .tmp/
 node_modules/
 
+
+/native/owner-status/target/
+
+native-mobile/ios/*.xcodeproj/
+native-mobile/ios/generated/
+native-mobile/ios/DerivedData/
+*.jks
+*.keystore
+*.mobileprovision
+*.p12
+
+**/target/
+dist-connect/

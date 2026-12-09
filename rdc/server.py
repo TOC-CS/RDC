@@ -1,4 +1,4 @@
-"""Official MCP SDK transports and the authenticated local owner dashboard.
+"""Official MCP SDK transports and the authenticated local owner API.
 
 HTTP bearer mode is intended for direct clients and an authenticated gateway.
 It does not implement the OAuth onboarding required by ChatGPT's public web UI.
@@ -9,6 +9,7 @@ import base64
 import binascii
 from contextlib import asynccontextmanager
 import hmac
+from ipaddress import ip_address
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -21,14 +22,14 @@ from mcp.server.transport_security import TransportSecuritySettings
 from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
-from starlette.routing import Mount, Route
-from starlette.staticfiles import StaticFiles
+from starlette.routing import Route
 
 MAX_BODY_BYTES = 1_048_576
 
 
 def create_mcp_server(engine) -> Server:
     """Expose only the engine's agent catalog; owner decisions stay off MCP."""
+    from . import __version__
     from .preview import UI_EXTENSION, list_resources, read_resource
     async def list_tools(context, params):
         descriptors = await anyio.to_thread.run_sync(engine.catalog)
@@ -54,8 +55,8 @@ def create_mcp_server(engine) -> Server:
     def input_schema(name):
         return next((item['inputSchema'] for item in engine.catalog() if item['name'] == name), None)
 
-    server = Server('rdc', version='0.1.0a2', title='RDC',
-                  instructions='RDC agent tools operate within owner grants. Use rdc_preview_open for an embedded live view in compatible AI hosts. Closing the view leaves the worker running. Pending approvals are resolved in owner administration.',
+    server = Server('rdc', version=__version__, title='RDC',
+                  instructions='RDC agent tools operate within owner grants. Pass the current task session_id to rdc_preview_open for a live view of that source in compatible AI hosts. Closing the view leaves the worker running. Pending approvals are resolved through the local owner command.',
                   on_list_tools=list_tools, on_call_tool=call_tool,
                   get_tool_input_schema=input_schema,
                   on_list_resources=list_resources, on_read_resource=read_resource)
@@ -193,7 +194,27 @@ def create_app(engine, agent_token: str, owner_token: str):
 
     async def api(request: Request):
         try:
-            if request.url.path == '/api/status':
+            if request.url.path in ('/api/native-control', '/api/native-control/authorize',
+                                     '/api/native-control/revoke'):
+                # The existing Boundary has already required the distinct owner
+                # bearer. The native consent endpoint is also local-client only.
+                try:
+                    local = request.client is not None and ip_address(request.client.host).is_loopback
+                except ValueError:
+                    local = False
+                if not local or 'origin' in request.headers:
+                    return JSONResponse({'error': 'local owner command required'}, status_code=403)
+                if request.url.path == '/api/native-control':
+                    result = {'ok': True, 'native_control_session':
+                              await anyio.to_thread.run_sync(engine.native_control_status)}
+                elif request.url.path.endswith('/authorize'):
+                    value = await body(request, ('duration_minutes',))
+                    result = await anyio.to_thread.run_sync(
+                        engine.authorize_native_control, value['duration_minutes'])
+                else:
+                    await body(request, ())
+                    result = await anyio.to_thread.run_sync(engine.revoke_native_control)
+            elif request.url.path == '/api/status':
                 result = await anyio.to_thread.run_sync(engine.status)
             elif request.url.path == '/api/credentials':
                 result = {'ok': True, **await anyio.to_thread.run_sync(engine.credentials.owner_snapshot)}
@@ -254,7 +275,15 @@ def create_app(engine, agent_token: str, owner_token: str):
                 return JSONResponse({'ok': False, 'error': {'code': exc.code, 'message': exc.message}}, status_code=400)
             raise
 
-    routes = [Route('/api/status', api), Route('/api/call', api, methods=['POST']),
+    async def retired_dashboard(_request):
+        return JSONResponse({'error': 'legacy_dashboard_retired',
+                             'message': 'Use the local RDC owner commands native-control and owner-review.'}, status_code=410)
+
+    routes = [Route('/', retired_dashboard, methods=['GET']),
+              Route('/api/native-control', api, methods=['GET']),
+              Route('/api/native-control/authorize', api, methods=['POST']),
+              Route('/api/native-control/revoke', api, methods=['POST']),
+              Route('/api/status', api), Route('/api/call', api, methods=['POST']),
               Route('/api/credentials', api),
               Route('/api/credentials/enroll', api, methods=['POST']),
               Route('/api/credentials/remove', api, methods=['POST']),
@@ -264,8 +293,5 @@ def create_app(engine, agent_token: str, owner_token: str):
               Route('/api/preview', api), Route('/api/jobs/{job_id}/output', api)]
     # Reuse the official SDK's exact /mcp route without an extra path prefix.
     routes.extend(mcp_app.routes)
-    web = Path(__file__).parent / 'web'
-    if web.is_dir():
-        routes.append(Mount('/', StaticFiles(directory=web, html=True), name='dashboard'))
     app = Starlette(routes=routes, lifespan=lifespan)
     return Boundary(app, agent_token, owner_token, origins)

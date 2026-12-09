@@ -1,0 +1,246 @@
+--- a/wda/WebDriverAgentLib/Commands/FBScreenshotCommands.m
++++ b/wda/WebDriverAgentLib/Commands/FBScreenshotCommands.m
+@@ -9,6 +9,17 @@
+ #import "FBScreenshotCommands.h"
+ 
+ #import "XCUIDevice+FBHelpers.h"
++#import "FBRouteRequest.h"
++#import "FBSession.h"
++#import "FBScreen.h"
++#import "FBScreenshot.h"
++#import "FBXCAXClientProxy.h"
++#import "FBXCAccessibilityElement.h"
++#import "XCUIApplication.h"
++#import "XCUIScreen.h"
++#import <CommonCrypto/CommonDigest.h>
++#import <math.h>
++@import UniformTypeIdentifiers;
+ 
+ @implementation FBScreenshotCommands
+ 
+@@ -18,6 +29,7 @@
+ {
+   return
+   @[
++    [[FBRoute POST:@"/rdc/nativeJPEGFeedback"] respondWithTarget:self action:@selector(handleRdcNativeJPEGFeedback:)],
+     [[FBRoute GET:@"/screenshot"].withoutSession.standalone respondWithTarget:self action:@selector(handleGetScreenshot:)],
+     [[FBRoute GET:@"/screenshot"].standalone respondWithTarget:self action:@selector(handleGetScreenshot:)],
+   ];
+@@ -25,6 +37,95 @@
+ 
+ 
+ #pragma mark - Commands
++
++
++// Private candidate: exact native session and foreground before AND after
++// the single standard XCTest capture. No native event playback or input.
++static BOOL RDCJPEGValidSpec(id value)
++{
++  if (![value isKindOfClass:NSDictionary.class]) return NO;
++  NSDictionary *spec = value;
++  NSSet *keys = [NSSet setWithArray:@[@"schema", @"request_id", @"expected_bundle_id", @"expected_pid"]];
++  if (![[NSSet setWithArray:spec.allKeys] isEqualToSet:keys]) return NO;
++  id schema = spec[@"schema"];
++  id pid = spec[@"expected_pid"];
++  if (![schema isKindOfClass:NSNumber.class] || CFGetTypeID((__bridge CFTypeRef)schema)==CFBooleanGetTypeID()
++      || ![schema isEqualToNumber:@1] || ![pid isKindOfClass:NSNumber.class]
++      || CFGetTypeID((__bridge CFTypeRef)pid)==CFBooleanGetTypeID()
++      || !isfinite([pid doubleValue]) || [pid doubleValue] != floor([pid doubleValue])
++      || [pid doubleValue]<1 || [pid doubleValue]>2147483647) return NO;
++  id requestID = spec[@"request_id"];
++  id bundle = spec[@"expected_bundle_id"];
++  if (![requestID isKindOfClass:NSString.class] || ![bundle isKindOfClass:NSString.class]) return NO;
++  NSUUID *uuid = [[NSUUID alloc] initWithUUIDString:requestID];
++  return nil != uuid && [[uuid.UUIDString lowercaseString] isEqualToString:requestID]
++      && [bundle length]<=255
++      && [bundle rangeOfString:@"\\A[A-Za-z][A-Za-z0-9-]*(?:\\.[A-Za-z0-9-]+)+\\z"
++                       options:NSRegularExpressionSearch].location != NSNotFound;
++}
++
++static id<FBXCAccessibilityElement> RDCJPEGForeground(FBSession *session, NSDictionary *spec)
++{
++  if (nil==session || FBSession.activeSession!=session) return nil;
++  NSArray *roots = [FBXCAXClientProxy.sharedClient activeApplications];
++  if (![roots isKindOfClass:NSArray.class] || roots.count!=1) return nil;
++  id<FBXCAccessibilityElement> root = roots.firstObject;
++  if (![root respondsToSelector:@selector(processIdentifier)]
++      || root.processIdentifier != [spec[@"expected_pid"] intValue]) return nil;
++  XCUIApplication *application = [FBXCAXClientProxy.sharedClient
++      monitoredApplicationWithProcessIdentifier:root.processIdentifier];
++  if (nil==application || ![application.bundleID isEqualToString:spec[@"expected_bundle_id"]]
++      || application.state!=XCUIApplicationStateRunningForeground) return nil;
++  return root;
++}
++
+++ (id<FBResponsePayload>)handleRdcNativeJPEGFeedback:(FBRouteRequest *)request
++{
++  @try {
++    NSDictionary *spec = request.arguments;
++    if (!RDCJPEGValidSpec(spec)) {
++      return FBResponseWithStatus([FBCommandStatus invalidArgumentErrorWithMessage:@"Invalid native JPEG feedback specification" traceback:nil]);
++    }
++    FBSession *session = request.session;
++    id<FBXCAccessibilityElement> before = RDCJPEGForeground(session, spec);
++    NSError *error = nil;
++    XCUIScreen *screen = [FBScreen currentScreenWithError:&error];
++    const long long primary = [FBScreen displayID];
++    if (nil==before || nil==screen || nil!=error || screen.displayID!=primary) {
++      return FBResponseWithUnknownErrorFormat(@"Native JPEG scope unavailable");
++    }
++
++    // The stock screenshot path re-encodes this native capture to PNG.
++    // Return original JPEG bytes only to the exact local trusted adapter;
++    // Core still checks both complete hierarchies and re-encodes redacted metadata.
++    NSData *data = [FBScreenshot takeInOriginalResolutionWithScreenID:primary
++                                                  compressionQuality:0.8
++                                                                 uti:UTTypeJPEG
++                                                             timeout:8.0
++                                                               error:&error];
++    id<FBXCAccessibilityElement> after = RDCJPEGForeground(session, spec);
++    NSError *screenError = nil;
++    XCUIScreen *finalScreen = [FBScreen currentScreenWithError:&screenError];
++    if (nil==data || nil!=error || nil==after || !FBIsAXElementEqualToOther(before,after)
++        || nil==finalScreen || nil!=screenError || finalScreen.displayID!=primary
++        || [FBScreen displayID]!=primary || FBSession.activeSession!=session
++        || data.length<4 || data.length>8*1024*1024) {
++      return FBResponseWithUnknownErrorFormat(@"Native JPEG capture unavailable");
++    }
++    const unsigned char *bytes = data.bytes;
++    if (bytes[0]!=0xff || bytes[1]!=0xd8 || bytes[data.length-2]!=0xff || bytes[data.length-1]!=0xd9) {
++      return FBResponseWithUnknownErrorFormat(@"Native JPEG encoding unavailable");
++    }
++    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
++    CC_SHA256(data.bytes,(CC_LONG)data.length,digest);
++    NSMutableString *hash=[NSMutableString stringWithCapacity:CC_SHA256_DIGEST_LENGTH*2];
++    for (NSUInteger i=0;i<CC_SHA256_DIGEST_LENGTH;i++) [hash appendFormat:@"%02x",digest[i]];
++    return FBResponseWithObject(@{@"schema":@1,@"request_id":spec[@"request_id"],
++      @"encoding":@"jpeg",@"sha256":hash,@"data":[data base64EncodedStringWithOptions:0]});
++  } @catch (__unused NSException *exception) {
++    return FBResponseWithUnknownErrorFormat(@"Native JPEG capture unavailable");
++  }
++}
+ 
+ + (id<FBResponsePayload>)handleGetScreenshot:(FBRouteRequest *)request
+ {
+--- a/appium/lib/commands/proxy-helper.ts
++++ b/appium/lib/commands/proxy-helper.ts
+@@ -17,6 +17,7 @@
+ const SUPPORTED_METHODS = Object.freeze(new Set([GET, POST, DELETE] as const));
+ 
+ const WDA_ROUTES = {
++  '/rdc/nativeJPEGFeedback': {POST: 'mobileRdcNativeJPEGFeedback'},
+   '/rdc/completeSource': {
+     POST: 'mobileRdcCompleteSource',
+   },
+--- a/appium/lib/execute-method-map.ts
++++ b/appium/lib/execute-method-map.ts
+@@ -9,6 +9,7 @@
+ const LOGS_BROADCAST_DEPRECATION_INFO = `Use the BiDi 'log.entryAdded' event (requires the 'webSocketUrl' capability) to receive logs instead.`;
+ 
+ export const executeMethodMap = {
++  'mobile: rdcNativeJPEGFeedback': {command: 'mobileRdcNativeJPEGFeedback', params: {required: ['spec']}},
+   'mobile: rdcCompleteSource': {
+     command: 'mobileRdcCompleteSource',
+     params: {required: ['spec']},
+--- a/appium/lib/driver.ts
++++ b/appium/lib/driver.ts
+@@ -92,6 +92,7 @@
+ import * as sourceCommands from './commands/source.js';
+ import * as rdcBulkSourceCommands from './commands/rdc-bulk-source.js';
+ import * as rdcCompleteSourceCommands from './commands/rdc-complete-source.js';
++import * as rdcNativeJPEGFeedbackCommands from './commands/rdc-native-jpeg-feedback.js';
+ import * as systemMonitorCommands from './commands/system-monitor.js';
+ import type {WaitingAtoms, LogListener, FullContext} from './commands/types.js';
+ import * as voiceOverCommands from './commands/voiceover.js';
+@@ -190,6 +191,7 @@
+ import './commands/source.js';
+ import './commands/rdc-bulk-source.js';
+ import './commands/rdc-complete-source.js';
++import './commands/rdc-native-jpeg-feedback.js';
+ import './commands/web.js';
+ import './commands/window.js';
+ import './commands/web-native-bridge.js';
+@@ -1287,6 +1289,7 @@
+   // private read-only source feasibility probe
+   mobileRdcBulkSourceProbe: rdcBulkSourceCommands.mobileRdcBulkSourceProbe,
+   mobileRdcCompleteSource: rdcCompleteSourceCommands.mobileRdcCompleteSource,
++  mobileRdcNativeJPEGFeedback: rdcNativeJPEGFeedbackCommands.mobileRdcNativeJPEGFeedback,
+ 
+   // active-app-info
+   mobileGetActiveAppInfo: activeAppInfoCommands.mobileGetActiveAppInfo,
+--- /dev/null
++++ b/appium/lib/commands/rdc-native-jpeg-feedback.ts
+@@ -0,0 +1,73 @@
++import {Buffer} from 'node:buffer';
++import {createHash} from 'node:crypto';
++import {errors} from 'appium/driver.js';
++import type {XCUITestDriver} from '../driver.js';
++
++declare module '../driver.js' {
++  interface XCUITestDriver {
++    mobileRdcNativeJPEGFeedback(...args: Parameters<typeof mobileRdcNativeJPEGFeedback>):
++      ReturnType<typeof mobileRdcNativeJPEGFeedback>;
++  }
++}
++
++type Spec = {
++  schema: 1;
++  request_id: string;
++  expected_bundle_id: string;
++  expected_pid: number;
++};
++const MAX_BYTES = 8 * 1024 * 1024;
++const MAX_BASE64 = 4 * Math.ceil(MAX_BYTES / 3);
++const inflight = new WeakSet<XCUITestDriver>();
++function record(x: unknown): x is Record<string, unknown> {
++  return x !== null && typeof x === 'object' && !Array.isArray(x);
++}
++function exact(x: Record<string, unknown>, keys: string[]): boolean {
++  return Object.keys(x).length === keys.length &&
++    keys.every(k => Object.prototype.hasOwnProperty.call(x,k));
++}
++function validSpec(x: unknown): x is Spec {
++  return record(x) && exact(x,['schema','request_id','expected_bundle_id','expected_pid'])
++    && x.schema===1 && typeof x.request_id==='string'
++    && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x.request_id)
++    && typeof x.expected_bundle_id==='string' && x.expected_bundle_id.length<=255
++    && /^[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+$/.test(x.expected_bundle_id)
++    && typeof x.expected_pid==='number' && Number.isSafeInteger(x.expected_pid)
++    && x.expected_pid>=1 && x.expected_pid<=2147483647;
++}
++export async function mobileRdcNativeJPEGFeedback(
++  this: XCUITestDriver, spec: unknown
++): Promise<Record<string, unknown>> {
++  if (!validSpec(spec) || inflight.has(this)) {
++    throw new errors.InvalidArgumentError('Invalid native JPEG feedback request');
++  }
++  inflight.add(this);
++  try {
++    const proxy=this.wda.jwproxy;
++    const session=this.sessionId;
++    const nativeSession=proxy?.sessionId;
++    if (!proxy || !session || !nativeSession ||
++        this.opts.bundleId!==spec.expected_bundle_id ||
++        await this.getCurrentContext()!=='NATIVE_APP') throw new Error('scope');
++    const result: unknown=await this.proxyCommand('/rdc/nativeJPEGFeedback','POST',spec,true);
++    const context=await this.getCurrentContext();
++    if (this.wda.jwproxy!==proxy || this.sessionId!==session ||
++        proxy.sessionId!==nativeSession || context!=='NATIVE_APP' ||
++        this.opts.bundleId!==spec.expected_bundle_id) throw new Error('scope');
++    if (!record(result) || !exact(result,['schema','request_id','encoding','sha256','data'])
++        || result.schema!==1 || result.request_id!==spec.request_id ||
++        result.encoding!=='jpeg' || typeof result.data!=='string'
++        || result.data.length>MAX_BASE64 || typeof result.sha256!=='string'
++        || !/^[a-f0-9]{64}$/.test(result.sha256)) throw new Error('receipt');
++    const data=Buffer.from(result.data,'base64');
++    if (data.length<4 || data.length>MAX_BYTES || data.toString('base64')!==result.data
++        || data[0]!==255 || data[1]!==216 || data[data.length-2]!==255 || data[data.length-1]!==217
++        || createHash('sha256').update(data).digest('hex')!==result.sha256) throw new Error('bytes');
++    return result;
++  } catch {
++    // No raw native response, alternate capture, or retry.
++    throw new errors.UnknownError('Native JPEG feedback unavailable');
++  } finally {
++    inflight.delete(this);
++  }
++}

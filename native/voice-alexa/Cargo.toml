@@ -1,0 +1,11 @@
+[package]
+name = "rdc-voice-alexa"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+rdc-connect-core = { path = "../connect-core" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.151", features = ["raw_value"] }

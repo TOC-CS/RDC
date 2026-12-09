@@ -18,9 +18,9 @@ except ImportError:
 
 
 def settings(**kwargs):
-    return SimpleNamespace(browser_backend='webdriver', webdriver_url=None,
+    return SimpleNamespace(background_only=False, browser_backend='webdriver', webdriver_url=None,
         webdriver_capabilities={'browserName': 'safari'}, desktop_mode='disabled',
-        adb_serial=None, **kwargs) if not kwargs else SimpleNamespace(**({
+        adb_serial=None, **kwargs) if not kwargs else SimpleNamespace(background_only=False, **({
         'browser_backend':'webdriver', 'webdriver_url':None,
         'webdriver_capabilities':{'browserName':'safari'}, 'desktop_mode':'disabled',
         'adb_serial':None} | kwargs))
@@ -30,6 +30,8 @@ class Driver(BaseHTTPRequestHandler):
     requests = []
     active_sessions = set()
     fail_timeouts = False
+    fail_navigations = False
+    fail_observations = False
     fail_deletes = 0
     malformed_capabilities = False
     def log_message(self, *args): pass
@@ -40,7 +42,7 @@ class Driver(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers.get('Content-Length',0))) or b'{}')
         type(self).requests.append((method,self.path,body))
         value = None
-        failure = self.path.endswith('/timeouts') and type(self).fail_timeouts
+        failure = (self.path.endswith('/timeouts') and type(self).fail_timeouts) or (method == 'POST' and self.path.endswith('/url') and type(self).fail_navigations) or (self.path.endswith('/execute/sync') and 'RDC_OBSERVE' in body.get('script','') and type(self).fail_observations)
         if method == 'DELETE' and type(self).fail_deletes:
             type(self).fail_deletes -= 1
             failure = True
@@ -69,7 +71,7 @@ class AdapterTests(unittest.TestCase):
     def setUp(self):
         self.assertIsNotNone(Adapters, 'Adapters must implement the device contract')
         Driver.requests=[]
-        Driver.active_sessions=set(); Driver.fail_timeouts=False; Driver.fail_deletes=0; Driver.malformed_capabilities=False
+        Driver.active_sessions=set(); Driver.fail_timeouts=False; Driver.fail_navigations=False; Driver.fail_observations=False; Driver.fail_deletes=0; Driver.malformed_capabilities=False
         self.server=ThreadingHTTPServer(('127.0.0.1',0),Driver)
         self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start()
         self.a=Adapters(settings(webdriver_url=f'http://127.0.0.1:{self.server.server_port}'))
@@ -89,13 +91,108 @@ class AdapterTests(unittest.TestCase):
         self.a.call('rdc_browser_fill',args)
         self.assertIn(('POST','/session/safe-session/element/element1/value',{'text':'Sample User','value':list('Sample User')}),Driver.requests)
         with self.assertRaisesRegex(Exception,'[Oo]bservation|[Ss]tale'): self.a.call('rdc_browser_fill',args)
+    def test_browser_action_observe_composites_preserve_fresh_handles_and_no_replay(self):
+        catalog={item['name']:item for item in self.a.catalog()}
+        for name in ('rdc_browser_navigate_observe','rdc_browser_click_observe',
+                     'rdc_browser_fill_observe'):
+            self.assertTrue(catalog[name]['x-rdc-mutating'])
+            self.assertTrue(catalog[name]['annotations']['destructiveHint'])
+        sid=self.start()
+        observed=self.a.call('rdc_browser_navigate_observe',{
+            'session_id':sid,'url':'https://example.test/forms'})
+        self.assertIn('Fixture text',observed['text'])
+        self.assertTrue(observed['observation_id'])
+        self.assertEqual(1,sum(method=='POST' and path=='/session/safe-session/url'
+                              for method,path,_ in Driver.requests))
+        original={'session_id':sid,'observation_id':observed['observation_id'],
+                  'handle':observed['controls'][0]['handle'],'text':'RDC atomic input'}
+        filled=self.a.call('rdc_browser_fill_observe',original)
+        self.assertNotEqual(observed['observation_id'],filled['observation_id'])
+        self.assertIn('Fixture text',filled['text'])
+        with self.assertRaisesRegex(Exception,'[Oo]bservation|[Ss]tale'):
+            self.a.call('rdc_browser_fill_observe',original)
+        self.assertEqual(1,sum(path.endswith('/value') for _,path,_ in Driver.requests))
+        clicked=self.a.call('rdc_browser_click_observe',{
+            'session_id':sid,'observation_id':filled['observation_id'],
+            'handle':filled['controls'][0]['handle']})
+        self.assertNotEqual(filled['observation_id'],clicked['observation_id'])
+        self.assertEqual(1,sum(path.endswith('/click') for _,path,_ in Driver.requests))
+        self.assertIn('Fixture text',clicked['text'])
+
+    def test_browser_start_navigate_observe_has_fresh_control_in_one_call(self):
+        catalog={item['name']:item for item in self.a.catalog()}
+        tool=catalog['rdc_browser_start_navigate_observe']
+        self.assertTrue(tool['x-rdc-mutating'])
+        self.assertEqual(['url'],tool['inputSchema']['required'])
+        result=self.a.call('rdc_browser_start_navigate_observe',{
+            'browser':'safari','url':'https://example.test/first'})
+        self.assertTrue(result['ok'])
+        self.assertTrue(result['session_id'])
+        self.assertIn('Fixture text',result['text'])
+        self.assertEqual('input',result['controls'][0]['tag'])
+        self.assertTrue(result['observation_id'])
+        self.assertEqual(1,sum(path=='/session' for _,path,_ in Driver.requests))
+        self.assertEqual(1,sum(path.endswith('/url') and method=='POST'
+                               for method,path,_ in Driver.requests))
+        self.assertEqual(1,len(self.a.call('rdc_browser_list',{})['sessions']))
+
+    def test_browser_start_navigate_observe_invalid_url_never_creates_session(self):
+        for url in ('file:///etc/passwd','about:config','javascript:alert(1)'):
+            with self.assertRaisesRegex(Exception,'URL'):
+                self.a.call('rdc_browser_start_navigate_observe',{
+                    'browser':'safari','url':url})
+        self.assertEqual([],self.a.call('rdc_browser_list',{})['sessions'])
+        self.assertEqual([],Driver.requests)
+
+    def test_browser_start_navigate_observe_navigation_failure_retains_session(self):
+        Driver.fail_navigations=True
+        result=self.a.call('rdc_browser_start_navigate_observe',{
+            'browser':'safari','url':'https://example.test/first'})
+        self.assertIs(result['ok'],False)
+        self.assertEqual('navigation',result['failure_stage'])
+        self.assertEqual('navigation_failed',result['error_code'])
+        self.assertIn(result['session_id'],
+                      [x['session_id'] for x in self.a.call('rdc_browser_list',{})['sessions']])
+        self.assertEqual(1,sum(path.endswith('/url') and method=='POST'
+                               for method,path,_ in Driver.requests))
+        self.assertEqual(1,len(Driver.active_sessions))
+
+    def test_browser_start_navigate_observe_observation_failure_retains_session(self):
+        Driver.fail_observations=True
+        result=self.a.call('rdc_browser_start_navigate_observe',{
+            'browser':'safari','url':'https://example.test/first'})
+        self.assertIs(result['ok'],False)
+        self.assertEqual('observation',result['failure_stage'])
+        self.assertEqual('observation_failed',result['error_code'])
+        self.assertIn(result['session_id'],
+                      [x['session_id'] for x in self.a.call('rdc_browser_list',{})['sessions']])
+        self.assertEqual(1,sum(path.endswith('/url') and method=='POST'
+                               for method,path,_ in Driver.requests))
+
     def test_pointer_requires_observation_and_updates_preview_cursor(self):
-        sid=self.start(); obs=self.a.call('rdc_browser_observe',{'session_id':sid})
+        sid=self.start()
+        initial=self.a.call('rdc_browser_list',{})['sessions'][0]['cursor']
+        self.assertIs(initial.get('visible'),False)
+        obs=self.a.call('rdc_browser_observe',{'session_id':sid})
         self.a.call('rdc_browser_pointer',{'session_id':sid,'observation_id':obs['observation_id'],'x':41,'y':52,'action':'move'})
         shot=self.a.snapshot(sid)
-        self.assertEqual({'x':41,'y':52},shot['cursor'])
+        self.assertEqual({'x':41,'y':52,'visible':True},shot['cursor'])
         self.assertEqual(b'\x89PNG\r\n\x1a\nfixture',base64.b64decode(shot['data']))
         with self.assertRaises(Exception): self.a.call('rdc_browser_pointer',{'session_id':sid,'observation_id':obs['observation_id'],'x':9000,'y':5})
+    def test_webdriver_click_hides_old_marker_when_driver_does_not_report_click_position(self):
+        sid=self.start()
+        observation=self.a.call('rdc_browser_observe',{'session_id':sid})
+        moved=self.a.call('rdc_browser_pointer',{'session_id':sid,
+            'observation_id':observation['observation_id'],'x':41,'y':52,'action':'move'})
+        self.assertTrue(moved['cursor']['visible'])
+        observation=self.a.call('rdc_browser_observe',{'session_id':sid})
+        clicked=self.a.call('rdc_browser_click',{'session_id':sid,
+            'observation_id':observation['observation_id'],
+            'handle':observation['controls'][0]['handle']})
+        self.assertEqual(sid,clicked['session_id'])
+        self.assertIs(self.a.snapshot(sid)['cursor']['visible'],False,
+            'An unlocated WebDriver click must clear the previously visible marker')
+
     def test_driver_config_cannot_be_overridden_and_sessions_bound(self):
         with self.assertRaises(Exception): self.a.call('rdc_browser_start',{'browser':'safari','webdriver_url':'http://attacker/'})
         for _ in range(8): self.start()

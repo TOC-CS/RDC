@@ -11,7 +11,6 @@ import secrets
 import shutil
 import stat
 import sys
-import webbrowser
 
 
 def default_state_dir():
@@ -62,9 +61,25 @@ def read_secret(path):
 def parser():
     command = argparse.ArgumentParser(prog='rdc', description='Independent local agent workspaces (alpha).')
     sub = command.add_subparsers(dest='command', required=True)
-    for name in ('init', 'stdio', 'connect', 'relay', 'serve', 'doctor', 'owner-token', 'diagnostics'):
+    for name in ('init', 'stdio', 'connect', 'gateway-connect', 'relay', 'relay-v2', 'serve', 'doctor', 'owner-token', 'diagnostics', 'setup-macos', 'desktop-preview-config', 'native-control', 'owner-review'):
         action = sub.add_parser(name)
         action.add_argument('--state-dir', type=Path, default=default_state_dir())
+        if name in ('native-control', 'owner-review'):
+            action.add_argument('--port', type=int, default=8765)
+            if name == 'native-control':
+                action.add_argument('action', choices=('status', 'authorize', 'revoke'))
+                action.add_argument('--minutes', type=int, default=480)
+            else:
+                action.add_argument('action', choices=('list', 'approve', 'deny', 'pause', 'resume'))
+                action.add_argument('request_id', nargs='?')
+        if name == 'desktop-preview-config':
+            action.add_argument('action', choices=('status', 'plan-enable', 'enable', 'restore'))
+            action.add_argument('--expected-sha256', help='Required current config hash for a write')
+            action.add_argument('--backup-sha256', help='Original private config hash for rollback')
+        if name == 'setup-macos':
+            action.add_argument('--capability', choices=['all','capture','resize'], default='all', help='Check only the permissions needed by this native-window task')
+            action.add_argument('--request', choices=['accessibility','screen-recording'], help='Owner-initiated OS permission prompt; never grants permission automatically')
+            action.add_argument('--json', action='store_true', help='Report observed permission state as JSON')
         if name == 'diagnostics':
             action.add_argument('--limit', type=int, choices=range(1,51), default=50)
         if name == 'init':
@@ -78,16 +93,22 @@ def parser():
             action.add_argument('--webdriver-capabilities', type=json.loads, help='JSON WebDriver capabilities')
             action.add_argument('--adb-serial')
             action.add_argument('--allowed-origin', action='append', default=[])
+            action.add_argument('--warm-terminal-workers', type=int, choices=(0,1,2), default=0,
+                                help='Experimental macOS warm terminal helpers; requires existing command authorization')
         if name == 'connect':
             action.add_argument('--url', default='http://127.0.0.1:8765/mcp', help='Running worker MCP endpoint: loopback HTTP or HTTPS')
             action.add_argument('--timeout', type=float, default=60, help='Upstream request timeout in seconds; actions are never retried')
-        if name == 'relay':
+        if name == 'gateway-connect':
+            action.add_argument('--url', required=True, help='Self-hosted RDC gateway HTTPS MCP endpoint or explicit loopback HTTP over a trusted tunnel')
+            action.add_argument('--token-file', required=True, type=Path, help='Private client bearer file (mode 600 on Unix); never put token in argv')
+            action.add_argument('--timeout', type=float, default=60, help='Bounded original operation timeout, no retry')
+        if name in ('relay', 'relay-v2'):
             action.add_argument('--config', type=Path, required=True,
                                 help='Private gateway pairing JSON file; secrets remain on this device')
         if name == 'serve':
             action.add_argument('--host', choices=['127.0.0.1', 'localhost', '::1'], default='127.0.0.1', help='Loopback listener; use an authenticated TLS gateway for remote access')
             action.add_argument('--port', type=int, default=8765)
-            action.add_argument('--open', action='store_true', help='Open the local owner dashboard')
+            action.add_argument('--open', action='store_true', help='Retired compatibility flag; does not open a browser')
     return command
 
 
@@ -96,6 +117,14 @@ def main(argv=None):
     try:
         from .config import Settings
         state = Path(args.state_dir).expanduser().absolute()
+        if args.command in ('native-control', 'owner-review'):
+            from .owner_cli import owner_command
+            return owner_command(state, args.port, args.command, args.action,
+                                 getattr(args, 'minutes', 480), getattr(args, 'request_id', None))
+        if args.command == 'desktop-preview-config':
+            from .desktop_preview_setup import desktop_preview_config
+            print(json.dumps(desktop_preview_config(state, args.action, args.expected_sha256, args.backup_sha256)))
+            return 0
         if args.command == 'diagnostics':
             from .diagnostics import Diagnostics
             print(json.dumps(Diagnostics.read_status(state,args.limit), indent=2))
@@ -109,30 +138,48 @@ def main(argv=None):
                                 approval_mode=args.approval_mode, desktop_mode=args.desktop_mode,
                                 browser_backend=args.browser_backend, webdriver_url=args.webdriver_url,
                                 webdriver_capabilities=args.webdriver_capabilities, adb_serial=args.adb_serial,
-                                allowed_origins=args.allowed_origin)
+                                allowed_origins=args.allowed_origin,
+                                warm_terminal_workers=args.warm_terminal_workers)
             write_secret(state / 'agent-token')
             write_secret(state / 'owner-token')
             settings.save(state / 'config.json')
             print(f'Initialized RDC at {state}. Shell: {settings.allow_exec}; approvals: {settings.approval_mode}; desktop: {settings.desktop_mode}.')
-            print('Run rdc serve, connect your AI client, and ask it to open the RDC preview. Owner administration is available locally.')
+            print('Run rdc serve, connect your AI client, and ask it to open the RDC preview. Use rdc native-control or rdc owner-review for local owner actions.')
+            if sys.platform == 'darwin' and settings.desktop_mode != 'disabled':
+                print('Native window setup is required: run rdc setup-macos with the same --state-dir before opening native previews. It prepares RDC Window Preview and walks you through Screen Recording and Accessibility. Headless browsers need neither permission.')
             return 0
         if args.command == 'owner-token':
             print(read_secret(state / 'owner-token'))
             return 0
-        if args.command == 'connect':
+        if args.command in ('connect', 'gateway-connect'):
             import anyio
             from .proxy import run_connect, validate_endpoint
             validate_endpoint(args.url)
-            anyio.run(run_connect, args.url, read_secret(state / 'agent-token'), args.timeout)
+            bearer_path=(args.token_file if args.command == 'gateway-connect' else
+                         state / 'agent-token')
+            anyio.run(run_connect, args.url, read_secret(bearer_path), args.timeout)
             return 0
         if args.command == 'relay':
             import anyio
             from .relay import run_relay
             anyio.run(run_relay, args.config, state)
             return 0
+        if args.command == 'relay-v2':
+            import anyio
+            from .relay_v2 import run_relay_v2
+            anyio.run(run_relay_v2, args.config, state)
+            return 0
         settings = Settings.load(state / 'config.json')
         if settings.state_dir != state:
             raise ValueError('config state_dir differs from selected state directory')
+        if args.command == 'setup-macos':
+            from .macos_setup import setup_status, print_walkthrough
+            report = setup_status(state, args.request, args.capability)
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                print_walkthrough(report)
+            return 0
         if args.command == 'doctor':
             modules = ('mcp', 'uvicorn', 'playwright', 'selenium', 'pyautogui')
             report = {'python': sys.version.split()[0], 'platform': sys.platform,
@@ -145,6 +192,13 @@ def main(argv=None):
                 report['mcp_sdk_version'] = importlib.metadata.version('mcp')
             except importlib.metadata.PackageNotFoundError:
                 report['mcp_sdk_version'] = None
+            if sys.platform == 'darwin' and settings.desktop_mode != 'disabled':
+                from .macos_setup import setup_status
+                try:
+                    report['native_window_permissions'] = setup_status(state)
+                except Exception:
+                    report['native_window_permissions'] = {'ready':False, 'setup_required':True,
+                        'next_step':'Run rdc setup-macos with the same --state-dir. No permission was requested.'}
             print(json.dumps(report, indent=2))
             return 0
         from .engine import Engine
@@ -159,14 +213,9 @@ def main(argv=None):
             import uvicorn
             app = create_app(engine, read_secret(state / 'agent-token'), read_secret(state / 'owner-token'))
             host = f'[{args.host}]' if ':' in args.host else args.host
-            url = f'http://{host}:{args.port}/'
             if args.open:
-                # The public shell can load before the listener; it retries on connection.
-                import threading
-                timer = threading.Timer(1.0, webbrowser.open, args=(url,))
-                timer.daemon = True
-                timer.start()
-            print(f'Owner dashboard: {url}', file=sys.stderr)
+                print('The legacy owner dashboard is retired. Use the local owner commands.', file=sys.stderr)
+            print(f'RDC local MCP: http://{host}:{args.port}/mcp', file=sys.stderr)
             uvicorn.run(app, host=args.host, port=args.port, proxy_headers=False)
         return 0
     except KeyboardInterrupt:

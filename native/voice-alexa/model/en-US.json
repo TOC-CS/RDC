@@ -1,0 +1,88 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "remote desktop commander",
+      "intents": [
+        {
+          "name": "SavedAppStatusIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "RDC_DEVICE"
+            }
+          ],
+          "samples": [
+            "what was the saved app status for {device}",
+            "was the app installed on {device}",
+            "check the saved app status for {device}"
+          ]
+        },
+        {
+          "name": "SavedReachabilityIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "RDC_DEVICE"
+            }
+          ],
+          "samples": [
+            "was {device} reachable",
+            "what was the saved connection status for {device}",
+            "check the last connection for {device}"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "RDC_DEVICE",
+          "values": [
+            {
+              "id": "iphone",
+              "name": {
+                "value": "iPhone"
+              }
+            },
+            {
+              "id": "ipad",
+              "name": {
+                "value": "iPad"
+              }
+            },
+            {
+              "id": "android_phone",
+              "name": {
+                "value": "Android phone"
+              }
+            },
+            {
+              "id": "android_tablet",
+              "name": {
+                "value": "Android tablet"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

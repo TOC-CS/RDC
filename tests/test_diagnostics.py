@@ -1,4 +1,5 @@
 """Private finite diagnostics, bounded producers, and safe local observation."""
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -159,7 +160,7 @@ class DiagnosticsTests(unittest.TestCase):
     def test_untrusted_store_text_and_hardlinks_never_escape(self):
         recorder = self.recorder(); self.wait_written_after_record(recorder); recorder.close()
         path = self.state / 'diagnostics' / 'events.sqlite3'
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute("UPDATE events SET event='synthetic-password /private'")
         report = recorder.snapshot()
         self.assertFalse(report['available'])
@@ -176,6 +177,7 @@ class DiagnosticsTests(unittest.TestCase):
         (self.state / 'diagnostics').unlink()
         (self.state / 'diagnostics').mkdir(mode=0o700)
         path = self.state / 'diagnostics' / 'events.sqlite3'; path.touch(mode=0o644)
+        path.chmod(0o644)  # Exercise the public-file fixture even under umask 077.
         second = self.recorder(); second.record('worker', 'operation_failed'); second.close()
         self.assertFalse(second.snapshot()['available'])
         self.assertEqual(path.read_bytes(), b'')
@@ -197,7 +199,7 @@ class DiagnosticsTests(unittest.TestCase):
         import sys
         recorder = self.recorder(); self.wait_written_after_record(recorder); recorder.close()
         path = self.state / 'diagnostics' / 'events.sqlite3'
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute('ALTER TABLE events RENAME TO saved_events')
             db.execute("CREATE VIEW events AS WITH RECURSIVE x(id) AS (VALUES(1) UNION ALL SELECT id+1 FROM x) "
                        "SELECT id,id AS time,'relay' AS component,'reconnected' AS event,'info' AS severity,"

@@ -1,0 +1,67 @@
+--- a/WebDriverAgentLib/Utilities/FBW3CActionsSynthesizer.m
++++ b/WebDriverAgentLib/Utilities/FBW3CActionsSynthesizer.m
+@@ -600,7 +600,13 @@
+     supportedOriginTypes = @[FB_ORIGIN_TYPE_POINTER, FB_ORIGIN_TYPE_VIEWPORT];
+   });
+   id origin = [self.actionItem objectForKey:FB_ACTION_ITEM_KEY_ORIGIN] ?: FB_ORIGIN_TYPE_VIEWPORT;
+-  BOOL isOriginAnElement = [origin isKindOfClass:XCUIElement.class] && [(XCUIElement *)origin exists];
++  // Stable records still resolve each contact's native frame, reported frame
++  // and snapshot UID in hitpointWithElement, then revalidate before submission.
++  // Avoid only the duplicate existence resolution. Native failures propagate.
++  BOOL reuseValidatedOrigin = nil != self.rdcStableRecord
++    && FBConfiguration.sharedInstance.rdcReuseValidatedElementOriginEnabled;
++  BOOL isOriginAnElement = [origin isKindOfClass:XCUIElement.class]
++    && (reuseValidatedOrigin || [(XCUIElement *)origin exists]);
+   if (!isOriginAnElement && ![supportedOriginTypes containsObject:origin]) {
+     NSString *description = [NSString stringWithFormat:@"Unsupported %@ type '%@' is set for '%@' action item. Supported origin types: %@ or an element instance", FB_ACTION_ITEM_KEY_ORIGIN, origin, self.actionItem, supportedOriginTypes];
+     if (error) {
+--- a/WebDriverAgentLib/Utilities/FBConfiguration.h
++++ b/WebDriverAgentLib/Utilities/FBConfiguration.h
+@@ -63,6 +63,9 @@
+ /** Private opt-in request-local geometry for the bounded anchored action shape. */
+ @property (atomic, assign) BOOL rdcStableRecordGeometryEnabled;
+ 
++/** Private opt-in: omit redundant existence probes inside stable records. */
++@property (atomic, assign) BOOL rdcReuseValidatedElementOriginEnabled;
++
+ /*! The shared configuration instance */
+ @property (class, nonatomic, readonly) FBConfiguration *sharedInstance;
+ 
+--- a/WebDriverAgentLib/Utilities/FBConfiguration.m
++++ b/WebDriverAgentLib/Utilities/FBConfiguration.m
+@@ -655,6 +655,7 @@
+   FBRDCResetActionPhaseMetrics();
+   self.rdcCompleteSourceEnabled = NO;
+   self.rdcStableRecordGeometryEnabled = NO;
++  self.rdcReuseValidatedElementOriginEnabled = NO;
+   self.shouldTerminateApp = YES;
+   self.shouldUseCompactResponses = YES;
+   self.elementResponseAttributes = @"type,label";
+--- a/WebDriverAgentLib/Utilities/FBSettingsHandler.m
++++ b/WebDriverAgentLib/Utilities/FBSettingsHandler.m
+@@ -71,6 +71,15 @@
+       FBConfiguration.sharedInstance.rdcStableRecordGeometryEnabled = [value boolValue];
+       return nil;
+     };
++    map[@"rdcReuseValidatedElementOriginEnabled"] = ^FBCommandStatus *(FBSession *session, id value) {
++      if (![value isKindOfClass:NSNumber.class]
++          || CFGetTypeID((__bridge CFTypeRef)value) != CFBooleanGetTypeID()) {
++        return [FBCommandStatus invalidArgumentErrorWithMessage:
++                @"rdcReuseValidatedElementOriginEnabled must be a boolean" traceback:nil];
++      }
++      FBConfiguration.sharedInstance.rdcReuseValidatedElementOriginEnabled = [value boolValue];
++      return nil;
++    };
+     map[@"rdcCompleteSourceEnabled"] = ^FBCommandStatus *(FBSession *session, id value) {
+       if (![value isKindOfClass:NSNumber.class]
+           || CFGetTypeID((__bridge CFTypeRef)value) != CFBooleanGetTypeID()) {
+@@ -299,6 +308,9 @@
+     };
+     map[@"rdcStableRecordGeometryEnabled"] = ^id(FBSession *session) {
+       return @(FBConfiguration.sharedInstance.rdcStableRecordGeometryEnabled);
++    };
++    map[@"rdcReuseValidatedElementOriginEnabled"] = ^id(FBSession *session) {
++      return @(FBConfiguration.sharedInstance.rdcReuseValidatedElementOriginEnabled);
+     };
+     map[@"rdcCompleteSourceEnabled"] = ^id(FBSession *session) {
+       return @(FBConfiguration.sharedInstance.rdcCompleteSourceEnabled);

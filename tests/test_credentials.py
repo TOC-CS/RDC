@@ -20,6 +20,7 @@ from rdc.config import Settings
 from rdc.engine import Engine
 from rdc.errors import RDCError
 from rdc.adapters import Adapters
+from tests.ui_artifacts import artifact_path
 
 ALIAS = '5fa92907-4a83-4fe4-81a4-3a2af7267cef'
 SESSION = '147472fb-e594-4bdd-a937-37f8c751afff'
@@ -521,7 +522,7 @@ class PrivateAdapterTests(unittest.TestCase):
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True); self.thread.start()
         self.temporary = tempfile.TemporaryDirectory()
         settings = Settings(Path(self.temporary.name) / 'state', [Path(self.temporary.name)],
-            browser_backend='webdriver', webdriver_url=f'http://127.0.0.1:{self.server.server_port}',
+            background_only=False, browser_backend='webdriver', webdriver_url=f'http://127.0.0.1:{self.server.server_port}',
             webdriver_capabilities={'browserName': 'safari'})
         self.adapter = Adapters(settings)
         self.sid = self.adapter.call('rdc_browser_start', {})['session_id']
@@ -644,52 +645,33 @@ class CredentialDashboardBusyTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
-class CredentialEnrollmentUITests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        from playwright.sync_api import sync_playwright
-        cls.playwright = sync_playwright().start()
-        try: cls.browser = cls.playwright.chromium.launch(headless=True, executable_path=shutil.which('chromium'), args=['--no-sandbox'])
-        except Exception as exc:
-            cls.playwright.stop()
-            raise unittest.SkipTest(f'Chromium unavailable: {exc}')
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.browser.close(); cls.playwright.stop()
-
-    def test_pagehide_clears_unsubmitted_native_locator_fields(self):
+class CredentialEnrollmentOwnerApiTests(unittest.TestCase):
+    def test_legacy_dashboard_and_locator_form_are_retired(self):
         from tests.test_proxy import running_worker
+        import httpx
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             engine = Engine(Settings(root / 'private', [root], browser_backend='disabled'))
-            engine.credentials.provider.read = lambda _: self.fail('An unsaved form must not read a native provider')
-            page = self.browser.new_page(viewport={'width': 390, 'height': 844})
-            page.set_default_timeout(4000)
+            engine.credentials.provider.read = lambda _: self.fail('Retired UI must never read a provider')
             try:
                 with running_worker(engine, 'synthetic-agent') as url:
-                    page.goto(url)
-                    page.get_by_label('Owner access token').fill('owner-only')
-                    page.get_by_role('button', name='Connect', exact=True).click()
-                    page.get_by_text('Add saved credential', exact=True).click()
-                    page.get_by_label('Keychain file', exact=True).fill('/synthetic/unsaved-owner.keychain-db')
-                    page.get_by_label('Keychain account', exact=True).fill('unsaved-private-account')
-                    page.evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}))")
-                    self.assertEqual(page.get_by_label('Keychain account', exact=True).input_value(), '')
-                    self.assertEqual(page.get_by_label('Keychain file', exact=True).input_value(), '~/Library/Keychains/login.keychain-db')
-                    self.assertTrue(page.get_by_label('Credential name', exact=True).is_disabled())
-                    self.assertEqual(page.locator('#credential-aliases').inner_text(), 'Connect to manage saved credential mappings.')
+                    with httpx.Client(base_url=url, trust_env=False, timeout=5) as client:
+                        self.assertEqual(client.get('/').status_code, 410)
+                        self.assertEqual(client.get('/app.js').status_code, 404)
+                        self.assertEqual(client.get('/index.html').status_code, 404)
+                        self.assertEqual(client.get('/api/credentials').status_code, 401)
+                        self.assertEqual(engine.credentials.list()['credentials'], [])
             finally:
-                page.close(); engine.close()
+                engine.close()
 
-    def test_owner_enrolls_then_consents_to_fill_and_removes_mapping(self):
+    def test_owner_api_enrolls_then_consents_to_fill_and_removes_mapping(self):
         from tests.test_proxy import running_worker
         from rdc.credentials import Secret
-        from playwright.sync_api import expect
+        import httpx
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            settings = Settings(root / 'private', [root], approval_mode='trusted', browser_backend='disabled')
-            engine = Engine(settings)
+            engine = Engine(Settings(root / 'private', [root], approval_mode='trusted',
+                                     browser_backend='disabled'))
             engine.adapters.close()
             engine.adapters = BrowserFixture()
             reads = []
@@ -697,92 +679,56 @@ class CredentialEnrollmentUITests(unittest.TestCase):
                 reads.append(entry['id'])
                 return Secret(SECRET.encode())
             engine.credentials.provider.read = private_read
-            page = self.browser.new_page(viewport={'width': 390, 'height': 844})
-            page.set_default_timeout(5000)
-            browser_errors = []
-            enrollment_payloads = []
-            page.on('pageerror', lambda error: browser_errors.append(str(error)))
-            page.on('request', lambda request: enrollment_payloads.append(request.post_data_json)
-                if request.url.endswith('/api/credentials/enroll') else None)
+            owner = {'Authorization': 'Bearer owner-only'}
+            agent = {'Authorization': 'Bearer synthetic-agent'}
+            payload = {'label': 'Synthetic login', 'origin': 'https://example.test',
+                       'provider': 'macos-keychain',
+                       'locator': {'version': 2, 'keychain': '/synthetic/owner-selected.keychain-db',
+                                   'server': 'example.test', 'account': 'synthetic-account'}}
             try:
                 with running_worker(engine, 'synthetic-agent') as url:
-                    page.goto(url)
-                    page.get_by_label('Owner access token').fill('owner-only')
-                    page.get_by_role('button', name='Connect', exact=True).click()
-                    page.get_by_text('Add saved credential', exact=True).click()
-                    form = page.locator('#credential-enrollment-form')
-                    self.assertEqual(form.locator('input[type="password"]').count(), 0)
-                    page.get_by_label('Credential name', exact=True).fill('Synthetic login')
-                    page.get_by_label('Website origin', exact=True).fill('https://example.test')
-                    page.get_by_label('Keychain file', exact=True).fill('/synthetic/owner-selected.keychain-db')
-                    page.get_by_label('Keychain server', exact=True).fill('example.test')
-                    page.get_by_label('Keychain account', exact=True).fill('synthetic-account')
-                    artifact = Path(__file__).resolve().parents[1] / 'test-results' / 'credential-enrollment.png'
-                    artifact.parent.mkdir(exist_ok=True)
-                    page.locator('.credential-owner-panel').screenshot(path=str(artifact))
-                    page.get_by_role('button', name='Save credential mapping', exact=True).click()
-                    try:
-                        page.get_by_role('button', name='Remove Synthetic login mapping', exact=True).wait_for()
-                    except Exception:
-                        self.fail('Enrollment UI failed: ' + json.dumps({'notice': page.locator('#notice').inner_text(),
-                            'browser_errors': browser_errors, 'aliases': engine.credentials.list()['credentials'],
-                            'synthetic_enrollment_payloads': enrollment_payloads}))
-                    self.assertEqual(page.get_by_label('Keychain account', exact=True).input_value(), '')
-                    self.assertEqual(page.get_by_label('Keychain file', exact=True).input_value(), '~/Library/Keychains/login.keychain-db')
-                    stored = json.loads((engine.store.directory / 'credential-locators.json').read_text())
-                    self.assertEqual(stored['credentials'][0]['locator']['keychain'], '/synthetic/owner-selected.keychain-db')
-                    self.assertEqual(stored['credentials'][0]['locator']['version'], 2)
-                    self.assertEqual(reads, [])
-                    alias = engine.credentials.list()['credentials'][0]
-                    request = engine.call('rdc_credentials_request', {'credential_id': alias['credential_id'],
-                        'session_id': SESSION, 'observation_id': OBSERVATION, 'password_handle': '1',
-                        'idempotency_key': 'ui-enrollment-fill'})
-                    self.assertEqual(request['request']['status'], 'pending')
-                    dialog = page.get_by_role('dialog', name='Use a saved password')
-                    dialog.wait_for(state='visible')
-                    self.assertEqual(reads, [])
-                    # A decision closes its dialog before its status refresh finishes.
-                    # Keep that refresh pending so removal cannot race the busy action.
-                    held_status = []
-                    page.route(url + '/api/status', lambda route: held_status.append(route))
-                    try:
-                        with page.expect_request(url + '/api/status'):
-                            page.get_by_role('button', name='Allow Once', exact=True).click()
-                        dialog.wait_for(state='hidden')
-                        remove = page.get_by_role('button', name='Remove Synthetic login mapping', exact=True)
-                        self.assertTrue(remove.is_disabled(), 'Removal must stay disabled until the decision refresh completes')
-                    finally:
-                        try:
-                            for route in held_status:
-                                route.continue_()
-                        finally:
-                            page.unroute(url + '/api/status')
-                    expect(remove).to_be_enabled()
-                    deadline = time.monotonic() + 5
-                    while time.monotonic() < deadline:
-                        result = engine.credentials.status(request['request']['id'])['request']
-                        if result['status'] not in ('executing', 'filling'): break
-                        time.sleep(.01)
-                    self.assertEqual(result['status'], 'filled', result)
-                    self.assertEqual(reads, [alias['credential_id']])
-                    self.assertEqual(engine.adapters.values, [SECRET])
-                    self.assertNotIn(SECRET, page.locator('body').inner_text())
-                    page.route(url + '/api/credentials/remove', lambda route: route.fulfill(status=503,
-                        content_type='application/json', body=json.dumps({'ok': False, 'error': {
-                            'code': 'credential_removal_incomplete', 'message': 'Synthetic cleanup failure. Retry removal.'}})), times=1)
-                    page.get_by_role('button', name='Remove Synthetic login mapping', exact=True).click()
-                    page.get_by_role('button', name='Retry removing Synthetic login mapping', exact=True).click()
-                    page.get_by_text('No saved credential mappings.', exact=True).wait_for()
-                    self.assertEqual(engine.credentials.list()['credentials'], [])
-                    page.get_by_label('Keychain file', exact=True).fill('/synthetic/disconnect-private.keychain-db')
-                    page.get_by_label('Native provider', exact=True).select_option('windows-credential-manager')
-                    page.get_by_label('Credential Manager target', exact=True).fill('unsaved-target')
-                    page.get_by_role('button', name='Disconnect', exact=True).click()
-                    self.assertEqual(page.get_by_label('Credential Manager target', exact=True).input_value(), '')
-                    self.assertEqual(page.get_by_label('Keychain file', exact=True).input_value(), '~/Library/Keychains/login.keychain-db')
-                    self.assertTrue(page.get_by_label('Credential name', exact=True).is_disabled())
+                    with httpx.Client(base_url=url, trust_env=False, timeout=10) as client:
+                        self.assertEqual(client.post('/api/credentials/enroll', json=payload).status_code, 401)
+                        self.assertEqual(client.post('/api/credentials/enroll', headers=agent,
+                                                     json=payload).status_code, 403)
+                        enrolled = client.post('/api/credentials/enroll', headers=owner, json=payload)
+                        self.assertEqual(enrolled.status_code, 200, enrolled.text)
+                        self.assertTrue(enrolled.json()['ok'])
+                        self.assertNotIn(SECRET, enrolled.text)
+                        stored = json.loads((engine.store.directory / 'credential-locators.json').read_text())
+                        self.assertEqual(stored['credentials'][0]['locator']['keychain'],
+                                         '/synthetic/owner-selected.keychain-db')
+                        self.assertEqual(stored['credentials'][0]['locator']['version'], 2)
+                        self.assertEqual(reads, [])
+                        alias = engine.credentials.list()['credentials'][0]
+                        request = engine.call('rdc_credentials_request', {'credential_id': alias['credential_id'],
+                            'session_id': SESSION, 'observation_id': OBSERVATION, 'password_handle': '1',
+                            'idempotency_key': 'owner-api-enrollment-fill'})
+                        self.assertEqual(request['request']['status'], 'pending')
+                        self.assertEqual(reads, [])
+                        decision = {'request_id': request['request']['id'], 'decision': 'once'}
+                        self.assertEqual(client.post('/api/credentials/decision', headers=agent,
+                                                     json=decision).status_code, 403)
+                        self.assertEqual(reads, [])
+                        decided = client.post('/api/credentials/decision', headers=owner, json=decision)
+                        self.assertEqual(decided.status_code, 200, decided.text)
+                        self.assertNotIn(SECRET, decided.text)
+                        deadline = time.monotonic() + 5
+                        while time.monotonic() < deadline:
+                            result = engine.credentials.status(request['request']['id'])['request']
+                            if result['status'] not in ('executing', 'filling'):
+                                break
+                            time.sleep(.01)
+                        self.assertEqual(result['status'], 'filled', result)
+                        self.assertEqual(reads, [alias['credential_id']])
+                        self.assertEqual(engine.adapters.values, [SECRET])
+                        removed = client.post('/api/credentials/remove', headers=owner,
+                                              json={'credential_id': alias['credential_id']})
+                        self.assertEqual(removed.status_code, 200, removed.text)
+                        self.assertTrue(removed.json()['ok'])
+                        self.assertEqual(engine.credentials.list()['credentials'], [])
+                        self.assertNotIn(SECRET, removed.text)
             finally:
-                page.close()
                 engine.close()
 
 

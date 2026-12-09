@@ -1,0 +1,67 @@
+{
+  "wda/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.h": {
+    "before_sha256": "67430f8eb42d4cc38e766132db03c7d9869ec6dafade1193b6ea67c54fc2d84e",
+    "after_sha256": "993a5fb16f1f16fe2f681f625dacd83911fc6a57807fb8f9f61941806c89b1b4",
+    "component": "single-frame-sample"
+  },
+  "wda/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.m": {
+    "before_sha256": "be194328adf25f69d9f785b789f443b43b371eaba3f577628cbf7bc86ae79036",
+    "after_sha256": "53062cb491dc2cc55737ce69c372d83a7c1d7d911d3802d546a0a62b452930de",
+    "component": "single-frame-sample"
+  },
+  "wda/WebDriverAgentLib/Utilities/FBConfiguration.h": {
+    "before_sha256": "76ecd5685f3905b763cbba9a1e90bc8f48038242461b75d245cf040c46d0ce04",
+    "after_sha256": "de34798e9894941a6ff93b247c5c6c187ce9425dc7dfc74811a600be79867851",
+    "component": "single-frame-sample"
+  },
+  "wda/WebDriverAgentLib/Utilities/FBConfiguration.m": {
+    "before_sha256": "863df6d2f762ff6067e209b14b960eafc185b6f5d23b9dcc442ac8988647f260",
+    "after_sha256": "757d549a5e6315dcbd110e492e70fd060b667d445580470b597b5aadc2e340f3",
+    "component": "single-frame-sample"
+  },
+  "wda/WebDriverAgentLib/Utilities/FBMathUtils.h": {
+    "before_sha256": "294d30ffb8462743232814fea74c9891dd08a1ffb436445d5d9ecea4c39c1d05",
+    "after_sha256": "9a64bdb01fd82d68000f82fde8accf85c7a388b800edc77c07cc89fa138021dd",
+    "component": "single-frame-sample"
+  },
+  "wda/WebDriverAgentLib/Utilities/FBMathUtils.m": {
+    "before_sha256": "2b56f77e457d3dd705d3f15e5eb7a3f7e9d1d152ea20398ce8a61fe721276c45",
+    "after_sha256": "789395dfc0ef708b9012756877203e59648147de788b7b5c2c66f15f69bcb617",
+    "component": "single-frame-sample"
+  },
+  "wda/WebDriverAgentLib/Utilities/FBSettingsHandler.m": {
+    "before_sha256": "29b0f83f1db18ab297248f461c50ccab054442cbaa4ba7d1f0d9bb06679ac578",
+    "after_sha256": "a20fd833188624aa759fc9f16e77453d222c9b7f97b409fbba42331b31a990e5",
+    "component": "single-frame-sample"
+  },
+  "wda/WebDriverAgentLib/Utilities/FBW3CActionsSynthesizer.m": {
+    "before_sha256": "08d94dd66389b7e5599f1dc073af8ed5ef8b1f3e101883160d053db4254b6a08",
+    "after_sha256": "aba29db891a5c357f9009a4458cb21f398c29017a98603f8d13552e25b7a2dc5",
+    "component": "single-frame-sample"
+  },
+  "wda/WebDriverAgentLib/Commands/FBScreenshotCommands.m": {
+    "before_sha256": "8c1835c1ba2027832e3427d8d8ca861463460dcf544e85b321294168c1c26f87",
+    "after_sha256": "fbae37c922e52fa34720823909a97e582ac72e544188615988933e2612021006",
+    "component": "native-jpeg-feedback"
+  },
+  "appium/lib/commands/proxy-helper.ts": {
+    "before_sha256": "bf7735fd63b1ab53f056b7661422d4600d3fa99ca5255db9611747f9fb3c2e27",
+    "after_sha256": "838a739b6994cc157ea924edcef2c53fdb271312a9eca4d2d4d68c4745a5d11c",
+    "component": "native-jpeg-feedback"
+  },
+  "appium/lib/execute-method-map.ts": {
+    "before_sha256": "7aa0a8ed81c2dd17fa46906efe6070d372cd9d3e205842fa34125efe403879a7",
+    "after_sha256": "1c88e9ab682f9bab76b050a803a187e513df5a33f6199da5c158c83de63baa22",
+    "component": "native-jpeg-feedback"
+  },
+  "appium/lib/driver.ts": {
+    "before_sha256": "267ef75f4ae4a4e6249dbf3369ad564bbe4e36a7e508e7539cd1c81edb7d8b2e",
+    "after_sha256": "b9510861468b765432e28b2c31cf8c32afc5b489f690ae50767b993ebbaad939",
+    "component": "native-jpeg-feedback"
+  },
+  "appium/lib/commands/rdc-native-jpeg-feedback.ts": {
+    "before_sha256": null,
+    "after_sha256": "2dc100ee1903f2b2622e8b6501a1bb87b37c583525b57040fce3119a437599a6",
+    "component": "native-jpeg-feedback"
+  }
+}

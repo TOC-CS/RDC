@@ -1,0 +1,15 @@
+[package]
+name = "rdc-connect-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+rdc-fc1-native-dnssd = { path = "vendor/fc1-native-dnssd" }
+rdc-fc1-discovery = { path = "vendor/fc1-discovery" }
+fast-connect-gate = { path = "vendor/fc1-discovery/vendor/fast-connect-gate" }
+sha2 = "=0.11.0"
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.182"

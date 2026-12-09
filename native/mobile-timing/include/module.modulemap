@@ -1,0 +1,4 @@
+module RDCMobileTiming {
+  header "rdc_mobile_timing.h"
+  export *
+}

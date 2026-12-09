@@ -11,6 +11,44 @@ import time
 from .store import Store
 
 
+def _darwin_group_needs_sigkill(pgid):
+    """Skip force-signaling settled groups; reject unverified live ownership."""
+    if type(pgid) is not int or pgid <= 0:
+        raise ValueError('Invalid owned process group.')
+    # A disappearing member is normal after TERM; re-observe once. A live
+    # group with unverified ownership must not receive an escalation signal.
+    for _ in range(2):
+        result = subprocess.run(
+            ['/bin/ps', '-axo', 'pid=,pgid=,stat='],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, env={'LC_ALL': 'C'}, timeout=1,
+            check=True)
+        data = result.stdout
+        if not data or len(data) > 1024 * 1024:
+            raise OSError('Unable to verify owned process group.')
+        rows = []
+        for line in data.decode('ascii').splitlines():
+            fields = line.split()
+            if (len(fields) != 3 or not fields[0].isdigit()
+                    or not fields[1].isdigit() or not fields[2]):
+                raise OSError('Invalid process group observation.')
+            rows.append((int(fields[0]), int(fields[1]), fields[2]))
+        if not rows or len({row[0] for row in rows}) != len(rows):
+            raise OSError('Ambiguous process group observation.')
+        members = [pid for pid, group, state in rows
+                   if group == pgid and not state.startswith('Z')]
+        if not members:
+            return False
+        try:
+            for pid in members:
+                if os.getpgid(pid) != pgid or os.getsid(pid) != pgid:
+                    raise OSError('Owned process group identity is uncertain.')
+        except ProcessLookupError:
+            continue
+        return True
+    raise OSError('Owned process group changed during verification.')
+
+
 def terminate_tree(process):
     if os.name == 'nt':
         # taskkill is available on supported Windows desktop editions. Do not kill
@@ -22,16 +60,24 @@ def terminate_tree(process):
             os.killpg(process.pid, signal.SIGTERM)
         except ProcessLookupError:
             return
-        # Descendants can outlive a quickly exiting parent. Always signal the group.
+        # Descendants can outlive a quickly exiting parent. Normally signal
+        # the group again; Darwin alone avoids a provably inert final signal.
         time.sleep(.2)
+        if (sys.platform == 'darwin'
+                and not _darwin_group_needs_sigkill(process.pid)):
+            return
         try:
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
 
-
 def run(state_dir, job_id):
-    store = Store(state_dir)
+    store = Store(state_dir, existing_only=True)
+    with store.worker_session():
+        return _run_job(store, state_dir, job_id)
+
+
+def _run_job(store, state_dir, job_id):
     with store.connection() as db:
         db.execute('BEGIN IMMEDIATE')
         row = db.execute("SELECT * FROM jobs WHERE id=? AND status='queued'", (job_id,)).fetchone()
@@ -180,7 +226,17 @@ def run(state_dir, job_id):
                 # instead of leaving it blocked until the command timeout.
                 terminate_tree(process)
                 break
-            time.sleep(.04)
+            # Wake promptly when an EOF-first child actually exits.
+            # An unconditional sleep here adds up to 40 ms after child
+            # completion. A bounded wait returns immediately on real exit,
+            # while still checking cancellation/timeout at least every 40 ms.
+            if reader_done.is_set():
+                try:
+                    process.wait(timeout=.04)
+                except subprocess.TimeoutExpired:
+                    pass
+            else:
+                reader_done.wait(.04)
         exit_code = process.wait(timeout=10)
         if final not in ('cancelled','timed_out','interrupted'):
             final = 'completed' if exit_code == 0 else 'failed'
@@ -229,10 +285,20 @@ def run(state_dir, job_id):
             error = f'{error} {input_error}' if error else input_error
             if final == 'completed':
                 final = 'failed'
-        with store.connection() as db:
-            db.execute('UPDATE jobs SET status=?,finished_at=?,heartbeat=?,exit_code=?,bytes_written=?,truncated=?,error=? WHERE id=?',
-                       (final,time.time(),time.time(),exit_code,stats['bytes'],int(stats['truncated']),error,job_id))
+        # Only the still-active row owned by this supervisor can complete.
+        # If recovery already interrupted it, retain that durable decision.
+        store.finish_owned_job(job_id,os.getpid(),final,exit_code,
+                               stats['bytes'],stats['truncated'],error)
 
 
 if __name__ == '__main__':
-    run(sys.argv[1], sys.argv[2])
+    notice = int(sys.argv[3]) if len(sys.argv) == 4 else None
+    try:
+        if notice is not None:
+            os.set_inheritable(notice, False)
+        run(sys.argv[1], sys.argv[2])
+    finally:
+        # Normal return follows the durable commit. An abnormal exit also
+        # closes the pipe, so the caller always verifies the stored result.
+        if notice is not None:
+            os.close(notice)

@@ -1,0 +1,1 @@
+-keep class org.tocministries.rdc.MobileStatus { native <methods>; }

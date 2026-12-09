@@ -1,0 +1,21 @@
+--- a/wda/WebDriverAgentLib/Utilities/FBW3CActionsSynthesizer.m
++++ b/wda/WebDriverAgentLib/Utilities/FBW3CActionsSynthesizer.m
+@@ -434,13 +434,15 @@
+     point = [self rdcDynamicScreenPoint];
+   } else if ([self isKindOfClass:FBPointerMoveItem.class]
+              && [origin isEqual:FB_ORIGIN_TYPE_POINTER] && nil != self.previousItem) {
+-    CGPoint previous = self.previousItem.screenPoint;
+     NSNumber *x = self.actionItem[FB_ACTION_ITEM_KEY_X];
+     NSNumber *y = self.actionItem[FB_ACTION_ITEM_KEY_Y];
+-    // Preserve the existing floatValue conversion and absolute point offsets.
+     CGVector delta = (nil == x && nil == y)
+       ? CGVectorMake(0, 0) : CGVectorMake(x.floatValue, y.floatValue);
+-    point = CGPointMake(previous.x + delta.dx, previous.y + delta.dy);
++    // A nonzero coordinateWithOffset: retains a native coordinate basis that
++    // need not equal the basis of its resolved screenPoint. Let XCTest resolve
++    // that existing coordinate; only a stationary waypoint reuses its predecessor.
++    point = (delta.dx == 0 && delta.dy == 0)
++      ? self.previousItem.screenPoint : [self rdcDynamicScreenPoint];
+   } else if (([self isKindOfClass:FBPointerDownItem.class]
+               || [self isKindOfClass:FBPointerPauseItem.class]
+               || [self isKindOfClass:FBPointerUpItem.class]) && nil != self.previousItem) {

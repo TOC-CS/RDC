@@ -1,0 +1,16 @@
+[package]
+name = "rdc-terminal-bridge"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[[bin]]
+name = "rdc-terminal-bridge"
+path = "src/main.rs"
+
+[dependencies]
+rdc-terminal-capture = { path = "../terminal-capture" }
+rusqlite = { version = "=0.40.2", default-features = false, features = ["cache"] }
+serde_json = "=1.0.151"
+libc = "=0.2.182"

@@ -1,0 +1,29 @@
+{
+  "manifest": {
+    "manifestVersion": "1.0",
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "name": "Remote Desktop Commander",
+          "summary": "Hear saved RDC Mobile app and connection status.",
+          "description": "Ask Remote Desktop Commander by TOC Ministries about the last recorded app or connection status for a named device. Responses describe saved observations and do not wake a device.",
+          "examplePhrases": [
+            "Alexa, open remote desktop commander",
+            "Alexa, ask remote desktop commander what was the saved app status for iPad",
+            "Alexa, ask remote desktop commander was iPhone reachable"
+          ]
+        }
+      },
+      "isAvailableWorldwide": false,
+      "distributionCountries": [
+        "US"
+      ],
+      "category": "DEVICE_TRACKING"
+    },
+    "apis": {
+      "custom": {
+        "interfaces": []
+      }
+    }
+  }
+}

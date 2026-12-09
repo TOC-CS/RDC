@@ -80,6 +80,13 @@ def create_proxy_server(session: ClientSession, timeout: float) -> Server:
                     return await session.call_tool(params.name, params.arguments,
                                                    meta=params.meta)
             except MCPError as exc:
+                # Older standalone gateways also use -32000 for explicit
+                # admission rejections. Preserve those replies on this session.
+                if (exc.code == types.CONNECTION_CLOSED and
+                        exc.message == 'RDC request unavailable' and
+                        isinstance(exc.data, dict) and
+                        exc.data.get('code') in ('device_offline', 'queue_full')):
+                    raise
                 # A complete protocol rejection leaves the connection usable.
                 # Preserve it for the caller without retrying the rejected call.
                 if exc.code not in (types.REQUEST_TIMEOUT, types.CONNECTION_CLOSED):

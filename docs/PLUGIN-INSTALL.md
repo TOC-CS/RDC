@@ -16,7 +16,9 @@ This package does not start or install the worker. It contains no credentials, o
 | `mcp.json` | Local stdio bridge configuration |
 | `rdc/assets/rdc-logo.png` | Original square RDC logo, used for composer and listing identity |
 
-The portable plugin version `0.1.0-alpha.5` is the semantic-version form of the Python package's `0.1.0a5` prerelease. Its frozen macOS gate passed 256 tests with no skips, and the installed runtime's 52 source inputs were independently verified. The matching private gateway and separately managed App-backed plugin **1.0.6** were subsequently verified. The public a5 release matched all 226 reviewed files exactly. Its [hosted workflow](https://github.com/TOC-CS/RDC/actions/runs/43707243784) passed Linux and macOS with 256 tests each, and Windows with 239 executed tests plus 17 explicit platform skips. This does not establish a public ChatGPT directory listing, production embedded rendering, or physical mobile qualification.
+The current portable plugin is `0.1.0-alpha.13` for worker `0.1.0a13`. Install the matching worker separately. The archive uses local stdio and does not register a public ChatGPT app.
+
+The historical portable plugin version `0.1.0-alpha.5` is the semantic-version form of the Python package's `0.1.0a5` prerelease. Its frozen macOS gate passed 256 tests with no skips, and the installed runtime's 52 source inputs were independently verified. The matching private gateway and separately managed App-backed plugin **1.0.6** were subsequently verified. The public a5 release matched all 226 reviewed files exactly. Its [hosted workflow](https://github.com/TOC-CS/RDC/actions/runs/43707243784) passed Linux and macOS with 256 tests each, and Windows with 239 executed tests plus 17 explicit platform skips. This does not establish a public ChatGPT directory listing, production embedded rendering, or physical mobile qualification.
 
 A portable operating skill is included under `skills/rdc`, with references for cloud recovery, credentials and compatibility. It contains no personal deployment identity and relies on the installed RDC tools and their current schemas. The concurrent public follow-up records the earlier **1.0.5** guidance update; the current coordinator separately verified all nine files of **1.0.6**, including five changed files. The App binding, existing description and presentation, credential/mobile/diagnostic guidance and private audience were preserved. The portable package declares TOC Ministries, while the requested private App icon and publisher changes remain unresolved. A manifest declaration alone does not prove that presentation changed.
 
@@ -40,7 +42,13 @@ Initialize only a new profile. Existing state is preserved by `rdc init`, which 
 
 Keep `rdc serve` running while AI clients connect. It owns the browser sessions. `rdc connect` attaches to it and reads the private agent token locally. Closing an AI connection or preview does not close that worker. Browser sessions still end if the worker itself exits.
 
-The primary preview opens inside a compatible AI host. `rdc serve --open` optionally opens the separate owner administration dashboard for approvals and diagnosis.
+The primary preview opens inside a compatible AI host. The legacy owner dashboard has been retired; the old `rdc serve --open` compatibility flag opens no browser. Use the local owner commands described below.
+
+### macOS permission walkthrough
+
+For native-window previews, run `rdc setup-macos` with the worker's existing state directory. Setup prepares **RDC Window Preview**, checks Screen Recording and Accessibility separately, and explains how to add the exact helper in System Settings. The older **RDC** entry is separate. The owner must complete macOS consent/authentication; RDC cannot silently grant it. See the [step-by-step setup](MACOS-SETUP.md). Headless browsers need neither permission. Recheck after updating the helper.
+
+Trusted macOS foreground workers support an explicit local owner-authenticated native control session. Run `rdc native-control authorize` yourself in the local terminal, choose a duration with `--minutes` (15 to 480, default 480), and complete the genuine macOS authentication prompt. `rdc native-control status` reports current permission; `rdc native-control revoke` ends it. Pause and worker restart also end permission. Review-mode and other-platform actions retain exact owner review using `rdc owner-review list` and explicit owner decisions. A session never approves pending requests or changes Accessibility permissions. Headless browser input and exact-window capture/resizing remain separate background routes.
 
 ## Make the command resolvable by the AI host
 
@@ -57,7 +65,7 @@ Use the host's documented local-plugin or development-package workflow to load t
 After installing or refreshing the connection:
 
 1. Call `rdc_system_status` and confirm the intended device and grants.
-2. Call `rdc_preview_open` for an existing session, or without a session to inspect available sessions.
+2. Retain this chat's actual browser/device/native-window session ID and pass it explicitly to `rdc_preview_open`. Native Mac windows use `rdc_window_list` then `rdc_window_open`. Never substitute the global desktop or another chat's source.
 3. Confirm a live view actually renders inside the AI application before claiming embedded support.
 4. Expand, restore, and close the viewer while a synthetic task runs. Reopen and verify the same job/session identity.
 5. Confirm the host displays the RDC logo for the installed plugin. An image in the preview alone does not verify tool-identity branding.
@@ -118,9 +126,9 @@ Empty polls use adaptive backoff: 250 ms, 500 ms, one second, two seconds, four 
 
 ### Credential permission prompts
 
-The broker's aliases come from the private worker `credential-locators.json`, not the gateway. Use the owner administration page's credential configuration form to enroll a safe label, HTTPS origin, native provider and item locator. It generates the opaque ID and writes the private mapping atomically. The form has no password field, performs no vault enumeration or secret read, and does not itself authorize input. The agent can list opaque aliases, request a password fill and inspect status. Enrollment, alias removal, Allow Once / Always Allow / Deny and grant revocation stay in authenticated local owner administration. General `trusted` mode does not bypass these credential decisions.
+The broker's aliases come from the private worker `credential-locators.json`, not the gateway. Existing enrollment, alias removal, explicit fill decisions and grant revocation remain in the authenticated local owner API. The legacy browser administration form is retired. General trusted mode and native input authorization do not bypass credential decisions.
 
-The owner page presents a pending permission modal automatically. Dismissing it leaves browser sessions and jobs running. Operating-system authentication can still require its own native window. The initial providers target classic macOS Keychain internet passwords and Windows generic Credential Manager entries; Apple Passwords/iCloud, browser vaults and mobile providers are not universally accessible through these APIs. See [credential configuration and limitations](CREDENTIALS.md).
+The existing credential API retains exact pending requests and revocable decisions. Operating-system authentication may still require its own native window. The initial providers target classic macOS Keychain internet passwords and Windows generic Credential Manager entries. See [credential configuration and limitations](CREDENTIALS.md).
 
 Other remote clients can connect through a secured authenticated HTTPS endpoint when their transport supports the worker's bearer header. The worker itself remains loopback-bound. A public multiuser connector needs additional onboarding, authentication and deployment work.
 
@@ -131,3 +139,9 @@ The shared package deliberately has no remote placeholder URL in its active `mcp
 This repository supplies a local development package; package validation alone does not establish embedded rendering. The separately managed private App-backed plugin is saved and connected as recorded above. Public directory review and listing are not claimed. At the audit checkpoint, [TOC-CS/RDC](https://github.com/TOC-CS/RDC) contained `LICENSE` only; full source publication is verified separately after upload. GitHub source distribution and publication in an AI provider's plugin directory are different steps.
 
 OpenAI's [submission documentation](https://developers.openai.com/plugins/deploy/submission) describes required listing URLs and icon requirements. Both icon fields point to the included original RDC image. Registering RDC separately is required for its identity to replace use of the existing Desktop Commander connector in a workflow.
+
+## Private Site diagnostics
+
+For a status receipt, copy only the Site ID, current deployment URL, version number and publication status from the provider response. The response to a Site lookup can also contain a live relay access token. Keep the complete response and nested access policy out of chat, terminal output, screenshots and checkpoint files. Character limits and prefix slicing can still reveal a whole credential.
+
+During an authorized relay credential rotation, provision the replacement on the paired relay over a protected channel. Use the paired device's heartbeat with `claim: false` to verify that the replacement succeeds and the retired credential is rejected, then confirm a fresh heartbeat from the restarted relay process. The diagnostic receipt needs only status codes, timestamps and process identity.

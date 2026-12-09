@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "release-candidate",
+  "package": "org.tocministries.rdc.mobile",
+  "version_name": "0.1.4",
+  "version_code": 5,
+  "min_api": 26,
+  "target_api": 36,
+  "physical_android_testing": "deferred",
+  "audible_playback": "unverified",
+  "signing_certificate_sha256": "8dcb7e45c95e20b2f124e31fdb0188de48bee6b18dd8905ac24d9c54b339682e",
+  "packages": [
+    {
+      "file": "RDC-Mobile-Android-5.apk",
+      "bytes": 2040335,
+      "sha256": "0523ac9845ba7fb8dbfbbe8429daa6a99dcf32ed5fe7c305edf45cbe960ad619",
+      "variant": "rust",
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ]
+    },
+    {
+      "file": "RDC-Mobile-Android-5-java.apk",
+      "bytes": 53556,
+      "sha256": "e8d048d71d8230736fd16cd7ffbe59805fe687a781a8e6647f7efce7ffa9aab4",
+      "variant": "java",
+      "abis": []
+    }
+  ]
+}

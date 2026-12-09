@@ -2,17 +2,46 @@
 
 <img src="rdc/assets/rdc-logo.png" alt="RDC logo" width="96">
 
+## December 2026 alpha 13
+
+Install the Python worker with Python 3.11 or later. The generic wheel includes the worker. The platform wheels also install `rdc-connect` and its Rust transport. Use one wheel per environment. Compare the downloaded file with the release SHA256SUMS before installation. On macOS, use the matching architecture and minimum system version. These are engineering builds without Apple distribution notarization.
+
+```sh
+python3 -m venv rdc-env
+rdc-env/bin/python -m pip install ./YOUR_DOWNLOADED_WHEEL.whl
+rdc-env/bin/rdc --help
+```
+
+Connect Core includes bounded group dispatch and timing primitives. The packaged `rdc-connect hub-recover` command reads two to four original export receipts concurrently over the existing paired transport. Repeat the nine arguments ROOT LOCAL PEER OWN_ID PEER_ID SERVER_NAME POLICY ORIGINAL SHA256 once per peer. Use the original IDs and expected digests. Inspect every result. A failed group can contain completed reads. Preserve unresolved IDs and retry reads only. See [the local two-peer example](scripts/check_hub.py).
+
+The [mobile sources](native-mobile/) include Apple and Android companions. Build Apple targets in Xcode with your own signing. Android build 5 is an engineering candidate. Voice support varies by provider. Live spoken commands, equipment integration, sustained performance and synchronized effects across arbitrary apps remain unqualified. The group API needs application adapters, authorization and current device budgets.
+
+The portable plugin connects to your configured local worker. The optional hosted gateway is for a single operator. Keep it private. Public ChatGPT registration, isolated user routing and live provider acceptance remain outstanding. Earlier test counts and version notes below describe historical builds.
+
+
 **Independent agent workspaces with a live preview inside your AI app.**
 
 RDC (Remote Desktop Commander) is an independent TOC Ministries project: a free, MIT-licensed local worker for self-hosted use with compatible MCP clients. It provides scoped file operations, durable terminal jobs, independent browser sessions, an embedded live preview in hosts that support MCP Apps, and owner-controlled approvals, pause, and saved-password consent. Optional native desktop and Android ADB tools require owner configuration; Android, iPhone, and iPad Appium adapters also require a prepared device or simulator, UiAutomator2 or XCUITest, and a compatible driver host. Preview modes depend on the AI host, and native mobile input uses the selected device's screen. The owner dashboard manages approvals, permissions, and takeover.
 
 The local worker requires no RDC account, subscription, hosted service, telemetry, or model API key. Optional gateway hosting and your AI provider have their own terms and costs. This repository contains no Desktop Commander proprietary service code or assets.
 
-**Version: 0.1.0a5 (alpha).** The frozen macOS gate passed **256 tests in 106.095 seconds**, with no failures, errors, skips or ResourceWarning lines. The matching runtime was installed and its 52 source inputs were independently verified. This repair keeps the owned-child wait reachable after a termination-backend error and extends the credential dashboard's busy state to grant and decision controls. The a4 private diagnostics, mobile adapters and CRLF fixture correction are preserved. The matching private gateway and plugin **1.0.6** were verified separately. The public release matched all **226 reviewed files** exactly, and its [hosted workflow](https://github.com/TOC-CS/RDC/actions/runs/43707243784) passed on Linux, macOS and Windows: 256 tests on Linux and macOS, and 239 executed tests plus 17 explicit platform skips on Windows. All three test suites recorded zero ResourceWarning lines. Read [verification](docs/VERIFICATION.md), the [audit](docs/AUDIT-2026-11-15.md), [diagnostic limits](docs/DIAGNOSTICS.md), and [mobile setup](docs/MOBILE.md) for executed evidence. Physical devices, native credential providers, production AI-host rendering, native desktop streaming, automatic Mac/Windows VM provisioning, and public ChatGPT web OAuth onboarding retain separate qualification or implementation work. [Platform details](docs/platforms.md).
+**Independent RDC V2 gateway:** RDC also supports a portable standalone, single-operator gateway with private SQLite journaling and a persistent authenticated WebSocket, usable on your own VPS without ChatGPT Sites or any publisher computer. The operator's own device executes tools; the VPS is only the relay. See [self-hosted gateway setup](docs/RDC-STANDALONE-VPS-SETUP-20261120.md) and [public open-source deployment boundaries](docs/RDC-PUBLIC-OPEN-SOURCE-TOPOLOGY-20261120.md). Hosted multi-user OAuth is still under development.
+
+**Mandatory RDC release gate:** five live latency targets plus 30+ correct matched terminal calls demonstrating at least 2x end-to-end speed over Desktop Commander. The standalone gateway additionally needs public TLS/WSS, owner/device pairing, deployed source and protected rollback verification. Synthetic or SSH-tunnel-only timings are not ChatGPT-hosted acceptance evidence.
+
+**Development** Follow [current build instructions](AGENTS.md), [media inspection](docs/media-inspection.md) and [live speed verification](docs/RDC-DIRECT-SPEED-WORKFLOW-20261120.md). Use risk-based tests and retain the independent release gates.
+
+**Preview v7 repair on the 0.1.0a8 production baseline.** Each view is bound to this chat's exact browser/device/native-window session. It shows the live image, cursor when available and viewer controls only. No desktop fallback, dashboard, jobs or session picker. Hiding or closing leaves work running. The resource is `ui://rdc/preview-v7.html`; published v1–v6 aliases remain readable. Native Mac capture works without activating the window; resizing requires the owner's Accessibility grant. [Guided macOS setup](docs/MACOS-SETUP.md) checks the separate RDC Window Preview helper. Shared native input requires owner approval even in trusted mode.
+
+OpenAI's current MCP extension supports inline/fullscreen, not the built-in floating computer-use viewer. RDC now requests inline by default to avoid opening the tall side panel automatically; hosts still control presentation. Outer App branding and separate-chat ChatGPT web acceptance remain distinct checks. See [host contracts](docs/EMBEDDED-HOSTS.md).
+
+**Historical 0.1.0a6 verification.** This release improves preview connection recovery and the private gateway's opening response. A mounted view offers explicit retry after a failed host handshake or an authorized offline/busy response. It retains the selected session and original pending operation, and rejects older responses that could erase a newer availability notice. The gateway queues an online open once and immediately returns its recovery reference. **28 focused UI/tool contracts and 19 gateway contracts passed without skips.** The advertised resource is `ui://rdc/preview-v2.html`, with the published v1 URI retained for compatibility. The owner-private gateway deployment succeeded, and live opens, original-operation recovery and a synthetic browser image were verified separately. Actual ChatGPT rendering remains unobserved at this checkpoint; the local Sites preview relay was unavailable. Read the [alpha.6 verification and limits](docs/VERIFICATION.md#alpha6-preview-reliability) before treating source checks as host acceptance.
+
+**Historical 0.1.0a5 verification.** The frozen macOS gate passed **256 tests in 106.095 seconds**, with no failures, errors, skips or ResourceWarning lines. The matching runtime was installed and its 52 source inputs were independently verified. This repair keeps the owned-child wait reachable after a termination-backend error and extends the credential dashboard's busy state to grant and decision controls. The a4 private diagnostics, mobile adapters and CRLF fixture correction are preserved. The matching private gateway and plugin **1.0.6** were verified separately. The public release matched all **226 reviewed files** exactly, and its [hosted workflow](https://github.com/TOC-CS/RDC/actions/runs/43707243784) passed on Linux, macOS and Windows: 256 tests on Linux and macOS, and 239 executed tests plus 17 explicit platform skips on Windows. All three test suites recorded zero ResourceWarning lines. Read [verification](docs/VERIFICATION.md), the [audit](docs/AUDIT-2026-11-15.md), [diagnostic limits](docs/DIAGNOSTICS.md), and [mobile setup](docs/MOBILE.md) for executed evidence. Physical devices, native credential providers, production AI-host rendering, native desktop streaming, automatic Mac/Windows VM provisioning, and public ChatGPT web OAuth onboarding retain separate qualification or implementation work. [Platform details](docs/platforms.md).
 
 ## What works
 
-- A self-contained MCP Apps preview with the original RDC logo, live screenshots and cursor, session selection, host-negotiated expansion/float, and hide/reopen. In fullscreen, its panel can move and resize within the area allocated by the AI host. Hosts control outer positioning and supported display modes.
+- A self-contained MCP Apps view of the selected live session, with its agent cursor and host display controls. Hiding and reopening the view leaves the work running.
 - A shared HTTP worker and a stdio bridge let ChatGPT/Codex, Claude configurations, and the owner preview use the same browser sessions. Disconnecting the bridge leaves the worker and its sessions running.
 - Independent Playwright Chromium, Firefox, and WebKit contexts. Actual Safari uses configured W3C WebDriver. WebKit is not Safari.
 - Browser text and control observations, fill/click, viewport pointer and keyboard input, navigation, image capture, and session cleanup. Screenshots use MCP image blocks instead of duplicating base64 into model text.
@@ -23,6 +52,7 @@ The local worker requires no RDC account, subscription, hosted service, telemetr
 - An optional outbound device relay for the companion private ChatGPT Sites gateway. It retains request/result state, verifies exact request hashes, and recovers pending results without automatically replaying uncertain actions.
 - Private, bounded incident capture for guarded worker failures and relay outcomes, with a read-only report through `rdc_diagnostics_status` or `rdc diagnostics`. Supported POSIX runtimes capture predefined categories without arguments, raw errors, paths or credentials. Windows capture reports unavailable while worker and relay operations continue. [Diagnostics and recovery](docs/DIAGNOSTICS.md).
 - Optional PyAutoGUI desktop and authorized Android ADB routes, including Android swipe, long press and explicit activity launch. These require OS permissions and device setup. A native screenshot includes the scaling between captured image and logical input coordinates.
+- Installable iOS/Android web companion, native status companions, and owner-native profile onboarding in the development candidate. The signed iPhone companion was installed and launched; native observation, tap, nonsecure typing, secure-screen refusal and cleanup were verified. Choose a [signed Android build 5 release candidate](native-mobile/installers/android-build-5/README.md). Physical Android testing is deferred. See [native build/install instructions](native-mobile/README.md), [mobile onboarding](docs/MOBILE-INSTALL.md), and [qualification limits](docs/releases/RDC-MOBILE-INSTALL-20261123.md). The device-specific iPhone IPA remains private; swipe and complete mobile control are not qualified.
 - Owner-configured Appium sessions for Android through UiAutomator2 and iPhone/iPad through XCUITest. Observe native controls, tap, fill nonsecure fields, swipe, and view privacy-checked screenshots in the existing preview. Physical-device input uses that device's screen; use a separate emulator, simulator or dedicated device for independent work. See [mobile setup](docs/MOBILE.md).
 
 ## Quick start
@@ -41,7 +71,7 @@ On Windows use `.venv\Scripts\python.exe` and `.venv\Scripts\rdc.exe`, and a Win
 
 Initialization defaults to owner review, file operations within the working root, no shell execution, and native desktop input disabled. To grant terminal execution at initialization, add `--allow-exec`. To explicitly grant file access across the host, add `--access-mode full-host`. The account's ordinary OS permissions still apply. To permit agent mutations without per-operation review on a trusted dedicated worker, add `--approval-mode trusted`. Existing initialization is preserved; grants can be edited in its private `config.json` while the service is stopped.
 
-Connect your AI client as described below and ask it to open the RDC preview. For owner administration, open `http://127.0.0.1:8765/`. Run `rdc owner-token` in your own terminal and paste that credential into the administration page. The page retains it only in memory. It is separate from `agent-token`; do not send either credential to an AI conversation. `rdc doctor` reports dependencies and selected capabilities without printing tokens.
+Connect your AI client as described below and ask it to open the RDC preview. The legacy local web administration interface is retired. From your own local terminal, use `rdc native-control status`, `rdc native-control authorize`, or `rdc native-control revoke`. A trusted macOS foreground worker requires a genuine macOS owner authentication before a bounded native control session. Use `rdc owner-review list` for exact pending review requests, `rdc owner-review approve REQUEST_ID` or `rdc owner-review deny REQUEST_ID` for your own explicit decisions, and `rdc owner-review pause` / `rdc owner-review resume` for the existing pause control. Add the same private state directory and local port if non-default. Owner credentials remain private; never send them to an AI conversation. `rdc doctor` reports dependencies without printing tokens.
 
 Default state directory:
 
@@ -53,7 +83,7 @@ Default state directory:
 
 Every command accepts `--state-dir` for a separate worker/profile. Token files are restricted on POSIX. Windows relies on the account profile and deployment ACLs; dedicated Windows ACL hardening remains a release qualification item.
 
-## Connect AI clients to the shared preview
+## Connect AI clients to the shared worker
 
 Start `rdc serve` once. Then configure your client to run:
 
@@ -65,7 +95,7 @@ Add the matching `--state-dir` if the worker uses a custom state directory. `con
 
 Use the ready examples for [Codex](examples/client-codex.toml), [Claude Desktop](examples/client-claude-desktop.json), or [direct HTTP](examples/client-http.py). They contain placeholders for your installation paths. A model can use RDC when its host supports the relevant MCP transport. Client permissions, tool approvals, image support, and context limits still apply.
 
-`rdc stdio` also runs a standalone worker inside one client's process. Its browser sessions end when that process exits and are separate from a separately launched dashboard. Choose `connect` when you want the shared preview.
+`rdc stdio` also runs a standalone worker inside one client's process. Its browser sessions end when that process exits and are separate from a separately launched service. Choose `connect` to retain the worker while each chat keeps its own preview source.
 
 ### Private ChatGPT web gateway
 
@@ -77,33 +107,21 @@ Run the relay alongside the worker, selecting its matching private state:
 rdc relay --config /absolute/path/to/private/relay-config.json
 ```
 
-The local catalog contains **52 tools**. The gateway adds `rdc_connection_status` and `rdc_operation_status`, for **54 tools** when its bundled catalog matches this version. Gateway source deployment and actual rendering inside ChatGPT are separate acceptance checks. An embedded component, a registered route, or a logo asset alone does not establish that the production AI host renders RDC's preview or tool identity.
+The alpha.7 local catalog contains **53 tools**. The gateway adds `rdc_connection_status` and `rdc_operation_status`, for **55 tools** when its bundled catalog matches this version. `rdc_preview_frame` and `rdc_preview_activity` are app-only observers. Gateway source deployment and actual rendering inside ChatGPT are separate acceptance checks. An embedded component, a registered route, or a logo asset alone does not establish that the production AI host renders RDC's preview or tool identity.
 
 The **0.1.0a5** installation was verified separately from its frozen test gate: all 52 live source hashes matched, the complete previous runtime backup matched its inventory, and protected state was preserved. The matching owner-private gateway passed nine tests, TypeScript checking and its production build, then reached terminal deployment success with MCP enabled. Private plugin **1.0.6** passed exact nine-file readback while preserving its App binding, presentation and private audience. Native worker status reported a5, and the diagnostic tool returned an available, ready report with `incomplete: false`. The independent guardian remains undeployed. The concurrent public follow-up records an unresolved "App unavailable" preview; the current release checks do not establish that rendering was repaired. The requested publisher and icon changes, production embedded rendering and an owner-approved live cloud browser workflow remain separate checks. See the [audit evidence](docs/AUDIT-2026-11-15.md#current-chatgpt-connection).
 
 The local stdio package still works without a relay. Hosted clients need a reachable authenticated route; their `127.0.0.1` does not point to the user's computer. Direct HTTP clients that support the worker's bearer authentication can use an appropriately secured endpoint.
 
-The current coordinated host check exposes **53 model-visible tools**, including mobile and diagnostics, matching the 54-tool server catalog with app-only `rdc_preview_frame`. The earlier 41-tool snapshot is historical. Follow the actual tool schemas, including advertised account routing such as `link_id`, and retain the same account through operation recovery. Native mobile listing succeeded with no configured profiles or sessions; tool discovery does not qualify a phone workflow. Catalog freshness and embedded rendering each need their own observation.
+The last coordinated a5 host check exposed **53 model-visible tools**, including mobile and diagnostics, matching the 54-tool server catalog with app-only `rdc_preview_frame`. The earlier 41-tool snapshot is historical. Follow the actual tool schemas, including advertised account routing such as `link_id`, and retain the same account through operation recovery. Native mobile listing succeeded with no configured profiles or sessions; tool discovery does not qualify a phone workflow. Catalog freshness and embedded rendering each need their own observation.
 
 ### Preview window behavior
 
-`rdc_preview_open` opens the embedded component in an MCP Apps-capable host. Pass an existing `session_id` to reopen that specific session. It never creates or cancels a browser session. The worker must stay running. Inline screenshots and ordinary tool results remain available to clients without embedded UI.
+Call `rdc_preview_open` with the `session_id` of the RDC browser or configured device that is doing the work. The host opens one live view for that source. The view displays frames and the agent cursor when available. A missing or ended source stays empty until the task opens a specific new source. Terminal output, session discovery, and approvals use their own tools.
 
-| Control | Effect on the view | Effect on work |
-|---|---|---|
-| Expand / return inline | Requests a mode supported by the host | Session and jobs continue |
-| Float | Requests picture-in-picture when the host offers it | Session and jobs continue |
-| Move / resize panel | Adjusts the panel within the allocated fullscreen canvas | Browser viewport and task remain unchanged |
-| Hide / reopen | Stops frame polling, then reattaches to the same session | No browser close or job cancellation |
-| Dismiss | Requests removal of the view from the host | Worker remains running |
+Hiding, closing, and reopening the view affects observation only. The same browser and jobs continue. The AI host controls its embedded panel and may decline a floating-mode request. On an opted-in Mac, RDC can automatically open a separate movable preview for the selected browser or native window. Closing the preview leaves the source and job running. The local owner can check the setting with `rdc desktop-preview-config status`. A tool response alone does not confirm that a host rendered the preview. See [host contracts](docs/EMBEDDED-HOSTS.md) and [real-host acceptance](docs/ACCEPTANCE.md).
 
-Moving the host's outer window is controlled by the AI application. Standard MCP alone does not guarantee any embedded rendering. See [host contracts](docs/EMBEDDED-HOSTS.md) and [plugin installation](docs/PLUGIN-INSTALL.md). ChatGPT and Claude document MCP Apps support; actual RDC rendering in each production host is a separate acceptance test. Codex's built-in preview does not establish third-party UI support.
-
-The committed UI bundle runs without Node, a CDN, or direct network access from the iframe. To rebuild after editing `rdc/embedded/src`, run `npm ci` and `npm run build` inside `rdc/embedded`. The pinned build preserves bundled dependency licenses.
-
-On the private cloud route, the preview can recover a pending open, session refresh or frame by its existing operation ID. Hiding and reopening retains that recovery identity. If an ended session is reported through pending-operation recovery, the viewer clears that selection, fetches one available-session list and waits for an explicit choice. A newer selection made during recovery is preserved. A bounded recovery deadline eventually asks for a fresh observation; it never silently redispatches an uncertain operation.
-
-The footer identifies pending action reviews and directs the owner to RDC's owner panel on the paired computer. Job and review counts are labeled as the last status check and update when Sessions is refreshed. The embedded component has no owner credential or approval controls. Session labels use the actual browser name where available.
+The committed bundle runs without Node, a CDN, or direct network access from the iframe. To update it, run `npm ci --ignore-scripts` and `npm run build` in `rdc/embedded`, then sync the gateway assets with `cloud-gateway/scripts/sync-rdc-assets.py`. The view can recover the original pending open or frame and request a new read of the same source once expiry is confirmed.
 
 ## Work without taking over the owner's desktop
 
@@ -129,7 +147,7 @@ Interactive stdin delivery accounts for partial pipe writes before marking queue
 
 Logs merge stdout/stderr in arrival order and are capped at 10 MiB per job by default. The worker keeps draining excess output and records truncation. Metadata and retained output remain in the state directory until the owner removes them; there is no automatic retention cleanup or global disk quota in this alpha. A lost worker heartbeat after two minutes is marked interrupted, never assumed completed. A machine restart may terminate running processes. Browser sessions are memory-resident and end with the daemon.
 
-Owner review lasts 15 minutes and persists across a client restart. A request already executing at daemon failure requires investigation; it is not automatically replayed. The dashboard displays the exact action being approved. Read files again after a hash conflict and observe the page again after a stale handle.
+Exact owner review lasts 15 minutes and persists across a client restart. A request already executing at daemon failure requires investigation; it is never automatically replayed. The local owner review command shows the exact requested action before an explicit approval. Native macOS foreground sessions are separate from exact reviews: they expire after the owner-selected 15 to 480 minutes, are revoked by pause or worker exit, and never execute old queued requests. Read files again after a hash conflict and observe the page again after a stale handle.
 
 Cloud mutations require a stable `_rdc_request_id`. Keep that ID and the original arguments after a dropped response. A pending gateway response supplies an `operation_id`; call `rdc_operation_status` with it to retrieve the original result without issuing the action again. Core job retry keys and credential `idempotency_key` values remain separate from this transport request ID. The relay journals admission before execution and retains results before upload. An execution whose outcome is unknown after a crash is reported as uncertain and requires inspection.
 
@@ -149,9 +167,9 @@ The relay automatically reconnects transports and retries delivery of retained r
 
 ## Saved-password permissions
 
-The owner enrolls an existing native credential in the owner administration page by supplying a safe alias, exact HTTPS origin and native item locator. macOS enrollment now requires the specific classic **Keychain file**, server and account. The private version-2 locator binds one HTTPS origin; older server/account-only aliases require removal and re-enrollment before filling. The form never asks for a password or enumerates the vault. It generates an opaque ID and writes the private `credential-locators.json`; advanced owners may edit that mapping privately. Enrollment does not authorize a fill or verify that the native entry exists. With no mapping file, this feature is simply unconfigured. The agent can list safe aliases, request a fill into a fresh observed password field, and inspect request status. It cannot enroll or remove credentials, approve a request, create a persistent grant, or revoke a grant through MCP.
+The existing authenticated local owner API supports enrollment of an existing native credential by alias, exact HTTPS origin and native item locator. Its separate credential permissions remain unchanged; the retired web dashboard is no longer served. macOS enrollment requires the specific classic Keychain file, server and account. The private version-2 locator binds one HTTPS origin. Enrollment does not authorize a fill. The agent cannot enroll or remove credentials or approve credential requests through MCP. See [credential APIs and security boundaries](docs/CREDENTIALS.md).
 
-The existing owner administration page automatically presents pending requests. **Allow Once** authorizes one attempt. **Always Allow for this site** binds the credential, origin, device and mapping until revoked. **Later** dismisses the prompt while work continues. The owner can revoke a grant or remove an alias there. The broker checks consent and pause again before native lookup and before input, and rechecks the actual browser origin, document and password-field type. The initial feature fills only the password field; it does not click Sign in. Revocation blocks future use and does not sign out an already authenticated website session.
+Credential requests retain their separate explicit owner decisions through the authenticated local owner API. Allow Once authorizes one attempt; Always Allow binds the credential, origin, device and mapping until revoked. The broker checks consent, pause, actual origin, document and password-field type before input. A native desktop authorization session never grants credential access or submits a sign-in form.
 
 The macOS helper opens only the selected classic Keychain, requires one matching internet-password item, checks its server/account/HTTPS/port metadata, and reads the password from that same retained item reference. Missing, ambiguous or mismatched items fail before a password read. Windows uses a configured generic Credential Manager target. These routes do not expose arbitrary Apple Passwords/iCloud or Chrome/Edge vault access. Browser-provider autofill and mobile credential adapters remain future work. The automated tests use synthetic credentials and native-API fixtures; actual native vault access still requires platform qualification. See [credential setup, APIs and security boundaries](docs/CREDENTIALS.md).
 
@@ -168,13 +186,13 @@ The service binds to loopback. Remote use needs a secured tunnel or authenticate
 For a guided run inside a real AI host, follow [client acceptance](docs/ACCEPTANCE.md). It covers the actual connection, independent browser, view lifecycle, durable jobs, credential consent and platform evidence.
 
 ```sh
-.venv/bin/python -m pip install '.[browser,test]'
+.venv/bin/python -m pip install '.[browser,test,v2]'
 .venv/bin/python -m playwright install chromium
-.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/rdc_test_budget.py --campaign local-core
 .venv/bin/python scripts/benchmark.py --browser
 ```
 
-Use the installed virtual environment. The managed system Python may contain an older incompatible MCP SDK. Hosted Linux, macOS and Windows results are recorded by exact revision in [verification](docs/VERIFICATION.md). Tests report unavailable browser runtimes as skips. macOS and Windows hardware and permission checks remain separate from protocol fixtures.
+The historical local-core command runs a selected subset. Add relevant tests for each change. Report skips, omissions and platform limits. See [verification](docs/VERIFICATION.md).
 
 Benchmarks report local worker latency and call counts. They do not establish that RDC is faster than Codex or Desktop Commander. Comparable task success, recovery, total round trips, and end-to-end time are the intended performance measures.
 
@@ -184,3 +202,7 @@ See [design](docs/superpowers/specs/2026-11-15-rdc-design.md), [implementation p
 
 Priority next work: public multiuser ChatGPT OAuth onboarding and production host acceptance, native desktop streaming and input handoff, browser tabs/popups/frames/download-upload workflows, actual Safari and native Windows qualification, native credential-provider qualification, mobile device qualification, and packaging/signing. See the platform matrix for precisely what is implemented.
 
+
+## Mobile command-engine preview
+
+See the [client-neutral command engine and setup guide](docs/MOBILE-COMMAND-ENGINE.md). The preview supports bounded device-local commands, native application routing and verified visual gestures. It remains a development candidate pending physical qualification.

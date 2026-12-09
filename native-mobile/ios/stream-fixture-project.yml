@@ -1,0 +1,28 @@
+name: RDCStreamFixture
+options:
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  RDCStreamFixture:
+    type: application
+    platform: iOS
+    sources:
+      - path: RDCNativeStream
+        excludes: [README.md]
+      - path: RDCStreamFixture
+        excludes: [README.md]
+    info:
+      path: generated/StreamFixtureInfo.plist
+      properties:
+        CFBundleDisplayName: RDC Stream Diagnostic
+        CFBundleShortVersionString: "0.1.4"
+        CFBundleVersion: "5"
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.tocministries.rdc.streamfixture
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
