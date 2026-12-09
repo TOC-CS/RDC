@@ -1,10 +1,22 @@
-# Mobile installation for RDC development
+# Install or update RDC on a phone or tablet
 
-For Android 0.1.4, open `native-mobile/installers/android-build-5/README.md` in the matching source release. It lists both signed packages and their checksums. The older development APK uses a different signer.
+Use this procedure with any authorized assistant. For “install the latest RDC on my phone,” start with the native companion.
+
+1. Resolve the intended device from the request and authorized device list. If “my phone” is ambiguous, ask which one. Preserve exclusions. Never substitute another reachable device.
+2. Check the connected RDC tools and the selected device’s current network route. A saved pairing alone cannot confirm reachability. Look for a supported paired wireless installer or a verified native download. Use USB only when the owner explicitly selects it.
+3. If neither wireless option is available, name the missing route, tool or signed build. For a paired phone with no active route, check the network connection and retry discovery on that phone. Offer the web companion separately if useful.
+4. Resolve the latest compatible release in the selected channel. Verify the package against its trusted release record before delivery. Use the available authorized route and leave native approval prompts to the owner. If a request times out, recover its original operation and check device state before attempting another install.
+5. Report discovery, delivery, native installation, installed version and reconnection separately. Read the actual app identity, version and build from the same device and compare them with the selected release. Confirm a fresh connection to that device. Mark missing observations unverified. A link, successful transfer or general gateway status cannot confirm completion.
+
+If discovery finds a pairing but no route and no install was submitted, a useful update is “RDC recognizes your phone, but I can’t reach it over the network yet. Please check its Wi-Fi connection so I can retry. No installation has started.”
 
 ## Choose a package
 
-Use the [companion source and build guide](https://github.com/TOC-CS/RDC/tree/main/native-mobile) for the matching release. Install the signed Android build 5 variant appropriate for the device. Verify its checksum and signer first. Keep an existing installation and its data intact if the signer differs. Apple targets require the owner's current provisioning and signing. A local plugin install supplies guidance only. Never collect signing material in chat.
+For Android, the [build 5 catalogue](https://github.com/TOC-CS/RDC/tree/main/native-mobile/installers/android-build-5) lists two signed variants. Check the matching release before treating either as current. The older development APK uses a different signer.
+
+For iPhone and iPad, use an eligible signed distribution or a provisioned build for that device through a supported network route. The public source alone supplies no installable Apple app. Share a download only when its distribution method supports the selected device.
+
+Use the [companion source and build guide](https://github.com/TOC-CS/RDC/tree/main/native-mobile) for the matching release. For Android, select a compatible variant and verify its checksum and signer first. Keep an existing installation and its data intact if the signer differs. Apple targets require the owner's current provisioning and signing. A local plugin install supplies guidance only. Never collect signing material in chat.
 
 ## Native controls and password prompts
 

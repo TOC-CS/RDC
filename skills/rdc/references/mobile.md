@@ -1,5 +1,7 @@
 # Phones and tablets
 
+For an install or update, follow [wireless mobile installation](mobile-install.md) first. The control sessions below are optional and separate.
+
 Use the connected tool catalog as the authority. Mobile support begins with core 0.1.0a3 and a matching gateway catalog. Confirm that the active worker and gateway have that capability; a prepared release, saved skill or cached host catalog does not establish an active deployment. A responsive dashboard alone does not control a phone's operating system.
 
 ## Select the intended device

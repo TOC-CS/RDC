@@ -9,7 +9,13 @@ Native control is a separate host-side RDC Appium/ADB workflow after owner
 consent. The plugin package is guidance and connection configuration; it
 does not install the companion, worker or mobile driver.
 
-## Install the independent companion
+## Install or update the native companion over the network
+
+Follow the [wireless installation procedure](../skills/rdc/references/mobile-install.md) with the selected device. Check for a supported paired network route or a verified native download first. If neither is available, identify the missing route or build. Use USB only when the owner chooses it.
+
+After installation, check the installed app, version and build on that device, then confirm it reconnects. Report any outstanding step. The optional automation drivers and wired diagnostics below serve separate purposes.
+
+## Install the web companion
 
 The standalone gateway packages a browser-installable progressive web app
 at `/mobile/`. It does not require ChatGPT Sites, Cloudflare, or an app store.
@@ -57,9 +63,11 @@ and iOS version. Follow the maintained Appium device setup and provisioning
 guides linked in [MOBILE.md](MOBILE.md), including owner consent and signed
 WebDriverAgent. Start Appium bound to loopback without insecure features.
 
-Connect via USB initially; approve Trust, Developer Mode and UI Automation
-when required. If your supported Xcode/driver/device combination allows wireless
-debugging, pair explicitly in Xcode first; retain USB as a fallback. Select the
+For this optional control driver, check whether the selected device is
+available wirelessly in Xcode. Follow supported pairing and owner approval
+steps for Trust, Developer Mode and UI Automation when required. If this
+driver requires a cable, explain that limitation and wait for the owner to
+choose wired setup before proceeding. Select the
 exact device identifier shown by Xcode Devices and Simulators. Do not guess it
 or use automatic first-device selection.
 
@@ -82,7 +90,8 @@ consent and when no active work would be interrupted.
 Install compatible Android SDK platform tools, JDK and Appium UiAutomator2
 on the owner-controlled host. Follow the official Android ADB device pairing
 documentation and UiAutomator2 requirements in [MOBILE.md](MOBILE.md).
-Use USB debugging or the Android wireless debugging pairing flow; approve
+Prefer the supported wireless pairing flow. Use USB debugging only if
+the owner selects wired control. Have the owner approve
 the prompt on the selected phone. Confirm the intended serial in `adb devices -l`.
 Start Appium on loopback without insecure features.
 

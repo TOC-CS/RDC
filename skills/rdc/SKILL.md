@@ -1,11 +1,11 @@
 ---
 name: rdc
-description: Use RDC (Remote Desktop Commander) by TOC Ministries for independent browser or configured Android/iPhone/iPad workflows, embedded live previews, file operations, durable jobs, private incident reports, recovery of pending cloud operations, and owner-approved saved-password fills through its connected App.
+description: Use RDC (Remote Desktop Commander) by TOC Ministries for mobile installation and updates, independent browser or configured Android/iPhone/iPad workflows, embedded live previews, file operations, durable jobs, private incident reports, recovery of pending cloud operations, and owner-approved saved-password fills through its connected App.
 ---
 
 # RDC (Remote Desktop Commander)
 
-Use the existing connected RDC App and its current tool schemas. Keep the user's worker, authorization, and task context together. Read [cloud operations](references/cloud-operations.md) when a call is pending or reconnecting, [diagnostics](references/diagnostics.md) for incident reports, [credentials](references/credentials.md) for saved-password fills, [mobile](references/mobile.md) for phones and tablets, and [compatibility](references/compatibility.md) before making platform or host-support claims.
+Use the existing connected RDC App and its current tool schemas. Keep the user's worker, authorization, and task context together. Read [cloud operations](references/cloud-operations.md) when a call is pending or reconnecting, [diagnostics](references/diagnostics.md) for incident reports, [credentials](references/credentials.md) for saved-password fills, [mobile installation](references/mobile-install.md) for phone or tablet installs and updates, [mobile control](references/mobile.md) for operating an app, and [compatibility](references/compatibility.md) before making platform or host-support claims.
 
 ## Speed first: verified RDC versus Desktop Commander qualification
 
@@ -170,7 +170,7 @@ Report actual observations separately from implemented adapters, fixtures, and p
 
 ## Native mobile installation
 
-For iPhone/iPad or Android setup, use [mobile installation](references/mobile-install.md). Distinguish the read-only companion installer from the host-side native control driver. Let the owner complete authentication and keep their password out of chat.
+For “install the latest RDC on my phone” or a tablet update, follow [mobile installation](references/mobile-install.md). Check the selected device for a supported wireless install or native download first. Use USB only if the owner explicitly chooses it. Keep device control setup separate.
 
 ## Continue authorized work in Chat
 

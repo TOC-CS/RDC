@@ -1,9 +1,11 @@
 ---
 name: rdc-setup
-description: Guide first-time RDC connection and native Mac permission setup, or repair a missing Screen Recording or Accessibility grant for RDC Window Preview.
+description: Guide wireless RDC installation and updates on phones and tablets. Help with first-time connections, Mac permissions and RDC Window Preview.
 ---
 
 # Set up RDC
+
+For a phone or tablet install, start with [mobile installation](../rdc/references/mobile-install.md). The Mac preview permissions below apply only to preview tasks.
 
 Use the existing TOC Ministries RDC connection and installed worker. Preserve its App identity, profile, tokens, pairing and grants. The separately named Remote Desktop Commander connector is not the same worker. Do not initialize over existing state or ask the owner to paste tokens into chat.
 
@@ -21,4 +23,4 @@ If an already enabled helper is denied by the actual worker, inspect launch owne
 
 ## Native mobile installation
 
-For iPhone/iPad or Android setup, use [mobile installation](../rdc/references/mobile-install.md). Distinguish the read-only companion installer from the host-side native control driver. Let the owner complete authentication and keep their password out of chat.
+For “install the latest RDC on my phone” or a tablet update, follow [mobile installation](../rdc/references/mobile-install.md). Check the selected device for a supported wireless install or native download first. Use USB only if the owner explicitly chooses it. Keep device control setup separate.
