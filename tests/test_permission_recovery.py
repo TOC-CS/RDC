@@ -50,7 +50,7 @@ class PermissionRecoveryTests(unittest.TestCase):
         recovery=report['next_steps'][0]
         self.assertEqual(recovery['request_argv'],['rdc','setup-macos','--state-dir','/tmp/rdc permission fixture','--capability','capture','--request','screen-recording','--json'])
         self.assertEqual(recovery['verify_argv'],['rdc','setup-macos','--state-dir','/tmp/rdc permission fixture','--capability','capture','--json'])
-        self.assertEqual(recovery['helper_path'],'/tmp/rdc permission fixture/native-window-helper/RDC Window Preview.app')
+        self.assertEqual(recovery['helper_path'],str(Path('/tmp/rdc permission fixture') / 'native-window-helper' / 'RDC Window Preview.app'))
         self.assertFalse(recovery['automatic_grant'])
         self.assertFalse(recovery['automatic_retry'])
         self.assertTrue(recovery['steps'])

@@ -1,0 +1,1333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RDC unified package planning extension v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "kind": {
+      "const": "rdc_unified_package_planning_extension"
+    },
+    "status": {
+      "const": "planning_only"
+    },
+    "install_authorized": {
+      "const": false
+    },
+    "pairing_authorized": {
+      "const": false
+    },
+    "operation_authorized": {
+      "const": false
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "selector_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "host_manifest": {
+          "const": "../../planned-targets.json"
+        },
+        "host_manifest_schema": {
+          "const": 1
+        },
+        "host_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "host_target_count": {
+          "const": 32
+        },
+        "candidate_catalog_schema": {
+          "const": 1
+        },
+        "candidate_catalog_unchanged": {
+          "const": true
+        },
+        "release_schema_version": {
+          "type": "null"
+        },
+        "release_trust_root": {
+          "type": "null"
+        },
+        "source_plan_sha256": {
+          "type": "object",
+          "properties": {
+            "device_packaging": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "wireless_core": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "universal_device_expansion": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "equip_unified_package": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "device_packaging",
+            "wireless_core",
+            "universal_device_expansion",
+            "equip_unified_package"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "selector_revision",
+        "host_manifest",
+        "host_manifest_schema",
+        "host_manifest_sha256",
+        "host_target_count",
+        "candidate_catalog_schema",
+        "candidate_catalog_unchanged",
+        "release_schema_version",
+        "release_trust_root",
+        "source_plan_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "logical_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "components": {
+          "type": "object",
+          "properties": {
+            "rdc-desktop": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "RDC Desktop"
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "purpose"
+              ],
+              "additionalProperties": false
+            },
+            "rdc-mobile": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "RDC Mobile"
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "purpose"
+              ],
+              "additionalProperties": false
+            },
+            "rdc-connect": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "RDC Connect"
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "purpose"
+              ],
+              "additionalProperties": false
+            },
+            "rdc-connect-core": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "RDC Connect Core"
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "purpose"
+              ],
+              "additionalProperties": false
+            },
+            "rdc-mcp": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "RDC MCP"
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "purpose"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rdc-desktop",
+            "rdc-mobile",
+            "rdc-connect",
+            "rdc-connect-core",
+            "rdc-mcp"
+          ],
+          "additionalProperties": false
+        },
+        "existing_package_identity": {
+          "const": "preserve_and_verify"
+        },
+        "single_shared_package": {
+          "const": true
+        },
+        "standalone_supported": {
+          "const": true
+        },
+        "equip_inclusion": {
+          "const": "mandatory_shared_install_or_adopt"
+        },
+        "consumers": {
+          "const": [
+            "standalone",
+            "equip-administration",
+            "equip-stewardship",
+            "equip-ministry",
+            "equip-production",
+            "equip-digital",
+            "equip-technology",
+            "all_future_supported_equip_suites"
+          ]
+        },
+        "owner_references": {
+          "const": "one_record_per_suite_or_standalone"
+        },
+        "protocol_contract": {
+          "const": "existing_shared_RDC_Connect_Core_ADR_pending"
+        },
+        "install_lifecycle": {
+          "const": [
+            "detect",
+            "verify",
+            "adopt_or_stage",
+            "health_check",
+            "activate_if_authorized",
+            "update",
+            "repair",
+            "rollback",
+            "explicit_reference_aware_remove"
+          ]
+        }
+      },
+      "required": [
+        "logical_reference",
+        "components",
+        "existing_package_identity",
+        "single_shared_package",
+        "standalone_supported",
+        "equip_inclusion",
+        "consumers",
+        "owner_references",
+        "protocol_contract",
+        "install_lifecycle"
+      ],
+      "additionalProperties": false
+    },
+    "invariants": {
+      "type": "object",
+      "properties": {
+        "gateway": {
+          "const": "existing_single_optional_vps_only"
+        },
+        "connection_modes": {
+          "const": [
+            "network",
+            "direct",
+            "hub",
+            "hybrid"
+          ]
+        },
+        "hub_required": {
+          "const": false
+        },
+        "direct_pair_and_trio_required": {
+          "const": true
+        },
+        "standby_hub_optional": {
+          "const": true
+        },
+        "offline_core_required": {
+          "const": true
+        },
+        "aws_runtime_dependency": {
+          "const": false
+        },
+        "automatic_permission_grants": {
+          "const": false
+        },
+        "no_uncertain_mutation_replay": {
+          "const": true
+        },
+        "control_media_bulk_separate": {
+          "const": true
+        },
+        "existing_host_selector_reused": {
+          "const": true
+        },
+        "existing_mcp_contract_reused": {
+          "const": true
+        },
+        "remote_device_recommendation_separate": {
+          "const": true
+        },
+        "signed_release_gate_required": {
+          "const": true
+        },
+        "all_new_profiles_pending_qualification": {
+          "const": true
+        }
+      },
+      "required": [
+        "gateway",
+        "connection_modes",
+        "hub_required",
+        "direct_pair_and_trio_required",
+        "standby_hub_optional",
+        "offline_core_required",
+        "aws_runtime_dependency",
+        "automatic_permission_grants",
+        "no_uncertain_mutation_replay",
+        "control_media_bulk_separate",
+        "existing_host_selector_reused",
+        "existing_mcp_contract_reused",
+        "remote_device_recommendation_separate",
+        "signed_release_gate_required",
+        "all_new_profiles_pending_qualification"
+      ],
+      "additionalProperties": false
+    },
+    "family_registry": {
+      "type": "object",
+      "properties": {
+        "DEV-01": {
+          "const": "Computers and servers"
+        },
+        "DEV-02": {
+          "const": "Mobile and wearable"
+        },
+        "DEV-03": {
+          "const": "TVs and streaming devices"
+        },
+        "DEV-04": {
+          "const": "Projectors, LED walls and presentation displays"
+        },
+        "DEV-05": {
+          "const": "Digital signage and kiosks"
+        },
+        "DEV-06": {
+          "const": "Consumer audio, AV receivers and soundbars"
+        },
+        "DEV-07": {
+          "const": "Professional audio"
+        },
+        "DEV-08": {
+          "const": "Network cameras, PTZ and authorized NVR"
+        },
+        "DEV-09": {
+          "const": "Broadcast, conferencing and AV routing"
+        },
+        "DEV-10": {
+          "const": "Lighting and stage equipment"
+        },
+        "DEV-11": {
+          "const": "Smart home and building systems"
+        },
+        "DEV-12": {
+          "const": "Networking and infrastructure"
+        },
+        "DEV-13": {
+          "const": "Peripherals, music and assistive technology"
+        },
+        "DEV-14": {
+          "const": "Embedded and legacy hardware"
+        },
+        "DEV-15": {
+          "const": "Automotive, vehicle consoles and electric vehicles"
+        },
+        "DEV-16": {
+          "const": "Drones, aircraft controllers and aerial cinematography"
+        }
+      },
+      "required": [
+        "DEV-01",
+        "DEV-02",
+        "DEV-03",
+        "DEV-04",
+        "DEV-05",
+        "DEV-06",
+        "DEV-07",
+        "DEV-08",
+        "DEV-09",
+        "DEV-10",
+        "DEV-11",
+        "DEV-12",
+        "DEV-13",
+        "DEV-14",
+        "DEV-15",
+        "DEV-16"
+      ],
+      "additionalProperties": false
+    },
+    "dispositions": {
+      "const": [
+        "native_install_candidate",
+        "companion_setup_required",
+        "adapter_only",
+        "dev_test_only",
+        "restricted",
+        "unsupported"
+      ]
+    },
+    "roles": {
+      "const": [
+        "native_peer",
+        "companion",
+        "controller_adapter",
+        "external_bridge"
+      ]
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+          },
+          "family_id": {
+            "enum": [
+              "DEV-01",
+              "DEV-02",
+              "DEV-03",
+              "DEV-04",
+              "DEV-05",
+              "DEV-06",
+              "DEV-07",
+              "DEV-08",
+              "DEV-09",
+              "DEV-10",
+              "DEV-11",
+              "DEV-12",
+              "DEV-13",
+              "DEV-14",
+              "DEV-15",
+              "DEV-16"
+            ]
+          },
+          "device_classes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "platform_family": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+          },
+          "selection_scope": {
+            "enum": [
+              "local_host_install",
+              "remote_device"
+            ]
+          },
+          "role": {
+            "enum": [
+              "native_peer",
+              "companion",
+              "controller_adapter",
+              "external_bridge"
+            ]
+          },
+          "planned_disposition": {
+            "enum": [
+              "native_install_candidate",
+              "companion_setup_required",
+              "adapter_only",
+              "dev_test_only",
+              "restricted",
+              "unsupported"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "research_restricted"
+            ]
+          },
+          "u_stage": {
+            "enum": [
+              "U0",
+              "U1",
+              "U2",
+              "U3",
+              "U4",
+              "U5",
+              "U6"
+            ]
+          },
+          "host_target_refs": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "android-aarch64-companion",
+                "android-armv7-companion",
+                "chromeos-aarch64-companion",
+                "chromeos-x86-64-companion",
+                "freebsd-aarch64-lite",
+                "freebsd-x86-64-lite",
+                "ios-aarch64-companion",
+                "ipados-aarch64-companion",
+                "linux-aarch64-glibc-compat",
+                "linux-aarch64-glibc-standard",
+                "linux-aarch64-musl-lite",
+                "linux-armv7-glibc-lite",
+                "linux-powerpc64-glibc-lite",
+                "linux-riscv64-glibc-lite",
+                "linux-x86-64-glibc-compat",
+                "linux-x86-64-glibc-standard",
+                "linux-x86-64-musl-lite",
+                "linux-x86-glibc-lite",
+                "macos-aarch64-compat",
+                "macos-aarch64-standard",
+                "macos-intel-legacy-lite",
+                "macos-x86-64-compat",
+                "macos-x86-64-standard",
+                "windows-aarch64-10-lite",
+                "windows-aarch64-compat",
+                "windows-aarch64-standard",
+                "windows-x86-10-lite",
+                "windows-x86-64-10-lite",
+                "windows-x86-64-compat",
+                "windows-x86-64-legacy-lite",
+                "windows-x86-64-standard",
+                "windows-x86-legacy-lite"
+              ]
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "rdc-desktop",
+                "rdc-mobile",
+                "rdc-connect",
+                "rdc-connect-core",
+                "rdc-mcp"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "device_match": {
+            "type": "object",
+            "properties": {
+              "vendor_candidates": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "model_allowlist": {
+                "type": "null"
+              },
+              "firmware_range": {
+                "type": "null"
+              },
+              "os_build_range": {
+                "type": "null"
+              },
+              "cpu_arch_candidates": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "x86_64",
+                    "x86",
+                    "aarch64",
+                    "armv7",
+                    "riscv64",
+                    "powerpc64"
+                  ]
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "abi_candidates": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "api_level_range": {
+                "type": "null"
+              },
+              "page_size_bytes_candidates": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    4096,
+                    16384
+                  ]
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "vendor_candidates",
+              "model_allowlist",
+              "firmware_range",
+              "os_build_range",
+              "cpu_arch_candidates",
+              "abi_candidates",
+              "api_level_range",
+              "page_size_bytes_candidates"
+            ],
+            "additionalProperties": false
+          },
+          "required_observations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "package_formats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "distribution_channels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "requirements": {
+            "type": "object",
+            "properties": {
+              "sdk_runtime_candidates": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "sdk_version": {
+                "type": "null"
+              },
+              "minimum_ram_mib": {
+                "type": "null"
+              },
+              "minimum_disk_mib": {
+                "type": "null"
+              },
+              "protocol_version_range": {
+                "type": "null"
+              },
+              "dependency_version_ranges": {
+                "type": "null"
+              },
+              "license_review": {
+                "const": "pending"
+              }
+            },
+            "required": [
+              "sdk_runtime_candidates",
+              "sdk_version",
+              "minimum_ram_mib",
+              "minimum_disk_mib",
+              "protocol_version_range",
+              "dependency_version_ranges",
+              "license_review"
+            ],
+            "additionalProperties": false
+          },
+          "adapter_contract": {
+            "type": "object",
+            "properties": {
+              "protocol_candidates": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "capability_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "capability_status": {
+                "const": "proposed"
+              },
+              "adapter_id": {
+                "type": "null"
+              },
+              "adapter_version": {
+                "type": "null"
+              },
+              "feedback_level": {
+                "const": "unknown"
+              },
+              "transport_qualification": {
+                "const": "pending"
+              }
+            },
+            "required": [
+              "protocol_candidates",
+              "capability_ids",
+              "capability_status",
+              "adapter_id",
+              "adapter_version",
+              "feedback_level",
+              "transport_qualification"
+            ],
+            "additionalProperties": false
+          },
+          "policy": {
+            "type": "object",
+            "properties": {
+              "debug_only": {
+                "type": "boolean"
+              },
+              "production_debug_allowed": {
+                "const": false
+              },
+              "expiration_policy": {
+                "enum": [
+                  "not_applicable",
+                  "observed_valid_entitlement_required"
+                ]
+              },
+              "required_grants": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "review_requirements": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "unknown_facts": {
+                "const": "block_selection"
+              },
+              "native_os_control_claim": {
+                "const": false
+              },
+              "allow_silent_enrollment": {
+                "const": false
+              },
+              "allow_unsafe_actuation": {
+                "const": false
+              }
+            },
+            "required": [
+              "debug_only",
+              "production_debug_allowed",
+              "expiration_policy",
+              "required_grants",
+              "review_requirements",
+              "unknown_facts",
+              "native_os_control_claim",
+              "allow_silent_enrollment",
+              "allow_unsafe_actuation"
+            ],
+            "additionalProperties": false
+          },
+          "lifecycle": {
+            "type": "object",
+            "properties": {
+              "install_method": {
+                "enum": [
+                  "qualified_host_installer",
+                  "platform_supported_owner_setup",
+                  "qualified_host_adapter_bundle",
+                  "no_automatic_install"
+                ]
+              },
+              "adopt_method": {
+                "const": "verify_existing_compatible_identity"
+              },
+              "update_method": {
+                "const": "verified_platform_specific_staging_pending"
+              },
+              "rollback_method": {
+                "const": "verified_platform_specific_recovery_pending"
+              },
+              "remove_method": {
+                "const": "explicit_reference_aware_removal"
+              },
+              "remote_pairing_separate": {
+                "const": true
+              }
+            },
+            "required": [
+              "install_method",
+              "adopt_method",
+              "update_method",
+              "rollback_method",
+              "remove_method",
+              "remote_pairing_separate"
+            ],
+            "additionalProperties": false
+          },
+          "artifact": {
+            "type": "object",
+            "properties": {
+              "package_version": {
+                "type": "null"
+              },
+              "component_versions": {
+                "type": "null"
+              },
+              "source_revision": {
+                "type": "null"
+              },
+              "filename": {
+                "type": "null"
+              },
+              "sha256": {
+                "type": "null"
+              },
+              "signature": {
+                "type": "null"
+              },
+              "signer_id": {
+                "type": "null"
+              },
+              "provenance": {
+                "type": "null"
+              },
+              "release_channel": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "package_version",
+              "component_versions",
+              "source_revision",
+              "filename",
+              "sha256",
+              "signature",
+              "signer_id",
+              "provenance",
+              "release_channel"
+            ],
+            "additionalProperties": false
+          },
+          "qualification": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "planned",
+                  "restricted"
+                ]
+              },
+              "evidence_ref": {
+                "type": "null"
+              },
+              "actual_model": {
+                "type": "null"
+              },
+              "actual_firmware": {
+                "type": "null"
+              },
+              "actual_os_build": {
+                "type": "null"
+              },
+              "physical_tested": {
+                "const": false
+              },
+              "release_qualified": {
+                "const": false
+              }
+            },
+            "required": [
+              "status",
+              "evidence_ref",
+              "actual_model",
+              "actual_firmware",
+              "actual_os_build",
+              "physical_tested",
+              "release_qualified"
+            ],
+            "additionalProperties": false
+          },
+          "install_authorized": {
+            "const": false
+          },
+          "pairing_authorized": {
+            "const": false
+          },
+          "operation_authorized": {
+            "const": false
+          },
+          "boundary": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "family_id",
+          "device_classes",
+          "platform_family",
+          "selection_scope",
+          "role",
+          "planned_disposition",
+          "priority",
+          "u_stage",
+          "host_target_refs",
+          "components",
+          "device_match",
+          "required_observations",
+          "package_formats",
+          "distribution_channels",
+          "requirements",
+          "adapter_contract",
+          "policy",
+          "lifecycle",
+          "artifact",
+          "qualification",
+          "install_authorized",
+          "pairing_authorized",
+          "operation_authorized",
+          "boundary"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "planned_disposition": {
+                  "const": "dev_test_only"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "policy": {
+                  "properties": {
+                    "debug_only": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "planned_disposition": {
+                  "const": "restricted"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "qualification": {
+                  "properties": {
+                    "status": {
+                      "const": "restricted"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "planned_disposition": {
+                  "const": "adapter_only"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "selection_scope": {
+                  "const": "remote_device"
+                },
+                "role": {
+                  "enum": [
+                    "controller_adapter",
+                    "external_bridge"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "planned_disposition": {
+                  "const": "native_install_candidate"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "selection_scope": {
+                  "const": "local_host_install"
+                },
+                "role": {
+                  "const": "native_peer"
+                },
+                "host_target_refs": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "selection_scope": {
+                  "const": "local_host_install"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "host_target_refs": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "planned_disposition": {
+                  "const": "restricted"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "lifecycle": {
+                  "properties": {
+                    "install_method": {
+                      "const": "no_automatic_install"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 14,
+      "uniqueItems": true
+    },
+    "release_gates": {
+      "const": [
+        "verify_host_or_target_observations",
+        "match_exact_platform_model_firmware_cpu_abi_api",
+        "verify_resource_limits_and_page_size",
+        "resolve_common_component_and_protocol_versions",
+        "verify_supported_distribution_license_and_permissions",
+        "deny_expired_debug_or_revoked_artifacts",
+        "verify_trusted_signature_hash_provenance_and_rollback_metadata",
+        "verify_actual_install_launch_and_removal",
+        "verify_update_rollback_and_interruption_recovery",
+        "verify_pairing_revocation_privacy_and_operation_readback",
+        "verify_offline_sleep_reconnect_identity_and_safe_manual_override",
+        "verify_device_specific_performance_under_media_load",
+        "require_explicit_install_and_separate_capability_authority"
+      ]
+    },
+    "official_reference_checks": {
+      "type": "object",
+      "properties": {
+        "android_tv_distribution": {
+          "const": "https://developer.android.com/training/tv/publishing/distribute"
+        },
+        "vega_package_architecture": {
+          "const": "https://developer.amazon.com/docs/vega/latest/run-apps"
+        },
+        "lg_developer_expiration": {
+          "const": "https://webostv.developer.lge.com/develop/getting-started/developer-mode-app"
+        },
+        "roku_external_control_policy": {
+          "const": "https://developer.roku.com/dev/docs/external-control-api"
+        },
+        "automotive_apple_carplay": {
+          "const": "https://developer.apple.com/carplay/"
+        },
+        "automotive_apple_entitlement": {
+          "const": "https://developer.apple.com/documentation/carplay/preparing-your-ios-app-for-carplay-development"
+        },
+        "automotive_apple_usb_wireless": {
+          "const": "https://support.apple.com/guide/iphone/connect-to-carplay-iph6860e6b53/ios"
+        },
+        "automotive_apple_accessories": {
+          "const": "https://developer.apple.com/documentation/externalaccessory/"
+        },
+        "automotive_android_cars": {
+          "const": "https://developer.android.com/training/cars"
+        },
+        "automotive_android_car_hardware": {
+          "const": "https://developer.android.com/training/cars/apps/library/car-hardware-api"
+        },
+        "automotive_android_auto_connection": {
+          "const": "https://support.google.com/androidauto/answer/6348019"
+        },
+        "automotive_android_car_distribution": {
+          "const": "https://developer.android.com/training/cars/distribute"
+        },
+        "automotive_android_car_quality": {
+          "const": "https://developer.android.com/docs/quality-guidelines/car-app-quality"
+        },
+        "automotive_android_vehicle_isolation": {
+          "const": "https://source.android.com/docs/automotive/security/vehicle_system_isolation"
+        },
+        "automotive_android_vehicle_properties": {
+          "const": "https://developer.android.com/reference/android/car/VehiclePropertyIds"
+        },
+        "automotive_tesla_fleet": {
+          "const": "https://developer.tesla.com/docs/fleet-api/"
+        },
+        "automotive_tesla_scopes": {
+          "const": "https://developer.tesla.com/docs/fleet-api/authentication/overview"
+        },
+        "automotive_tesla_keys": {
+          "const": "https://developer.tesla.com/docs/fleet-api/virtual-keys/overview"
+        },
+        "automotive_tesla_commands": {
+          "const": "https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-commands"
+        },
+        "automotive_tesla_data": {
+          "const": "https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-endpoints"
+        },
+        "automotive_tesla_billing": {
+          "const": "https://developer.tesla.com/docs/fleet-api/billing-and-limits"
+        },
+        "automotive_tesla_telemetry": {
+          "const": "https://developer.tesla.com/docs/fleet-api/fleet-telemetry"
+        },
+        "cinematography_dji_msdk5": {
+          "const": "https://developer.dji.com/doc/mobile-sdk-tutorial/en/index.html"
+        },
+        "cinematography_dji_msdk4": {
+          "const": "https://developer.dji.com/mobile-sdk-v4"
+        },
+        "cinematography_dji_supported_legacy": {
+          "const": "https://developer.dji.com/document/52b7f3b9-a773-47b3-b9e5-71c7a3190736"
+        },
+        "cinematography_dji_sdk_routes": {
+          "const": "https://developer.dji.com/"
+        },
+        "cinematography_parrot_sdk": {
+          "const": "https://developer.parrot.com/docs/index.html"
+        },
+        "cinematography_parrot_olympe": {
+          "const": "https://developer.parrot.com/docs/olympe/overview.html"
+        },
+        "cinematography_parrot_ios": {
+          "const": "https://developer.parrot.com/docs/groundsdk-ios/overview.html"
+        },
+        "cinematography_parrot_android": {
+          "const": "https://developer.parrot.com/docs/groundsdk-android/overview.html"
+        },
+        "cinematography_px4": {
+          "const": "https://docs.px4.io/main/en/companion_computer/"
+        },
+        "cinematography_mavsdk": {
+          "const": "https://mavsdk.mavlink.io/main/en/"
+        },
+        "cinematography_ardupilot": {
+          "const": "https://ardupilot.ardupilot.org/dev/docs/companion-computers.html"
+        },
+        "cinematography_canon": {
+          "const": "https://www.usa.canon.com/support/sdk"
+        },
+        "cinematography_canon_pro": {
+          "const": "https://developercommunity.usa.canon.com/s/"
+        },
+        "cinematography_apple_pro_video": {
+          "const": "https://developer.apple.com/documentation/professional_video_applications"
+        },
+        "cinematography_fcpxml": {
+          "const": "https://developer.apple.com/documentation/professional-video-applications/fcpxml-reference"
+        },
+        "cinematography_premiere": {
+          "const": "https://developer.adobe.com/premiere-pro/uxp/plugins/"
+        },
+        "cinematography_premiere_distribution": {
+          "const": "https://developer.adobe.com/premiere-pro/uxp/plugins/distribution/install/"
+        },
+        "cinematography_resolve_release_notes": {
+          "const": "https://www.blackmagicdesign.com/support/partial/llm-release-notes-summary"
+        },
+        "cinematography_atem": {
+          "const": "https://www.blackmagicdesign.com/developer/products/atem/overview"
+        },
+        "cinematography_atem_sdk": {
+          "const": "https://www.blackmagicdesign.com/in/developer/products/atem/sdk-and-software"
+        },
+        "cinematography_obs": {
+          "const": "https://obsproject.com/kb/remote-control-guide"
+        },
+        "cinematography_aerocaster": {
+          "const": "https://www.roland.com/global/products/aerocaster/"
+        },
+        "cinematography_aerocaster_permissions": {
+          "const": "https://support.roland.com/hc/en-us/articles/7623426334107-AeroCaster-Troubleshooting-Privacy-Settings-Issues"
+        },
+        "cinematography_faa": {
+          "const": "https://www.faa.gov/uas/commercial_operators"
+        },
+        "cinematography_faa_remote_id": {
+          "const": "https://www.faa.gov/uas/getting_started/remote_id"
+        }
+      },
+      "required": [
+        "android_tv_distribution",
+        "vega_package_architecture",
+        "lg_developer_expiration",
+        "roku_external_control_policy",
+        "automotive_apple_carplay",
+        "automotive_apple_entitlement",
+        "automotive_apple_usb_wireless",
+        "automotive_apple_accessories",
+        "automotive_android_cars",
+        "automotive_android_car_hardware",
+        "automotive_android_auto_connection",
+        "automotive_android_car_distribution",
+        "automotive_android_car_quality",
+        "automotive_android_vehicle_isolation",
+        "automotive_android_vehicle_properties",
+        "automotive_tesla_fleet",
+        "automotive_tesla_scopes",
+        "automotive_tesla_keys",
+        "automotive_tesla_commands",
+        "automotive_tesla_data",
+        "automotive_tesla_billing",
+        "automotive_tesla_telemetry",
+        "cinematography_dji_msdk5",
+        "cinematography_dji_msdk4",
+        "cinematography_dji_supported_legacy",
+        "cinematography_dji_sdk_routes",
+        "cinematography_parrot_sdk",
+        "cinematography_parrot_olympe",
+        "cinematography_parrot_ios",
+        "cinematography_parrot_android",
+        "cinematography_px4",
+        "cinematography_mavsdk",
+        "cinematography_ardupilot",
+        "cinematography_canon",
+        "cinematography_canon_pro",
+        "cinematography_apple_pro_video",
+        "cinematography_fcpxml",
+        "cinematography_premiere",
+        "cinematography_premiere_distribution",
+        "cinematography_resolve_release_notes",
+        "cinematography_atem",
+        "cinematography_atem_sdk",
+        "cinematography_obs",
+        "cinematography_aerocaster",
+        "cinematography_aerocaster_permissions",
+        "cinematography_faa",
+        "cinematography_faa_remote_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "kind",
+    "status",
+    "install_authorized",
+    "pairing_authorized",
+    "operation_authorized",
+    "base",
+    "product",
+    "invariants",
+    "family_registry",
+    "dispositions",
+    "roles",
+    "profiles",
+    "release_gates",
+    "official_reference_checks"
+  ],
+  "additionalProperties": false
+}

@@ -58,7 +58,7 @@ class TerminalLaunchRecoveryTests(unittest.TestCase):
                 self.assertTrue(recovered["reused"])
                 self.assertEqual(recovered["job"]["id"],jid)
                 self.assertEqual(recovered["job"]["status"],"completed")
-                self.assertEqual(recovered["output"]["text"],"ORIGINAL\n")
+                self.assertEqual(recovered["output"]["text"],"ORIGINAL"+os.linesep)
                 self.assertEqual((self.root/marker).read_text(),"x")
 
     def test_post_launch_snapshot_failure_retains_identity(self):
@@ -73,7 +73,7 @@ class TerminalLaunchRecoveryTests(unittest.TestCase):
         self.assertTrue(recovered["ok"],recovered)
         self.assertEqual(recovered["job"]["id"],jid)
         self.assertTrue(recovered["reused"])
-        self.assertEqual(recovered["output"]["text"],"ORIGINAL\n")
+        self.assertEqual(recovered["output"]["text"],"ORIGINAL"+os.linesep)
         self.assertEqual((self.root/"snapshot.txt").read_text(),"x")
 
 @unittest.skipUnless(sys.platform=="darwin","macOS warm worker")

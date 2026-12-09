@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "scope": "controller_action_planning_contract",
+  "status": "proposed",
+  "source": "existing RDC Connect Core and common MCP contract; no new public tools",
+  "install_authorized": false,
+  "pairing_authorized": false,
+  "operation_authorized": false,
+  "automatic_replay_authorized": false,
+  "action_map": [
+    {
+      "action_id": "channel.tune",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        },
+        {
+          "name": "channel",
+          "type": "qualified_channel_identifier"
+        }
+      ],
+      "expected_readback": "channel.current",
+      "required_grant": "channel_control",
+      "confirmation": "scoped_owner_grant",
+      "qualification": "pending_device_specific",
+      "notes": "Resolve the target tuner, source and channel lineup; a text or numeric channel identifier may include subchannels. Use a documented tuning API or separately qualified visible digit-entry workflow."
+    },
+    {
+      "action_id": "channel.up",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        }
+      ],
+      "expected_readback": "channel.current",
+      "required_grant": "channel_control",
+      "confirmation": "scoped_owner_grant",
+      "qualification": "pending_device_specific",
+      "notes": "Advance only the selected channel source."
+    },
+    {
+      "action_id": "channel.down",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        }
+      ],
+      "expected_readback": "channel.current",
+      "required_grant": "channel_control",
+      "confirmation": "scoped_owner_grant",
+      "qualification": "pending_device_specific",
+      "notes": "Move to previous channel on the selected source."
+    },
+    {
+      "action_id": "settings.open",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        },
+        {
+          "name": "section_id",
+          "type": "advertised_settings_section"
+        }
+      ],
+      "expected_readback": "settings.current",
+      "required_grant": "settings_navigation",
+      "confirmation": "scoped_owner_grant",
+      "qualification": "pending_device_specific",
+      "notes": "Use permitted menu navigation or a documented settings route."
+    },
+    {
+      "action_id": "settings.read",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        },
+        {
+          "name": "setting_id",
+          "type": "advertised_setting_id"
+        }
+      ],
+      "expected_readback": "settings.current",
+      "required_grant": "settings_read",
+      "confirmation": "scoped_owner_grant",
+      "qualification": "pending_device_specific",
+      "notes": "Read actual supported settings, never secrets or credential fields."
+    },
+    {
+      "action_id": "settings.set",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        },
+        {
+          "name": "setting_id",
+          "type": "advertised_setting_id"
+        },
+        {
+          "name": "value",
+          "type": "device_qualified_typed_value"
+        }
+      ],
+      "expected_readback": "settings.current",
+      "required_grant": "settings_write",
+      "confirmation": "review_sensitive_or_disruptive_change",
+      "qualification": "pending_device_specific",
+      "notes": "Validate per-setting type/range/enum and target. Preserve parental, account, network security and privacy protections; sensitive changes require separate review."
+    },
+    {
+      "action_id": "app.list",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        }
+      ],
+      "expected_readback": "app.inventory",
+      "required_grant": "app_inventory_read",
+      "confirmation": "scoped_owner_grant",
+      "qualification": "pending_device_specific",
+      "notes": "Return the visible or API-reported installed applications."
+    },
+    {
+      "action_id": "app.launch",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        },
+        {
+          "name": "app_id",
+          "type": "verified_installed_app_id"
+        }
+      ],
+      "expected_readback": "app.install_status",
+      "required_grant": "app_launch",
+      "confirmation": "scoped_owner_grant",
+      "qualification": "pending_device_specific",
+      "notes": "Resolve exact app identity and launch through a supported app interface."
+    },
+    {
+      "action_id": "app.install",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        },
+        {
+          "name": "app_id",
+          "type": "approved_store_app_id"
+        }
+      ],
+      "expected_readback": "app.install_status",
+      "required_grant": "app_install",
+      "confirmation": "confirm_exact_app_and_any_purchase",
+      "qualification": "pending_device_specific",
+      "notes": "Use device-supported official store or permitted distribution. No unapproved account, payment, sideload, developer-mode activation or signature bypass."
+    },
+    {
+      "action_id": "app.uninstall",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        },
+        {
+          "name": "app_id",
+          "type": "verified_installed_app_id"
+        }
+      ],
+      "expected_readback": "app.inventory",
+      "required_grant": "app_remove",
+      "confirmation": "confirm_exact_app_removal",
+      "qualification": "pending_device_specific",
+      "notes": "Confirm the exact application, local data consequences and protected/system-app exclusions. Never assume cache clearing is uninstall."
+    },
+    {
+      "action_id": "app.cache_clear",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        },
+        {
+          "name": "app_id",
+          "type": "verified_installed_app_id"
+        }
+      ],
+      "expected_readback": "app.cache_bytes",
+      "required_grant": "app_cache_maintenance",
+      "confirmation": "confirm_scope_if_data_loss_or_session_impact",
+      "qualification": "pending_device_specific",
+      "notes": "Clear only the app cache using the supported action. Never substitute clear data, reset, credential removal or uninstall. Read back cache/storage when available."
+    },
+    {
+      "action_id": "storage.read",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_device_id"
+        }
+      ],
+      "expected_readback": "storage.available",
+      "required_grant": "storage_read",
+      "confirmation": "scoped_owner_grant",
+      "qualification": "pending_device_specific",
+      "notes": "Report actual available storage and app storage if supported."
+    }
+  ],
+  "route_contract": {
+    "direct_api": "Use only exact documented, observed, model/firmware-qualified semantic commands.",
+    "observed_ui_workflow": "Use separately qualified navigation plus fresh authorized screen/menu observations. Require current context and exact target, step-by-step preconditions and final readback; stop on ambiguous menus or unexpected dialogs. No blind key macros for destructive actions.",
+    "physical_keys": "Only emit specifically qualified buttons/digits. No inference of direct tuning or management authority from a button list. If no state readback, report dispatch rather than completion.",
+    "companion": "App-scoped actions only; no inferred system-wide privileges.",
+    "selection": "Prefer supported direct API, then qualified observed UI, then explicitly requested and permitted physical key route. Require matching model/firmware and current device session.",
+    "confirmation": "Use existing per-operation permission, owner confirmation where needed, exact original ID and per-target response; no retry after uncertain mutation."
+  },
+  "examples": [
+    {
+      "request": "Turn to channel 2",
+      "action_id": "channel.tune",
+      "arguments": {
+        "channel": "2"
+      },
+      "route": "direct_api_or_separately_qualified_observed_ui",
+      "success": "fresh channel.current equals requested channel on intended source"
+    },
+    {
+      "request": "Change the TV picture mode to Cinema",
+      "action_id": "settings.set",
+      "arguments": {
+        "setting_id": "device_advertised_picture_mode",
+        "value": "device_advertised_cinema_value"
+      },
+      "route": "direct_api_or_separately_qualified_observed_ui",
+      "success": "fresh settings readback equals the qualified enum"
+    },
+    {
+      "request": "Download an app",
+      "action_id": "app.install",
+      "arguments": {
+        "app_id": "resolved_official_store_identity"
+      },
+      "route": "supported_official_store",
+      "success": "confirmed app installed; purchase and owner prompts remain visible"
+    },
+    {
+      "request": "Delete an app",
+      "action_id": "app.uninstall",
+      "arguments": {
+        "app_id": "resolved_installed_identity"
+      },
+      "route": "supported_app_management",
+      "success": "confirmed correct app absent; exact removal confirmed first"
+    },
+    {
+      "request": "Clean an app's cache",
+      "action_id": "app.cache_clear",
+      "arguments": {
+        "app_id": "resolved_installed_identity"
+      },
+      "route": "supported_cache_action",
+      "success": "fresh cache/storage observation if available; no application data deletion"
+    }
+  ],
+  "limitations": [
+    "Semantic IDs and examples are planning contracts, not released MCP actions or physical device support.",
+    "Direct administrative actions require an independently qualified device API or verified on-screen workflow; remote recognition alone does not grant them.",
+    "One-way IR/CEC routes cannot establish resulting state without separate supported feedback.",
+    "Roku prohibited ECP and debug-only production routes remain blocked."
+  ]
+}

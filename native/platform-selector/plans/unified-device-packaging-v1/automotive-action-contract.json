@@ -1,0 +1,837 @@
+{
+  "schema": 1,
+  "scope": "automotive_setup_planning_contract",
+  "status": "planning_only",
+  "family_id": "DEV-15",
+  "provider_neutral": true,
+  "existing_rdc_mcp": true,
+  "standalone_and_equip": true,
+  "profile_policies": {
+    "carplay-phone-companion": {
+      "scope": "projection_app_scope",
+      "interface_ids": [
+        "carplay_usb_projection",
+        "carplay_wireless_projection"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "carplay-ultra-phone-companion": {
+      "scope": "projection_app_scope",
+      "interface_ids": [
+        "carplay_ultra_wireless"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "carplay-ultra-oem-integration": {
+      "scope": "parked_review_only",
+      "interface_ids": [
+        "ultra_oem_authorized_service"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "android-auto-phone-companion": {
+      "scope": "projection_app_scope",
+      "interface_ids": [
+        "android_auto_usb_projection",
+        "android_auto_wireless_projection"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "aaos-native-companion": {
+      "scope": "native_app_scope",
+      "interface_ids": [
+        "aaos_app_service"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "aaos-oem-comfort-adapter": {
+      "scope": "parked_review_only",
+      "interface_ids": [
+        "aaos_oem_property_service"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "factory-infotainment-adapter": {
+      "scope": "parked_review_only",
+      "interface_ids": [
+        "factory_approved_console_service"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "aftermarket-android-console-companion": {
+      "scope": "native_app_scope",
+      "interface_ids": [
+        "aftermarket_app_service"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "aftermarket-android-console-management": {
+      "scope": "parked_review_only",
+      "interface_ids": [
+        "authorized_console_management"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "oem-vehicle-data-adapter": {
+      "scope": "read_only",
+      "interface_ids": [
+        "oem_authorized_vehicle_data"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "oem-ev-comfort-charge-adapter": {
+      "scope": "parked_review_only",
+      "interface_ids": [
+        "oem_authorized_comfort_charge"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "tesla-fleet-read-adapter": {
+      "scope": "read_only",
+      "interface_ids": [
+        "tesla_fleet_data"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "tesla-fleet-comfort-charge-adapter": {
+      "scope": "parked_review_only",
+      "interface_ids": [
+        "tesla_fleet_comfort_charge"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "obd-ble-read-adapter": {
+      "scope": "read_only_diagnostics",
+      "interface_ids": [
+        "obd_ble"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "obd-classic-read-adapter": {
+      "scope": "read_only_diagnostics",
+      "interface_ids": [
+        "obd_bluetooth_classic"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "obd-usb-read-adapter": {
+      "scope": "read_only_diagnostics",
+      "interface_ids": [
+        "obd_usb"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "obd-wifi-read-adapter": {
+      "scope": "read_only_diagnostics",
+      "interface_ids": [
+        "obd_wifi"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    },
+    "vehicle-unsafe-interface-restricted": {
+      "scope": "restricted",
+      "interface_ids": [
+        "raw_vehicle_bus"
+      ],
+      "requires_verified_model_firmware": true,
+      "requires_verified_vendor_and_platform_authorization": true,
+      "requires_explicit_owner_grants": true,
+      "requires_fresh_parked_state_for_mutation": true,
+      "requires_platform_ux_permission": true,
+      "read_only_diagnostics": true,
+      "safety_critical_commands_allowed": false,
+      "raw_bus_access_allowed": false,
+      "projection_grants_native_vehicle_access": false,
+      "automatic_replay_allowed": false,
+      "release_qualified": false
+    }
+  },
+  "action_map": [
+    {
+      "action_id": "vehicle.charge.set_limit",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "limit",
+          "type": "manufacturer_allowed_charge_percent"
+        }
+      ],
+      "required_grant": "charge_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "oem_charging_scope",
+        "supported_charge_state",
+        "explicit_owner_confirmation"
+      ],
+      "expected_readback": "vehicle.charge.limit",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.charge.set_schedule",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "schedule",
+          "type": "manufacturer_supported_local_time_schedule"
+        }
+      ],
+      "required_grant": "charge_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "oem_charging_scope",
+        "supported_charge_state",
+        "explicit_owner_confirmation"
+      ],
+      "expected_readback": "vehicle.charge.schedule",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.charge.start",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        }
+      ],
+      "required_grant": "charge_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "oem_charging_scope",
+        "supported_charge_state",
+        "explicit_owner_confirmation"
+      ],
+      "expected_readback": "vehicle.charge.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.charge.stop",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        }
+      ],
+      "required_grant": "charge_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "oem_charging_scope",
+        "supported_charge_state",
+        "explicit_owner_confirmation"
+      ],
+      "expected_readback": "vehicle.charge.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.climate.precondition_start",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        }
+      ],
+      "required_grant": "climate_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "oem_climate_scope",
+        "oem_supported_comfort_bounds"
+      ],
+      "expected_readback": "vehicle.climate.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.climate.precondition_stop",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        }
+      ],
+      "required_grant": "climate_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "oem_climate_scope",
+        "oem_supported_comfort_bounds"
+      ],
+      "expected_readback": "vehicle.climate.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.climate.set_temperature",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "temperature",
+          "type": "oem_supported_typed_temperature_with_unit"
+        },
+        {
+          "name": "zone",
+          "type": "advertised_cabin_zone"
+        }
+      ],
+      "required_grant": "climate_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "oem_climate_scope",
+        "oem_supported_comfort_bounds"
+      ],
+      "expected_readback": "vehicle.climate.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.console.app_install",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "app_id",
+          "type": "verified_installed_or_official_store_app_id"
+        }
+      ],
+      "required_grant": "console_management",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "non_driving_setting_or_app_scope",
+        "fresh_authorized_ui_or_documented_api",
+        "explicit_owner_confirmation",
+        "preserve_store_and_protected_app_rules"
+      ],
+      "expected_readback": "vehicle.console.app_inventory",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.console.app_launch",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "app_id",
+          "type": "verified_installed_or_official_store_app_id"
+        }
+      ],
+      "required_grant": "console_management",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "non_driving_setting_or_app_scope",
+        "fresh_authorized_ui_or_documented_api"
+      ],
+      "expected_readback": "vehicle.console.app_inventory",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.console.app_uninstall",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "app_id",
+          "type": "verified_installed_or_official_store_app_id"
+        }
+      ],
+      "required_grant": "console_management",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "non_driving_setting_or_app_scope",
+        "fresh_authorized_ui_or_documented_api",
+        "explicit_owner_confirmation",
+        "preserve_store_and_protected_app_rules"
+      ],
+      "expected_readback": "vehicle.console.app_inventory",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.console.cache_clear",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "app_id",
+          "type": "verified_installed_or_official_store_app_id"
+        }
+      ],
+      "required_grant": "console_management",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "non_driving_setting_or_app_scope",
+        "fresh_authorized_ui_or_documented_api",
+        "explicit_owner_confirmation",
+        "preserve_store_and_protected_app_rules",
+        "cache_not_app_data"
+      ],
+      "expected_readback": "vehicle.console.storage",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.console.open_settings",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "section",
+          "type": "advertised_non_driving_settings_section"
+        }
+      ],
+      "required_grant": "console_management",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "non_driving_setting_or_app_scope",
+        "fresh_authorized_ui_or_documented_api"
+      ],
+      "expected_readback": "vehicle.console.settings",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.console.set_setting",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "setting",
+          "type": "advertised_non_driving_setting"
+        },
+        {
+          "name": "value",
+          "type": "qualified_typed_value"
+        }
+      ],
+      "required_grant": "console_management",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current",
+        "non_driving_setting_or_app_scope",
+        "fresh_authorized_ui_or_documented_api",
+        "explicit_sensitive_change_review"
+      ],
+      "expected_readback": "vehicle.console.settings",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.media.next",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        }
+      ],
+      "required_grant": "media_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current"
+      ],
+      "expected_readback": "vehicle.media.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.media.pause",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        }
+      ],
+      "required_grant": "media_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current"
+      ],
+      "expected_readback": "vehicle.media.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.media.play",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        }
+      ],
+      "required_grant": "media_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current"
+      ],
+      "expected_readback": "vehicle.media.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.media.previous",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        }
+      ],
+      "required_grant": "media_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current"
+      ],
+      "expected_readback": "vehicle.media.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "vehicle.media.volume",
+      "arguments": [
+        {
+          "name": "device_id",
+          "type": "enrolled_stable_vehicle_or_console_identity"
+        },
+        {
+          "name": "volume",
+          "type": "manufacturer_supported_bounded_media_volume"
+        }
+      ],
+      "required_grant": "media_control",
+      "required_runtime_preconditions": [
+        "exact_qualified_interface",
+        "fresh_verified_parked_state",
+        "platform_ux_allowed",
+        "owner_grant_current"
+      ],
+      "expected_readback": "vehicle.media.state",
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    }
+  ],
+  "excluded_action_families": [
+    "steering",
+    "braking",
+    "acceleration",
+    "gear_and_drive_enable",
+    "autonomous_driving_and_adas",
+    "restraints_and_airbags",
+    "immobilizer_and_security",
+    "locks_and_digital_keys",
+    "raw_can_lin_flexray_or_uds",
+    "ecu_coding_and_actuator_tests",
+    "fault_code_clear_or_reset",
+    "bms_hv_contactors_and_current_override",
+    "firmware_flashing_and_verified_boot_changes"
+  ],
+  "runtime_release_gates": [
+    "actual_model_firmware_and_hardware",
+    "authorized_platform_category_entitlement_permission",
+    "exact_scope_and_device_identity",
+    "no_motion_sensitive_mutation_without_fresh_parked_evidence",
+    "manufacturer_ux_and_driver_distraction_gate",
+    "typed_parameter_bounds_and_owner_grant",
+    "explicit_confirmation_for_disruptive_or_charge_or_app_changes",
+    "charge_connection_state_and_oem_validation",
+    "readback_and_original_operation_recovery_no_replay",
+    "safe_revoke_and_disconnection",
+    "privacy_and_local_only_or_cloud_disclosure",
+    "offline_wired_and_wireless_coexistence",
+    "vendor_license_and_cost_review",
+    "isolated_bench_then_parked_physical_qualification"
+  ],
+  "transport_policy": {
+    "wired_and_wireless_projection": "OS-supported phone connection; no arbitrary USB/Wi-Fi protocol interception or forwarding",
+    "carplay_ultra": "wireless automaker integration; ordinary app uses approved category",
+    "obd": "BLE, supported Bluetooth Classic, USB, or approved local Wi-Fi. No public OBD listener; read-only query allowlist with bounded rate and parked supervised session",
+    "tesla": "outbound official Fleet API with scoped grants and signed commands when required; no new telemetry listener or mandatory cloud gateway",
+    "alternatives": "separate approved OEM API, native console app, or owner-enrolled read-only diagnostic accessory; no bypass of projection or manufacturer limitations"
+  },
+  "install_authorized": false,
+  "pairing_authorized": false,
+  "operation_authorized": false,
+  "automatic_replay_authorized": false,
+  "source_references": {
+    "apple_carplay": "https://developer.apple.com/carplay/",
+    "apple_entitlement": "https://developer.apple.com/documentation/carplay/preparing-your-ios-app-for-carplay-development",
+    "apple_usb_wireless": "https://support.apple.com/guide/iphone/connect-to-carplay-iph6860e6b53/ios",
+    "apple_accessories": "https://developer.apple.com/documentation/externalaccessory/",
+    "android_cars": "https://developer.android.com/training/cars",
+    "android_car_hardware": "https://developer.android.com/training/cars/apps/library/car-hardware-api",
+    "android_auto_connection": "https://support.google.com/androidauto/answer/6348019",
+    "android_car_distribution": "https://developer.android.com/training/cars/distribute",
+    "android_car_quality": "https://developer.android.com/docs/quality-guidelines/car-app-quality",
+    "android_vehicle_isolation": "https://source.android.com/docs/automotive/security/vehicle_system_isolation",
+    "android_vehicle_properties": "https://developer.android.com/reference/android/car/VehiclePropertyIds",
+    "tesla_fleet": "https://developer.tesla.com/docs/fleet-api/",
+    "tesla_scopes": "https://developer.tesla.com/docs/fleet-api/authentication/overview",
+    "tesla_keys": "https://developer.tesla.com/docs/fleet-api/virtual-keys/overview",
+    "tesla_commands": "https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-commands",
+    "tesla_data": "https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-endpoints",
+    "tesla_billing": "https://developer.tesla.com/docs/fleet-api/billing-and-limits",
+    "tesla_telemetry": "https://developer.tesla.com/docs/fleet-api/fleet-telemetry"
+  },
+  "observation_contract": {
+    "readable_semantic_ids": [
+      "vehicle.battery.soc",
+      "vehicle.charge.limit",
+      "vehicle.charge.schedule",
+      "vehicle.charge.state",
+      "vehicle.climate.state",
+      "vehicle.console.app_inventory",
+      "vehicle.console.settings",
+      "vehicle.console.storage",
+      "vehicle.diagnostics.codes",
+      "vehicle.diagnostics.mil",
+      "vehicle.diagnostics.readiness",
+      "vehicle.diagnostics.supported_values",
+      "vehicle.maintenance.status",
+      "vehicle.media.state",
+      "vehicle.motion.state",
+      "vehicle.odometer",
+      "vehicle.range.estimate",
+      "vehicle.software.status"
+    ],
+    "authorization": "per-field read grant, actual supported source, provenance, age and units; no location or raw identifiers by default",
+    "diagnostic_queries": "allowlisted read-only standardized and explicitly supported OEM observations; bounded rate, supervised parked test, no arbitrary payloads",
+    "maintenance": "Report DTCs, readiness, manufacturer service status and update availability when supplied; no remote repair, DTC clearing or safety certification.",
+    "software_management": "Console app management on eligible parked console; OEM vehicle software status/read and official user-mediated update path. Scheduling official OEM update is a separate future review, never generic firmware write."
+  }
+}

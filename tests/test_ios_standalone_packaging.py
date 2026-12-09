@@ -61,7 +61,7 @@ class StandaloneTests(unittest.TestCase):
 
     def test_command_and_manifest_use_no_xcode_or_extra_entitlement(self):
         cmd=m.compile_command(Path("/owner/toolchain/swiftc"),Path("/owner/iPhoneOS.sdk"),Path("/tmp/RDCMobile"))
-        self.assertEqual(cmd[0],"/owner/toolchain/swiftc")
+        self.assertEqual(cmd[0],str(Path("/owner/toolchain/swiftc")))
         self.assertIn("arm64-apple-ios17.0",cmd)
         self.assertNotIn("xcodebuild"," ".join(cmd).lower())
         self.assertNotIn("NSAppTransportSecurity",m.bundle_info())

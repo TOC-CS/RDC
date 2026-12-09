@@ -1,0 +1,565 @@
+{
+  "schema": 1,
+  "targets": [
+    {
+      "id": "macos-x86-64-standard",
+      "os": "macos",
+      "arch": "x86_64",
+      "abi": "darwin",
+      "min_version": [
+        14,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "standard",
+      "min_ram_mib": 4096,
+      "min_disk_mib": 2048,
+      "status": "planned"
+    },
+    {
+      "id": "macos-x86-64-compat",
+      "os": "macos",
+      "arch": "x86_64",
+      "abi": "darwin",
+      "min_version": [
+        10,
+        15
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "compatibility",
+      "min_ram_mib": 2048,
+      "min_disk_mib": 512,
+      "status": "planned"
+    },
+    {
+      "id": "macos-aarch64-standard",
+      "os": "macos",
+      "arch": "aarch64",
+      "abi": "darwin",
+      "min_version": [
+        14,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "standard",
+      "min_ram_mib": 4096,
+      "min_disk_mib": 2048,
+      "status": "planned"
+    },
+    {
+      "id": "macos-aarch64-compat",
+      "os": "macos",
+      "arch": "aarch64",
+      "abi": "darwin",
+      "min_version": [
+        11,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "compatibility",
+      "min_ram_mib": 2048,
+      "min_disk_mib": 512,
+      "status": "planned"
+    },
+    {
+      "id": "macos-intel-legacy-lite",
+      "os": "macos",
+      "arch": "x86_64",
+      "abi": "darwin",
+      "min_version": [
+        10,
+        12
+      ],
+      "max_version": [
+        10,
+        15
+      ],
+      "min_abi_version": null,
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "windows-x86-64-standard",
+      "os": "windows",
+      "arch": "x86_64",
+      "abi": "win32",
+      "min_version": [
+        10,
+        0,
+        22000
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "standard",
+      "min_ram_mib": 4096,
+      "min_disk_mib": 2048,
+      "status": "planned"
+    },
+    {
+      "id": "windows-x86-64-compat",
+      "os": "windows",
+      "arch": "x86_64",
+      "abi": "win32",
+      "min_version": [
+        10,
+        0,
+        19045
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "compatibility",
+      "min_ram_mib": 2048,
+      "min_disk_mib": 512,
+      "status": "planned"
+    },
+    {
+      "id": "windows-aarch64-standard",
+      "os": "windows",
+      "arch": "aarch64",
+      "abi": "win32",
+      "min_version": [
+        10,
+        0,
+        22000
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "standard",
+      "min_ram_mib": 4096,
+      "min_disk_mib": 2048,
+      "status": "planned"
+    },
+    {
+      "id": "windows-aarch64-compat",
+      "os": "windows",
+      "arch": "aarch64",
+      "abi": "win32",
+      "min_version": [
+        10,
+        0,
+        19045
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "compatibility",
+      "min_ram_mib": 2048,
+      "min_disk_mib": 512,
+      "status": "planned"
+    },
+    {
+      "id": "windows-x86-64-legacy-lite",
+      "os": "windows",
+      "arch": "x86_64",
+      "abi": "win32",
+      "min_version": [
+        6,
+        1,
+        7601
+      ],
+      "max_version": [
+        10,
+        0
+      ],
+      "min_abi_version": null,
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "windows-x86-legacy-lite",
+      "os": "windows",
+      "arch": "x86",
+      "abi": "win32",
+      "min_version": [
+        6,
+        1,
+        7601
+      ],
+      "max_version": [
+        10,
+        0
+      ],
+      "min_abi_version": null,
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "windows-x86-10-lite",
+      "os": "windows",
+      "arch": "x86",
+      "abi": "win32",
+      "min_version": [
+        10,
+        0,
+        10240
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "windows-x86-64-10-lite",
+      "os": "windows",
+      "arch": "x86_64",
+      "abi": "win32",
+      "min_version": [
+        10,
+        0,
+        10240
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "windows-aarch64-10-lite",
+      "os": "windows",
+      "arch": "aarch64",
+      "abi": "win32",
+      "min_version": [
+        10,
+        0,
+        16299
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "linux-x86-64-glibc-standard",
+      "os": "linux",
+      "arch": "x86_64",
+      "abi": "glibc",
+      "min_version": [
+        5,
+        4
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        2,
+        31
+      ],
+      "edition": "standard",
+      "min_ram_mib": 4096,
+      "min_disk_mib": 2048,
+      "status": "planned"
+    },
+    {
+      "id": "linux-x86-64-glibc-compat",
+      "os": "linux",
+      "arch": "x86_64",
+      "abi": "glibc",
+      "min_version": [
+        4,
+        19
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        2,
+        28
+      ],
+      "edition": "compatibility",
+      "min_ram_mib": 1024,
+      "min_disk_mib": 256,
+      "status": "planned"
+    },
+    {
+      "id": "linux-x86-64-musl-lite",
+      "os": "linux",
+      "arch": "x86_64",
+      "abi": "musl",
+      "min_version": [
+        4,
+        19
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        1,
+        2
+      ],
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "linux-aarch64-glibc-standard",
+      "os": "linux",
+      "arch": "aarch64",
+      "abi": "glibc",
+      "min_version": [
+        5,
+        4
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        2,
+        31
+      ],
+      "edition": "standard",
+      "min_ram_mib": 4096,
+      "min_disk_mib": 2048,
+      "status": "planned"
+    },
+    {
+      "id": "linux-aarch64-glibc-compat",
+      "os": "linux",
+      "arch": "aarch64",
+      "abi": "glibc",
+      "min_version": [
+        4,
+        19
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        2,
+        28
+      ],
+      "edition": "compatibility",
+      "min_ram_mib": 1024,
+      "min_disk_mib": 256,
+      "status": "planned"
+    },
+    {
+      "id": "linux-aarch64-musl-lite",
+      "os": "linux",
+      "arch": "aarch64",
+      "abi": "musl",
+      "min_version": [
+        4,
+        19
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        1,
+        2
+      ],
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "linux-x86-glibc-lite",
+      "os": "linux",
+      "arch": "x86",
+      "abi": "glibc",
+      "min_version": [
+        4,
+        19
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        2,
+        28
+      ],
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "linux-armv7-glibc-lite",
+      "os": "linux",
+      "arch": "armv7",
+      "abi": "glibc",
+      "min_version": [
+        4,
+        19
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        2,
+        28
+      ],
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "android-aarch64-companion",
+      "os": "android",
+      "arch": "aarch64",
+      "abi": "android",
+      "min_version": [
+        8,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "companion",
+      "min_ram_mib": 1024,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "android-armv7-companion",
+      "os": "android",
+      "arch": "armv7",
+      "abi": "android",
+      "min_version": [
+        8,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "companion",
+      "min_ram_mib": 1024,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "ios-aarch64-companion",
+      "os": "ios",
+      "arch": "aarch64",
+      "abi": "ios",
+      "min_version": [
+        15,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "companion",
+      "min_ram_mib": 1024,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "ipados-aarch64-companion",
+      "os": "ipados",
+      "arch": "aarch64",
+      "abi": "ios",
+      "min_version": [
+        15,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "companion",
+      "min_ram_mib": 1024,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "chromeos-x86-64-companion",
+      "os": "chromeos",
+      "arch": "x86_64",
+      "abi": "none",
+      "min_version": [
+        100,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "companion",
+      "min_ram_mib": 1024,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "chromeos-aarch64-companion",
+      "os": "chromeos",
+      "arch": "aarch64",
+      "abi": "none",
+      "min_version": [
+        100,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "companion",
+      "min_ram_mib": 1024,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "freebsd-x86-64-lite",
+      "os": "freebsd",
+      "arch": "x86_64",
+      "abi": "none",
+      "min_version": [
+        14,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "freebsd-aarch64-lite",
+      "os": "freebsd",
+      "arch": "aarch64",
+      "abi": "none",
+      "min_version": [
+        14,
+        0
+      ],
+      "max_version": null,
+      "min_abi_version": null,
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "linux-riscv64-glibc-lite",
+      "os": "linux",
+      "arch": "riscv64",
+      "abi": "glibc",
+      "min_version": [
+        5,
+        10
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        2,
+        31
+      ],
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    },
+    {
+      "id": "linux-powerpc64-glibc-lite",
+      "os": "linux",
+      "arch": "powerpc64",
+      "abi": "glibc",
+      "min_version": [
+        5,
+        4
+      ],
+      "max_version": null,
+      "min_abi_version": [
+        2,
+        28
+      ],
+      "edition": "lite",
+      "min_ram_mib": 512,
+      "min_disk_mib": 128,
+      "status": "planned"
+    }
+  ]
+}

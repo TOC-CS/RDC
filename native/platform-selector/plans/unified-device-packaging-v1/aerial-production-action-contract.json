@@ -1,0 +1,758 @@
+{
+  "schema": 1,
+  "scope": "aerial_production_setup_planning_contract",
+  "status": "planning_only",
+  "existing_rdc_mcp": true,
+  "existing_core_owner": "Session 1",
+  "standalone_and_equip": true,
+  "profile_policies": {
+    "dji-msdk5-companion": {
+      "interface_ids": [
+        "dji_mobile_v5"
+      ],
+      "candidate_host_os": [
+        "android"
+      ],
+      "candidate_transports": [
+        "usb",
+        "wifi",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "dji-msdk4-legacy-companion": {
+      "interface_ids": [
+        "dji_mobile_v4"
+      ],
+      "candidate_host_os": [
+        "android",
+        "ios",
+        "ipados"
+      ],
+      "candidate_transports": [
+        "usb",
+        "wifi",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "dji-enterprise-edge-adapter": {
+      "interface_ids": [
+        "dji_edge_service"
+      ],
+      "candidate_host_os": [
+        "linux",
+        "android"
+      ],
+      "candidate_transports": [
+        "ethernet",
+        "usb",
+        "wifi",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "dji-payload-sdk-adapter": {
+      "interface_ids": [
+        "dji_payload_sdk_service"
+      ],
+      "candidate_host_os": [
+        "linux"
+      ],
+      "candidate_transports": [
+        "usb",
+        "ethernet",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "parrot-ground-companion": {
+      "interface_ids": [
+        "parrot_ground_sdk"
+      ],
+      "candidate_host_os": [
+        "android",
+        "ios",
+        "ipados"
+      ],
+      "candidate_transports": [
+        "usb",
+        "wifi",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "parrot-olympe-adapter": {
+      "interface_ids": [
+        "parrot_olympe_service"
+      ],
+      "candidate_host_os": [
+        "linux"
+      ],
+      "candidate_transports": [
+        "wifi",
+        "ethernet",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "px4-companion-adapter": {
+      "interface_ids": [
+        "px4_mavsdk_service"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "candidate_transports": [
+        "usb",
+        "ethernet",
+        "wifi",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "ardupilot-companion-adapter": {
+      "interface_ids": [
+        "ardupilot_mavlink_service"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "candidate_transports": [
+        "usb",
+        "ethernet",
+        "wifi",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "mavlink-ground-station-adapter": {
+      "interface_ids": [
+        "approved_ground_station_service"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "candidate_transports": [
+        "usb",
+        "ethernet",
+        "wifi",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "aircraft-firmware-restricted": {
+      "interface_ids": [
+        "raw_aircraft_firmware"
+      ],
+      "candidate_host_os": [],
+      "candidate_transports": [],
+      "setup_mode": "restricted",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "canon-camera-sdk-adapter": {
+      "interface_ids": [
+        "canon_edsdk",
+        "canon_ccapi"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux",
+        "android",
+        "ios",
+        "ipados"
+      ],
+      "candidate_transports": [
+        "usb",
+        "wifi",
+        "ethernet"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "professional-camera-sdk-adapter": {
+      "interface_ids": [
+        "documented_camera_sdk"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux",
+        "android",
+        "ios",
+        "ipados"
+      ],
+      "candidate_transports": [
+        "usb",
+        "wifi",
+        "ethernet",
+        "bluetooth",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "professional-gimbal-adapter": {
+      "interface_ids": [
+        "documented_gimbal_api"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux",
+        "android",
+        "ios",
+        "ipados"
+      ],
+      "candidate_transports": [
+        "usb",
+        "bluetooth",
+        "wifi",
+        "manufacturer_wireless"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "professional-ptz-adapter": {
+      "interface_ids": [
+        "documented_ptz_api"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "candidate_transports": [
+        "usb",
+        "ethernet",
+        "wifi"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "obs-production-adapter": {
+      "interface_ids": [
+        "obs_websocket"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "candidate_transports": [
+        "ethernet",
+        "wifi",
+        "local_host"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "atem-production-adapter": {
+      "interface_ids": [
+        "atem_sdk"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows"
+      ],
+      "candidate_transports": [
+        "ethernet",
+        "usb"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "aerocaster-companion-route": {
+      "interface_ids": [
+        "approved_aerocaster_ui"
+      ],
+      "candidate_host_os": [
+        "ipados",
+        "ios",
+        "android"
+      ],
+      "candidate_transports": [
+        "usb",
+        "wifi"
+      ],
+      "setup_mode": "qualified_observed_ui",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "final-cut-workflow-adapter": {
+      "interface_ids": [
+        "fcpxml_workflow"
+      ],
+      "candidate_host_os": [
+        "macos"
+      ],
+      "candidate_transports": [
+        "local_host"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "motion-fxplug-adapter": {
+      "interface_ids": [
+        "motion_fxplug"
+      ],
+      "candidate_host_os": [
+        "macos"
+      ],
+      "candidate_transports": [
+        "local_host"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "resolve-scripting-adapter": {
+      "interface_ids": [
+        "resolve_scripting"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "candidate_transports": [
+        "local_host"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    },
+    "premiere-uxp-adapter": {
+      "interface_ids": [
+        "premiere_uxp"
+      ],
+      "candidate_host_os": [
+        "macos",
+        "windows"
+      ],
+      "candidate_transports": [
+        "local_host"
+      ],
+      "setup_mode": "documented_api",
+      "requires_sdk_license_and_version_review": true,
+      "requires_exact_model_firmware_controller_os": true,
+      "requires_separate_owner_and_operator_grants": true,
+      "direct_aircraft_firmware_install_authorized": false,
+      "flight_execution_authorized": false,
+      "automatic_replay_authorized": false,
+      "release_qualified": false
+    }
+  },
+  "action_map": [
+    {
+      "action_id": "camera.capture",
+      "required_grant": "qualified_camera_or_payload_control",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "fresh_device_context",
+        "operator_grant",
+        "payload_bounds_and_privacy"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "camera.exposure_set",
+      "required_grant": "qualified_camera_or_payload_control",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "fresh_device_context",
+        "operator_grant",
+        "payload_bounds_and_privacy"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "camera.preset",
+      "required_grant": "qualified_camera_or_payload_control",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "fresh_device_context",
+        "operator_grant",
+        "payload_bounds_and_privacy"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "camera.ptz",
+      "required_grant": "qualified_camera_or_payload_control",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "fresh_device_context",
+        "operator_grant",
+        "payload_bounds_and_privacy"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "camera.record_start",
+      "required_grant": "qualified_camera_or_payload_control",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "fresh_device_context",
+        "operator_grant",
+        "payload_bounds_and_privacy"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "camera.record_stop",
+      "required_grant": "qualified_camera_or_payload_control",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "fresh_device_context",
+        "operator_grant",
+        "payload_bounds_and_privacy"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "edit.effect_parameter_set",
+      "required_grant": "project_staging_or_effect_grant",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_host_project_identity",
+        "supported_versioned_api",
+        "stage_project_copy",
+        "approved_output_path"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "edit.project_import",
+      "required_grant": "project_staging_or_effect_grant",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_host_project_identity",
+        "supported_versioned_api",
+        "stage_project_copy",
+        "approved_output_path"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "edit.render_request",
+      "required_grant": "project_staging_or_effect_grant",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_host_project_identity",
+        "supported_versioned_api",
+        "stage_project_copy",
+        "approved_output_path"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "edit.timeline_export",
+      "required_grant": "project_staging_or_effect_grant",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_host_project_identity",
+        "supported_versioned_api",
+        "stage_project_copy",
+        "approved_output_path"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "gimbal.orientation_set",
+      "required_grant": "qualified_camera_or_payload_control",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "fresh_device_context",
+        "operator_grant",
+        "payload_bounds_and_privacy"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "media.copy_verified",
+      "required_grant": "media_read_copy",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_source_media_id",
+        "approved_destination",
+        "preserve_original",
+        "verify_copy_hash"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "production.preview_select",
+      "required_grant": "production_operator_grant",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_source_and_active_project",
+        "fresh_preview_and_tally",
+        "operator_override",
+        "explicit_live_change_or_recording_confirmation"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "production.program_select",
+      "required_grant": "production_operator_grant",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_source_and_active_project",
+        "fresh_preview_and_tally",
+        "operator_override",
+        "explicit_live_change_or_recording_confirmation"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "production.record_start",
+      "required_grant": "production_operator_grant",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_source_and_active_project",
+        "fresh_preview_and_tally",
+        "operator_override",
+        "explicit_live_change_or_recording_confirmation"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    },
+    {
+      "action_id": "production.record_stop",
+      "required_grant": "production_operator_grant",
+      "required_preconditions": [
+        "stable_enrolled_device_identity",
+        "exact_qualified_interface",
+        "exact_source_and_active_project",
+        "fresh_preview_and_tally",
+        "operator_override",
+        "explicit_live_change_or_recording_confirmation"
+      ],
+      "qualification": "pending_device_specific",
+      "execution_authorized": false
+    }
+  ],
+  "flight_operations": {
+    "status": "separate_session_1_review_pending",
+    "initial_command_allowlist": [],
+    "pilot_authority_required": true,
+    "physical_override_required": true,
+    "fresh_telemetry_required": true,
+    "manufacturer_failsafes_unchanged": true,
+    "simulator_and_bench_first": true,
+    "physical_pilot_acceptance_required": true,
+    "no_automatic_replay": true,
+    "no_raw_flight_interface": true,
+    "firmware_mutation_allowed": false,
+    "future_scope": "Supported pilot-authorized operations only after independent Core safety and applicable regulatory qualification; no execution authority in this installer extension."
+  },
+  "setup_gates": [
+    "detect host OS/native CPU/ABI and controller OS",
+    "identify exact manufacturer/model/firmware and approved SDK matrix",
+    "verify controller and payload roles separately",
+    "resolve driver and dependency versions and licenses",
+    "verify permitted USB Wi-Fi Bluetooth Ethernet or manufacturer link",
+    "request ordinary OS and owner grants, never silently change permissions",
+    "stage signed native app or host adapter with shared package identity",
+    "validate local health and authorized readback before activation",
+    "preserve pilot override, link-loss behavior and manufacturer safety",
+    "separate control, preview and bulk footage traffic",
+    "verify original-file preservation and checksum of footage copies",
+    "confirm actual project and preview before editing/live changes",
+    "retain operation identity and recover uncertain results without replay"
+  ],
+  "source_references": {
+    "dji_msdk5": "https://developer.dji.com/doc/mobile-sdk-tutorial/en/index.html",
+    "dji_msdk4": "https://developer.dji.com/mobile-sdk-v4",
+    "dji_supported_legacy": "https://developer.dji.com/document/52b7f3b9-a773-47b3-b9e5-71c7a3190736",
+    "dji_sdk_routes": "https://developer.dji.com/",
+    "parrot_sdk": "https://developer.parrot.com/docs/index.html",
+    "parrot_olympe": "https://developer.parrot.com/docs/olympe/overview.html",
+    "parrot_ios": "https://developer.parrot.com/docs/groundsdk-ios/overview.html",
+    "parrot_android": "https://developer.parrot.com/docs/groundsdk-android/overview.html",
+    "px4": "https://docs.px4.io/main/en/companion_computer/",
+    "mavsdk": "https://mavsdk.mavlink.io/main/en/",
+    "ardupilot": "https://ardupilot.ardupilot.org/dev/docs/companion-computers.html",
+    "canon": "https://www.usa.canon.com/support/sdk",
+    "canon_pro": "https://developercommunity.usa.canon.com/s/",
+    "apple_pro_video": "https://developer.apple.com/documentation/professional_video_applications",
+    "fcpxml": "https://developer.apple.com/documentation/professional-video-applications/fcpxml-reference",
+    "premiere": "https://developer.adobe.com/premiere-pro/uxp/plugins/",
+    "premiere_distribution": "https://developer.adobe.com/premiere-pro/uxp/plugins/distribution/install/",
+    "resolve_release_notes": "https://www.blackmagicdesign.com/support/partial/llm-release-notes-summary",
+    "atem": "https://www.blackmagicdesign.com/developer/products/atem/overview",
+    "atem_sdk": "https://www.blackmagicdesign.com/in/developer/products/atem/sdk-and-software",
+    "obs": "https://obsproject.com/kb/remote-control-guide",
+    "aerocaster": "https://www.roland.com/global/products/aerocaster/",
+    "aerocaster_permissions": "https://support.roland.com/hc/en-us/articles/7623426334107-AeroCaster-Troubleshooting-Privacy-Settings-Issues",
+    "faa": "https://www.faa.gov/uas/commercial_operators",
+    "faa_remote_id": "https://www.faa.gov/uas/getting_started/remote_id"
+  },
+  "install_authorized": false,
+  "pairing_authorized": false,
+  "operation_authorized": false,
+  "automatic_replay_authorized": false
+}

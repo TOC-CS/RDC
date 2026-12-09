@@ -218,7 +218,8 @@ class WorkerStoreIntegrationTests(unittest.TestCase):
             Store(redirected, existing_only=True)
 
     def test_uri_path_characters_preserve_the_original_database(self):
-        unusual = self.root / "state #?% fixture"
+        # Windows forbids ? in file names. Keep URI fragment and percent escaping on every host.
+        unusual = self.root / ("state #% fixture" if os.name == "nt" else "state #?% fixture")
         original = Store(unusual)
         attached = Store(unusual, existing_only=True)
         with attached.worker_session():
@@ -266,7 +267,7 @@ class WorkerStoreIntegrationTests(unittest.TestCase):
         record = self.initial.job("scope-fixture")
         self.assertEqual(record["status"], "completed", record)
         self.assertEqual(record["exit_code"], 0)
-        self.assertEqual((self.state / "jobs/scope-fixture.output").read_bytes(), b"scope-fixture\n")
+        self.assertEqual((self.state / "jobs/scope-fixture.output").read_bytes(), ("scope-fixture" + os.linesep).encode("ascii"))
 
 
 if __name__ == "__main__":

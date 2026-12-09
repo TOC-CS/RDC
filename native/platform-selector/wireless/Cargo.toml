@@ -1,0 +1,6 @@
+[package]
+name = "rdc-install-verify"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false

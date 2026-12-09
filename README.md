@@ -4,6 +4,10 @@
 
 ## December 2026 alpha 14
 
+**[Install RDC on a device](INSTALL.md)** · [Download the engineering preview](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a14)
+
+Core Connect selects the route. The Universal Installer handles package delivery and checks the result. The controller helper ships separately from the worker wheels. The [TV companion](native-mobile/android/tv/README.md) is a source preview. Public Apple and TV distribution remain pending.
+
 Install the Python worker with Python 3.11 or later. The generic wheel includes the worker. The platform wheels also install `rdc-connect` and its Rust transport. Use one wheel per environment. Compare the downloaded file with the release SHA256SUMS before installation. On macOS, use the matching architecture and minimum system version. These are engineering builds without Apple distribution notarization.
 
 ```sh

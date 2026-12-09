@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "scope": "installer_fast_connect_pending_evidence_request_only",
+  "owner_requirements_sha256": "90bce6d56fcb409822b8e8e251027a81f247796a6931efe93084f86d8d74a775",
+  "installer_assignment_sha256": "6f646d6141605900d209078e86224c177718b37e0a4a7274f6452132fd3c0a7f",
+  "acceptance_matrix_sha256": "14733fc7fdfc4a885470f9788caa6d4e0f5b029d9e01aedf72f11a56b070e0c1",
+  "source_baseline": "ea143eae33b88e2134d61bea9cb36e5774b77085",
+  "latest_delegation_sha256": "c9865f0c74f248621ad381c473a78eb7189d9beb214581a394a333934878d015",
+  "reference_field_requirements": {
+    "all_references": [
+      "stable_artifact_or_receipt_id",
+      "independently_obtained_sha256",
+      "producing_owner",
+      "exact_source_revision",
+      "evidence_scope",
+      "observed_result"
+    ],
+    "executed_gates_add": [
+      "original_operation_or_request_ids",
+      "original_exit_or_result_status",
+      "exact_input_and_environment_refs"
+    ],
+    "native_scope_rule": "Separate ARM64 and Intel records where required; physical pair evidence includes both endpoint receipts and reviewed joint scope.",
+    "sensitive_data_rule": "No private key, credential, raw exporter material, or unreviewed state export."
+  },
+  "slots": [
+    {
+      "id": "s1-native-acceptance",
+      "description": "S1 explicit acceptance of exact current native service, interface and applicable predecessor gates",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "complete-source-export",
+      "description": "Full accepted source/export manifest, exact complete composition and expected package member inventory",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "runtime-arm64",
+      "description": "Reviewed ARM64 product runtime artifact, role, exact bytes, source and independently qualified supported host evidence",
+      "evidence_scope": "macos_arm64",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "runtime-intel",
+      "description": "Reviewed Intel product runtime artifact, role, exact bytes, source and independently qualified supported host evidence",
+      "evidence_scope": "macos_x86_64",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "dependency-locks",
+      "description": "Exact dependency and lock manifests bound to runtime source and architecture",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "service-interface",
+      "description": "Reviewed versioned startup, ownership, readiness/status, shutdown and durable recovery interface",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "identity-owner-interface",
+      "description": "Reviewed initialization, secure key references, owner permission/pairing and target authority interface",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "state-migration-interface",
+      "description": "Reviewed versioned state compatibility, protected-state scope, migration, recovery and rollback contract",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "route-ready-interface",
+      "description": "Reviewed route/identity binding, fresh authorized Ready and reconnect status contract",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "publisher-and-package-review",
+      "description": "Independent package artifact identity, build provenance, publisher trust and approved host verification",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "native-clean-install",
+      "description": "Separate exact native clean-stage and negative admission receipts, verified artifacts and host conditions",
+      "evidence_scope": "both_macs",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "native-secure-init",
+      "description": "Separate native initialization, owner approval, no duplicate identity and default-deny evidence",
+      "evidence_scope": "both_macs",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "native-startup",
+      "description": "Separate single owned installed service startup, state recovery and readiness evidence",
+      "evidence_scope": "both_macs",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "installed-discovery",
+      "description": "Installed physical discovery/fallback with fresh untrusted candidate provenance",
+      "evidence_scope": "physical_pair",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "installed-pair-ready",
+      "description": "Actual explicit pairing, durable enrollment/grants on both endpoints and verified authorized read-only Ready",
+      "evidence_scope": "physical_pair",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "installed-denial-recovery",
+      "description": "Actual denied/expired/revoked/partial pairing and no false Ready or unapproved grants",
+      "evidence_scope": "physical_pair",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "installed-reconnect-recovery",
+      "description": "Actual installed restart, route restoration and original-ID recovery without replay",
+      "evidence_scope": "physical_pair",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "native-upgrade",
+      "description": "Separate actual supported migration and state-preserving upgrade receipts",
+      "evidence_scope": "both_macs",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "native-rollback",
+      "description": "Separate failed activation and reviewed rollback/reconciliation receipts",
+      "evidence_scope": "both_macs",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "native-repair",
+      "description": "Separate scoped owned-component repair and protected-state receipts",
+      "evidence_scope": "both_macs",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "native-shared-detach",
+      "description": "Separate standalone/EQUIP reference-aware detach and retention receipts",
+      "evidence_scope": "both_macs",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "native-final-removal",
+      "description": "Separate approved removal, scoped cleanup, retained state and re-adoption receipts",
+      "evidence_scope": "both_macs",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "installed-offline",
+      "description": "Actual installed local native operation without VPS or AWS runtime",
+      "evidence_scope": "physical_pair",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "installed-directional-operations",
+      "description": "Accepted native concurrent two-direction authorization and original operation evidence on installed runtimes",
+      "evidence_scope": "physical_pair",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "installed-benchmark-cohorts",
+      "description": "Accepted measurement contract, raw unique original cohorts, environment and failure-inclusive installed results",
+      "evidence_scope": "physical_pair",
+      "references": [],
+      "status": "pending"
+    },
+    {
+      "id": "s1-final-release-review",
+      "description": "Separate S1 explicit final installed native acceptance and release decision bound to exact reviewed package",
+      "evidence_scope": "review",
+      "references": [],
+      "status": "pending"
+    }
+  ],
+  "gate_links": [
+    {
+      "gate_id": "FCI-01",
+      "evidence_scope": "review",
+      "required_slots": [
+        "s1-native-acceptance",
+        "complete-source-export",
+        "runtime-arm64",
+        "runtime-intel",
+        "dependency-locks",
+        "service-interface",
+        "identity-owner-interface",
+        "state-migration-interface",
+        "route-ready-interface"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-02",
+      "evidence_scope": "review",
+      "required_slots": [
+        "complete-source-export",
+        "runtime-arm64",
+        "runtime-intel",
+        "dependency-locks",
+        "publisher-and-package-review"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-03",
+      "evidence_scope": "both_macs",
+      "required_slots": [
+        "native-clean-install"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-04",
+      "evidence_scope": "both_macs",
+      "required_slots": [
+        "identity-owner-interface",
+        "native-secure-init"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-05",
+      "evidence_scope": "both_macs",
+      "required_slots": [
+        "service-interface",
+        "native-startup"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-06",
+      "evidence_scope": "physical_pair",
+      "required_slots": [
+        "installed-discovery"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-07",
+      "evidence_scope": "physical_pair",
+      "required_slots": [
+        "installed-pair-ready"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-08",
+      "evidence_scope": "physical_pair",
+      "required_slots": [
+        "installed-denial-recovery"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-09",
+      "evidence_scope": "physical_pair",
+      "required_slots": [
+        "installed-reconnect-recovery"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-10",
+      "evidence_scope": "both_macs",
+      "required_slots": [
+        "state-migration-interface",
+        "native-upgrade"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-11",
+      "evidence_scope": "both_macs",
+      "required_slots": [
+        "state-migration-interface",
+        "native-rollback"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-12",
+      "evidence_scope": "both_macs",
+      "required_slots": [
+        "native-repair"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-13",
+      "evidence_scope": "both_macs",
+      "required_slots": [
+        "native-shared-detach"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-14",
+      "evidence_scope": "both_macs",
+      "required_slots": [
+        "native-final-removal"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-15",
+      "evidence_scope": "physical_pair",
+      "required_slots": [
+        "installed-offline"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-16",
+      "evidence_scope": "physical_pair",
+      "required_slots": [
+        "installed-directional-operations"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-17",
+      "evidence_scope": "physical_pair",
+      "required_slots": [
+        "installed-benchmark-cohorts"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "FCI-18",
+      "evidence_scope": "review",
+      "required_slots": [
+        "s1-final-release-review",
+        "publisher-and-package-review",
+        "runtime-arm64",
+        "runtime-intel"
+      ],
+      "status": "pending"
+    }
+  ],
+  "review_disposition": "hold_native_service_handoff_pending",
+  "native_runtime_accepted": false,
+  "installed_lifecycle_qualified": false,
+  "publisher_identity_verified": false,
+  "production_release_qualified": false,
+  "install_authorized": false
+}

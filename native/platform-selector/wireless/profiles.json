@@ -1,0 +1,591 @@
+{
+  "scope": "Planning inventory. A listed format alone does not establish an installable build or device access.",
+  "profiles": [
+    {
+      "profile_id": "desktop-existing-host",
+      "platform_family": "existing_host_selector",
+      "package_formats": [
+        "pkg",
+        "dmg",
+        "msi",
+        "exe",
+        "deb",
+        "rpm",
+        "portable_archive"
+      ]
+    },
+    {
+      "profile_id": "chromeos-existing-controller",
+      "platform_family": "chromeos",
+      "package_formats": [
+        "web_controller",
+        "compatible_linux_package"
+      ]
+    },
+    {
+      "profile_id": "mobile-existing-companion",
+      "platform_family": "existing_mobile_selector",
+      "package_formats": [
+        "apk",
+        "aab",
+        "signed_ios_app"
+      ]
+    },
+    {
+      "profile_id": "wearable-supported-companion",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "vendor_supported_companion"
+      ]
+    },
+    {
+      "profile_id": "android-tv-play-companion",
+      "platform_family": "android_tv",
+      "package_formats": [
+        "apk",
+        "aab"
+      ]
+    },
+    {
+      "profile_id": "android-tv-legacy-companion",
+      "platform_family": "android_tv",
+      "package_formats": [
+        "apk"
+      ]
+    },
+    {
+      "profile_id": "android-tv-controller-adapter",
+      "platform_family": "android_tv",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "fire-os-companion",
+      "platform_family": "fire_os",
+      "package_formats": [
+        "apk"
+      ]
+    },
+    {
+      "profile_id": "fire-os-adapter",
+      "platform_family": "fire_os",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "fire-os-adb-dev-test",
+      "platform_family": "fire_os",
+      "package_formats": [
+        "development_adapter"
+      ]
+    },
+    {
+      "profile_id": "vega-tv-companion",
+      "platform_family": "vega_os",
+      "package_formats": [
+        "vpkg"
+      ]
+    },
+    {
+      "profile_id": "vega-vda-dev-test",
+      "platform_family": "vega_os",
+      "package_formats": [
+        "development_adapter",
+        "vpkg"
+      ]
+    },
+    {
+      "profile_id": "vega-virtual-dev-test",
+      "platform_family": "vega_os",
+      "package_formats": [
+        "vpkg"
+      ]
+    },
+    {
+      "profile_id": "samsung-tizen-companion",
+      "platform_family": "tizen_tv",
+      "package_formats": [
+        "wgt"
+      ]
+    },
+    {
+      "profile_id": "samsung-tizen-adapter",
+      "platform_family": "tizen_tv",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "lg-webos-companion",
+      "platform_family": "webos_tv",
+      "package_formats": [
+        "ipk"
+      ]
+    },
+    {
+      "profile_id": "lg-webos-dev-test",
+      "platform_family": "webos_tv",
+      "package_formats": [
+        "ipk"
+      ]
+    },
+    {
+      "profile_id": "lg-webos-adapter",
+      "platform_family": "webos_tv",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "apple-tv-companion",
+      "platform_family": "tvos",
+      "package_formats": [
+        "signed_tvos_app"
+      ]
+    },
+    {
+      "profile_id": "apple-tv-media-adapter",
+      "platform_family": "tvos",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "roku-app-research",
+      "platform_family": "roku_os",
+      "package_formats": [
+        "roku_app_package"
+      ]
+    },
+    {
+      "profile_id": "roku-ecp-restricted",
+      "platform_family": "roku_os",
+      "package_formats": []
+    },
+    {
+      "profile_id": "television-external-bridge",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "projector-display-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "brightsign-player-companion",
+      "platform_family": "brightsign",
+      "package_formats": [
+        "vendor_player_or_presentation_package"
+      ]
+    },
+    {
+      "profile_id": "signage-management-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "qualified-kiosk-host",
+      "platform_family": "existing_host_selector",
+      "package_formats": [
+        "qualified_platform_package"
+      ]
+    },
+    {
+      "profile_id": "av-receiver-soundbar-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "professional-audio-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "camera-nvr-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "broadcast-production-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "lighting-stage-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "smart-building-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "infrastructure-health-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "peripheral-accessibility-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "compact-linux-native-host",
+      "platform_family": "existing_host_selector",
+      "package_formats": [
+        "deb",
+        "rpm",
+        "portable_archive"
+      ]
+    },
+    {
+      "profile_id": "embedded-legacy-bridge",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "carplay-phone-companion",
+      "platform_family": "carplay",
+      "package_formats": [
+        "signed_ios_app"
+      ]
+    },
+    {
+      "profile_id": "carplay-ultra-phone-companion",
+      "platform_family": "carplay_ultra",
+      "package_formats": [
+        "signed_ios_app"
+      ]
+    },
+    {
+      "profile_id": "carplay-ultra-oem-integration",
+      "platform_family": "carplay_ultra_oem",
+      "package_formats": [
+        "signed_adapter_bundle",
+        "oem_approved_integration"
+      ]
+    },
+    {
+      "profile_id": "android-auto-phone-companion",
+      "platform_family": "android_auto",
+      "package_formats": [
+        "apk",
+        "aab"
+      ]
+    },
+    {
+      "profile_id": "aaos-native-companion",
+      "platform_family": "android_automotive",
+      "package_formats": [
+        "apk",
+        "aab"
+      ]
+    },
+    {
+      "profile_id": "aaos-oem-comfort-adapter",
+      "platform_family": "android_automotive",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "factory-infotainment-adapter",
+      "platform_family": "factory_infotainment",
+      "package_formats": [
+        "signed_adapter_bundle",
+        "oem_approved_companion"
+      ]
+    },
+    {
+      "profile_id": "aftermarket-android-console-companion",
+      "platform_family": "aftermarket_android",
+      "package_formats": [
+        "apk",
+        "aab"
+      ]
+    },
+    {
+      "profile_id": "aftermarket-android-console-management",
+      "platform_family": "aftermarket_android",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "oem-vehicle-data-adapter",
+      "platform_family": "oem_vehicle",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "oem-ev-comfort-charge-adapter",
+      "platform_family": "oem_vehicle",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "tesla-fleet-read-adapter",
+      "platform_family": "tesla_vehicle",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "tesla-fleet-comfort-charge-adapter",
+      "platform_family": "tesla_vehicle",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "obd-ble-read-adapter",
+      "platform_family": "obd_adapter",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "obd-classic-read-adapter",
+      "platform_family": "obd_adapter",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "obd-usb-read-adapter",
+      "platform_family": "obd_adapter",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "obd-wifi-read-adapter",
+      "platform_family": "obd_adapter",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "vehicle-unsafe-interface-restricted",
+      "platform_family": "vehicle_bus",
+      "package_formats": []
+    },
+    {
+      "profile_id": "dji-msdk5-companion",
+      "platform_family": "dji_msdk5",
+      "package_formats": [
+        "apk",
+        "aab"
+      ]
+    },
+    {
+      "profile_id": "dji-msdk4-legacy-companion",
+      "platform_family": "dji_msdk4",
+      "package_formats": [
+        "apk",
+        "signed_ios_app"
+      ]
+    },
+    {
+      "profile_id": "dji-enterprise-edge-adapter",
+      "platform_family": "dji_enterprise_edge",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "dji-payload-sdk-adapter",
+      "platform_family": "dji_payload_sdk",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "parrot-ground-companion",
+      "platform_family": "parrot_groundsdk",
+      "package_formats": [
+        "apk",
+        "aab",
+        "signed_ios_app"
+      ]
+    },
+    {
+      "profile_id": "parrot-olympe-adapter",
+      "platform_family": "parrot_olympe",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "px4-companion-adapter",
+      "platform_family": "px4",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "ardupilot-companion-adapter",
+      "platform_family": "ardupilot",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "mavlink-ground-station-adapter",
+      "platform_family": "mavlink_ground_station",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "aircraft-firmware-restricted",
+      "platform_family": "aircraft_firmware",
+      "package_formats": []
+    },
+    {
+      "profile_id": "canon-camera-sdk-adapter",
+      "platform_family": "canon_camera",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "professional-camera-sdk-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "professional-gimbal-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "professional-ptz-adapter",
+      "platform_family": "vendor_specific",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "obs-production-adapter",
+      "platform_family": "obs_studio",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "atem-production-adapter",
+      "platform_family": "blackmagic_atem",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "aerocaster-companion-route",
+      "platform_family": "roland_aerocaster",
+      "package_formats": [
+        "signed_mobile_companion",
+        "qualified_ui_route"
+      ]
+    },
+    {
+      "profile_id": "final-cut-workflow-adapter",
+      "platform_family": "final_cut_pro",
+      "package_formats": [
+        "signed_workflow_extension",
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "motion-fxplug-adapter",
+      "platform_family": "apple_motion",
+      "package_formats": [
+        "signed_fxplug_plugin",
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "resolve-scripting-adapter",
+      "platform_family": "davinci_resolve",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ]
+    },
+    {
+      "profile_id": "premiere-uxp-adapter",
+      "platform_family": "premiere_pro",
+      "package_formats": [
+        "ccx_plugin",
+        "signed_adapter_bundle"
+      ]
+    }
+  ],
+  "hosts": [
+    "macos-x86-64-standard",
+    "macos-x86-64-compat",
+    "macos-aarch64-standard",
+    "macos-aarch64-compat",
+    "macos-intel-legacy-lite",
+    "windows-x86-64-standard",
+    "windows-x86-64-compat",
+    "windows-aarch64-standard",
+    "windows-aarch64-compat",
+    "windows-x86-64-legacy-lite",
+    "windows-x86-legacy-lite",
+    "windows-x86-10-lite",
+    "windows-x86-64-10-lite",
+    "windows-aarch64-10-lite",
+    "linux-x86-64-glibc-standard",
+    "linux-x86-64-glibc-compat",
+    "linux-x86-64-musl-lite",
+    "linux-aarch64-glibc-standard",
+    "linux-aarch64-glibc-compat",
+    "linux-aarch64-musl-lite",
+    "linux-x86-glibc-lite",
+    "linux-armv7-glibc-lite",
+    "android-aarch64-companion",
+    "android-armv7-companion",
+    "ios-aarch64-companion",
+    "ipados-aarch64-companion",
+    "chromeos-x86-64-companion",
+    "chromeos-aarch64-companion",
+    "freebsd-x86-64-lite",
+    "freebsd-aarch64-lite",
+    "linux-riscv64-glibc-lite",
+    "linux-powerpc64-glibc-lite"
+  ]
+}

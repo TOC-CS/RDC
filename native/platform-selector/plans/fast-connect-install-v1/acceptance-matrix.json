@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "scope": "installer_fast_connect_planning_only",
+  "owner_requirements_sha256": "90bce6d56fcb409822b8e8e251027a81f247796a6931efe93084f86d8d74a775",
+  "installer_assignment_sha256": "6f646d6141605900d209078e86224c177718b37e0a4a7274f6452132fd3c0a7f",
+  "source_baseline": "7f32c1094346b1ad793eaf8aade67fb5cd302a64",
+  "prerequisites": [
+    "FC-0 accepted by S1",
+    "FC-1 through FC-3 accepted native service and interface",
+    "FC-4 exact integrated runtime handoff"
+  ],
+  "supported_native_scope": [
+    "macos_arm64",
+    "macos_x86_64"
+  ],
+  "gates": [
+    {
+      "id": "FCI-01",
+      "phase": "handoff",
+      "title": "Complete accepted native service export and interface",
+      "evidence_scope": "review",
+      "acceptance_evidence_required": "S1 accepted exact complete runtime, roles, hashes, host coverage and versioned service/state contract",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-02",
+      "phase": "admission",
+      "title": "Artifact and publisher trust",
+      "evidence_scope": "review",
+      "acceptance_evidence_required": "Complete wheel and native artifact identity, approved publisher/signature, notarization or equivalent host review and locked dependencies; reject fixtures and partial overlays",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-03",
+      "phase": "clean-install",
+      "title": "Exact native host and isolated versioned stage",
+      "evidence_scope": "both_macs",
+      "acceptance_evidence_required": "Host ABI/OS/arch, resource gate, exact archive/payload, private atomic receipt, negative pin/host/existing path checks",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-04",
+      "phase": "clean-install",
+      "title": "Secure initialization and owner approval",
+      "evidence_scope": "both_macs",
+      "acceptance_evidence_required": "Idempotent secure state initialization, stable identity, OS-backed key references, approved permission scope, default-deny grants",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-05",
+      "phase": "startup",
+      "title": "Approved service startup and single ownership",
+      "evidence_scope": "both_macs",
+      "acceptance_evidence_required": "One owned per-user instance, recovered state, no unapproved OS prompts or services, bounded readiness",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-06",
+      "phase": "onboarding",
+      "title": "Discovery and fallback",
+      "evidence_scope": "physical_pair",
+      "acceptance_evidence_required": "Fresh provenance-bearing candidate, untrusted discovery, owner-scoped known-address/invite fallback, no automatic trust",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-07",
+      "phase": "onboarding",
+      "title": "First explicit pairing and authorized Ready",
+      "evidence_scope": "physical_pair",
+      "acceptance_evidence_required": "Bound explicit owner approval, durable both-peer enrollment and grants, fresh authorized read-only probe; no control by connection alone",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-08",
+      "phase": "onboarding",
+      "title": "Denied, expired, revoked and partial pairing",
+      "evidence_scope": "physical_pair",
+      "acceptance_evidence_required": "No false Ready, no grant, durable pending/unknown reconciliation, no stale identity fallback",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-09",
+      "phase": "restart",
+      "title": "Approved reconnect and original recovery",
+      "evidence_scope": "physical_pair",
+      "acceptance_evidence_required": "Stable identity and grants; fresh negotiation/probe after restart, sleep/wake or route restoration; no duplicate effect or replay",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-10",
+      "phase": "upgrade",
+      "title": "Versioned state compatibility and upgrade",
+      "evidence_scope": "both_macs",
+      "acceptance_evidence_required": "Reviewed migration, side-by-side runtime, old/new state compatibility, original receipts and grant/revocation preservation",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-11",
+      "phase": "rollback",
+      "title": "Failed activation and supported rollback",
+      "evidence_scope": "both_macs",
+      "acceptance_evidence_required": "Preserve failure and uncertain records, recover supported known-good state without restoring stale permissions or overwriting incompatible state",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-12",
+      "phase": "repair",
+      "title": "Repair missing or changed owned components",
+      "evidence_scope": "both_macs",
+      "acceptance_evidence_required": "Verify owned scope and exact replacement, preserve prior state and receipts, reject ambiguous owner/uncertain install",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-13",
+      "phase": "detach",
+      "title": "Shared standalone/EQUIP reference retention",
+      "evidence_scope": "both_macs",
+      "acceptance_evidence_required": "Detach authorized consumer only; other references and identity/service remain; zero references require removal review",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-14",
+      "phase": "uninstall",
+      "title": "Scoped approved removal and re-adoption",
+      "evidence_scope": "both_macs",
+      "acceptance_evidence_required": "Explicit remove versus retain state decision, owned service/process cleanup only, uncertain receipt preservation and approved re-adoption",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-15",
+      "phase": "offline",
+      "title": "Native local operation without VPS/AWS",
+      "evidence_scope": "physical_pair",
+      "acceptance_evidence_required": "Installed authorized local Ready and request/receipt recovery with no external gateway or AWS runtime dependency",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-16",
+      "phase": "concurrency",
+      "title": "Installed two-direction, concurrent work and negative authority",
+      "evidence_scope": "physical_pair",
+      "acceptance_evidence_required": "Accepted S1 runtime contract with independent native concurrency/authorization/receipt evidence; no installer transport implementation",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-17",
+      "phase": "performance",
+      "title": "Installed native discovery/connect/pair/reconnect/failure cohorts",
+      "evidence_scope": "physical_pair",
+      "acceptance_evidence_required": "Accepted instrumentation, >=100 unique originals per core cohort and initiating architecture, separate cold/warm, failure-inclusive nearest-rank, owner thresholds",
+      "status": "pending",
+      "evidence_refs": []
+    },
+    {
+      "id": "FCI-18",
+      "phase": "release",
+      "title": "Installed native lifecycle acceptance and release decision",
+      "evidence_scope": "review",
+      "acceptance_evidence_required": "Independent ARM64 and Intel evidence, supported rollback, exact package provenance, publisher trust and explicit S1 acceptance",
+      "status": "pending",
+      "evidence_refs": []
+    }
+  ],
+  "performance_contract": {
+    "minimum_unique_originals_per_core_cohort": 100,
+    "success_floor_percent_proposed_by_s1": 99,
+    "rank_method": "nearest_rank_failure_inclusive",
+    "cohorts": [
+      {
+        "id": "discovery",
+        "p50_ms": 1000,
+        "p95_ms": 3000
+      },
+      {
+        "id": "paired_connect",
+        "p50_ms": 500,
+        "p95_ms": 2000
+      },
+      {
+        "id": "first_pair_machine",
+        "p50_ms": 2000,
+        "p95_ms": 5000
+      },
+      {
+        "id": "approved_reconnect",
+        "p50_ms": 500,
+        "p95_ms": 2000
+      },
+      {
+        "id": "direct_or_bridge_when_qualified",
+        "p50_ms": 2000,
+        "p95_ms": 5000
+      }
+    ],
+    "scoped_failure_max_ms": 5000,
+    "first_selection_to_ready_p50_strictly_below_ms": 15000,
+    "installed_measurements_available": false
+  },
+  "existing_candidate_records_preserved": 17,
+  "native_runtime_accepted": false,
+  "installed_lifecycle_qualified": false,
+  "publisher_identity_verified": false,
+  "production_release_qualified": false,
+  "install_authorized": false
+}

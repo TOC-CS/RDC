@@ -1,0 +1,11 @@
+[package]
+name = "rdc-platform-selector"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+serde_json = "=1.0.151"
+serde = { version = "=1.0.229", features = ["derive"] }
+sha2 = "=0.11.0"

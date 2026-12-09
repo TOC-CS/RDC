@@ -361,15 +361,20 @@ class IndependentHeartbeatTests(unittest.IsolatedAsyncioTestCase):
             supports_activity_observer=False
             heartbeat_interval=.01
             def __init__(self):self.sent=0;self.polled=0
-            async def heartbeat_hint(self):self.sent+=1
+            async def heartbeat_hint(self):
+                self.sent+=1
+                if self.sent>=3: observed.set()
             async def poll(self,claim=False):
                 self.polled+=1
                 raise AssertionError('Background heartbeat stole the WebSocket reader')
+        observed=anyio.Event()
         gateway=HeartbeatTransport()
         pump=RelayPump(None,None,gateway,None,{})
         async with anyio.create_task_group() as tasks:
             tasks.start_soon(pump._heartbeat)
-            await anyio.sleep(.045)
+            # Wait for evidence instead of assuming a fixed scheduler tick resolution.
+            with anyio.fail_after(2):
+                await observed.wait()
             tasks.cancel_scope.cancel()
         self.assertGreaterEqual(gateway.sent,3)
         self.assertEqual(gateway.polled,0)

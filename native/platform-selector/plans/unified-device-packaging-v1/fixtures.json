@@ -1,0 +1,2095 @@
+{
+  "schema": 1,
+  "scope": "synthetic_expected_outcomes_not_executed",
+  "all_authorizations_false": true,
+  "cases": [
+    {
+      "id": "fire-os-not-vega",
+      "group": "platform_selection",
+      "rule": "actual_os_precedes_brand",
+      "profile_refs": [
+        "fire-os-companion",
+        "vega-tv-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "fire_os",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "android",
+          "vendor": "Amazon",
+          "model": "SYNTHETIC-FIRE-A",
+          "firmware": "fixture-1",
+          "api_level": 28
+        },
+        "channel": "production"
+      },
+      "expected": {
+        "disposition": "companion_setup_required",
+        "selected_profile": "fire-os-companion",
+        "reason": "fire_os_apk_plan",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Synthetic facts only; the same Fire TV brand does not permit Vega package selection."
+    },
+    {
+      "id": "vega-not-fire-os",
+      "group": "platform_selection",
+      "rule": "actual_os_precedes_brand",
+      "profile_refs": [
+        "fire-os-companion",
+        "vega-tv-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vega_os",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "vega",
+          "vendor": "Amazon",
+          "model": "SYNTHETIC-VEGA-B",
+          "firmware": "fixture-2"
+        },
+        "channel": "production"
+      },
+      "expected": {
+        "disposition": "companion_setup_required",
+        "selected_profile": "vega-tv-companion",
+        "reason": "vega_vpkg_plan",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "A Vega device cannot select an Android APK. Exact public distribution still pending."
+    },
+    {
+      "id": "fire-brand-unknown-os",
+      "group": "platform_selection",
+      "rule": "unknown_facts_fail_closed",
+      "profile_refs": [
+        "fire-os-companion",
+        "vega-tv-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": null,
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "vendor": "Amazon",
+          "model": "SYNTHETIC-FIRE-UNKNOWN"
+        },
+        "channel": "production"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "actual_platform_unknown",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Brand alone cannot select an OS-specific package."
+    },
+    {
+      "id": "vega-virtual-is-not-physical",
+      "group": "platform_selection",
+      "rule": "physical_and_virtual_evidence_separate",
+      "profile_refs": [
+        "vega-tv-companion",
+        "vega-virtual-dev-test"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vega_os",
+          "native_cpu": "x86_64",
+          "os_bitness": 64,
+          "abi": "vega",
+          "device_class": "fire_tv_stick"
+        },
+        "channel": "production",
+        "artifact_environment": "virtual"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "physical_virtual_arch_mismatch",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Do not pass off virtual-device vpkg as a physical ARMv7 package."
+    },
+    {
+      "id": "cpu-bitness-conflict",
+      "group": "platform_selection",
+      "rule": "exact_native_architecture_and_bitness",
+      "profile_refs": [
+        "android-tv-play-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "android_tv",
+          "native_cpu": "aarch64",
+          "os_bitness": 32,
+          "abi": "android"
+        },
+        "channel": "production",
+        "artifact_arch": "aarch64"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "observed_bitness_incompatible",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Mixed process and OS bitness requires a qualified special case, not silent substitution."
+    },
+    {
+      "id": "android-tv-play-32bit-only",
+      "group": "distribution",
+      "rule": "android_tv_play_64_bit_required",
+      "profile_refs": [
+        "android-tv-play-companion",
+        "android-tv-legacy-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "android_tv",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "android",
+          "api_level": 28
+        },
+        "channel": "google_play_tv_approved",
+        "artifact_supports_64bit": false
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "google_play_tv_64_bit_requirement",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "A separate legacy route does not make an otherwise incompatible Play TV release eligible."
+    },
+    {
+      "id": "android-tv-play-16k-missing",
+      "group": "distribution",
+      "rule": "android_tv_play_16k_support_required",
+      "profile_refs": [
+        "android-tv-play-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "android_tv",
+          "native_cpu": "aarch64",
+          "os_bitness": 64,
+          "abi": "android",
+          "page_size_bytes": 16384
+        },
+        "channel": "google_play_tv_approved",
+        "artifact_supports_64bit": true,
+        "artifact_supports_16k": false
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "google_play_tv_page_size_requirement",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "The package must be tested for required page-size support."
+    },
+    {
+      "id": "android-tv-qualified-legacy-review",
+      "group": "distribution",
+      "rule": "legacy_route_is_distinct",
+      "profile_refs": [
+        "android-tv-legacy-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "android_tv",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "android",
+          "api_level": 28
+        },
+        "channel": "separately_qualified_legacy_vendor_distribution",
+        "hypothetical_release_gate": "passed"
+      },
+      "expected": {
+        "disposition": "companion_setup_required",
+        "selected_profile": "android-tv-legacy-companion",
+        "reason": "legacy_companion_review_only",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Hypothetical fixture qualification does not establish actual old-TV support."
+    },
+    {
+      "id": "wrong-model",
+      "group": "platform_selection",
+      "rule": "exact_model_constraint",
+      "profile_refs": [
+        "samsung-tizen-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "tizen_tv",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "vendor": "Samsung",
+          "model": "SYNTHETIC-MODEL-B",
+          "firmware": "fixture-1"
+        },
+        "channel": "production",
+        "artifact_model_allowlist": [
+          "SYNTHETIC-MODEL-A"
+        ]
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "model_not_qualified",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "A shared manufacturer does not imply model compatibility."
+    },
+    {
+      "id": "wrong-firmware",
+      "group": "platform_selection",
+      "rule": "exact_firmware_constraint",
+      "profile_refs": [
+        "lg-webos-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "webos_tv",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "vendor": "LG",
+          "model": "SYNTHETIC-LG-A",
+          "firmware": "fixture-3"
+        },
+        "channel": "production",
+        "artifact_tested_firmware": "fixture-2"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "firmware_not_qualified",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Do not generalize physical evidence across untested firmware."
+    },
+    {
+      "id": "missing-firmware",
+      "group": "platform_selection",
+      "rule": "unknown_facts_fail_closed",
+      "profile_refs": [
+        "projector-display-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "model": "SYNTHETIC-PROJECTOR",
+          "firmware": null
+        },
+        "channel": "production"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "required_firmware_unknown",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Unknown appliance firmware must not become a default match."
+    },
+    {
+      "id": "fire-adb-production-blocked",
+      "group": "distribution",
+      "rule": "debug_only_never_production",
+      "profile_refs": [
+        "fire-os-adb-dev-test"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "fire_os",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "android"
+        },
+        "channel": "production",
+        "debug_enabled": true
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "debug_only_in_production",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Existing developer mode does not authorize a consumer RDC control route."
+    },
+    {
+      "id": "vega-vda-production-blocked",
+      "group": "distribution",
+      "rule": "debug_only_never_production",
+      "profile_refs": [
+        "vega-vda-dev-test"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vega_os",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "vega"
+        },
+        "channel": "production",
+        "debug_enabled": true
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "debug_only_in_production",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "VDA remains a developer test path, not a runtime workaround."
+    },
+    {
+      "id": "lg-expired-entitlement",
+      "group": "distribution",
+      "rule": "reject_expired_developer_entitlement",
+      "profile_refs": [
+        "lg-webos-dev-test"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "webos_tv",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "vendor": "LG"
+        },
+        "channel": "explicit_owner_developer_test",
+        "developer_entitlement": "expired"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "developer_entitlement_expired",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No automatic renewal, reboot or reinstall."
+    },
+    {
+      "id": "lg-development-review",
+      "group": "distribution",
+      "rule": "explicit_valid_developer_test_only",
+      "profile_refs": [
+        "lg-webos-dev-test"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "webos_tv",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "vendor": "LG"
+        },
+        "channel": "explicit_owner_developer_test",
+        "developer_entitlement": "valid",
+        "explicit_developer_test": true
+      },
+      "expected": {
+        "disposition": "dev_test_only",
+        "selected_profile": "lg-webos-dev-test",
+        "reason": "authorized_test_review_only",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Test path is distinct from production, and the fixture does not enroll hardware."
+    },
+    {
+      "id": "roku-ecp-policy",
+      "group": "distribution",
+      "rule": "deny_vendor_prohibited_control",
+      "profile_refs": [
+        "roku-ecp-restricted"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "roku_os",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "vendor": "Roku"
+        },
+        "channel": "production",
+        "requested_capability": "tv.navigation",
+        "requested_protocol": "ECP"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "third_party_ecp_restricted",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Roku's current third-party/in-app ECP restrictions apply even when a device exposes the service."
+    },
+    {
+      "id": "tv-no-unrestricted-os",
+      "group": "permissions",
+      "rule": "companion_scope_not_general_native_agent",
+      "profile_refs": [
+        "apple-tv-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "tvos",
+          "native_cpu": "aarch64",
+          "os_bitness": 64,
+          "abi": "tvos"
+        },
+        "channel": "production",
+        "requested_capability": "core.terminal"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "capability_outside_app_sandbox",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Companion application does not imply unrestricted tvOS access."
+    },
+    {
+      "id": "revoked-release-signature",
+      "group": "release_gate",
+      "rule": "deny_revoked_artifact",
+      "profile_refs": [
+        "fire-os-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "fire_os",
+          "native_cpu": "aarch64",
+          "os_bitness": 64,
+          "abi": "android"
+        },
+        "channel": "production",
+        "hypothetical_signature_state": "revoked"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "release_trust_revoked",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Valid file integrity alone does not override revoked release trust."
+    },
+    {
+      "id": "unknown-release-trust",
+      "group": "release_gate",
+      "rule": "no_unqualified_release_url",
+      "profile_refs": [
+        "vega-tv-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vega_os",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "vega"
+        },
+        "channel": "production",
+        "hypothetical_signature_state": "unknown",
+        "hypothetical_qualification": "pending"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "release_trust_and_qualification_pending",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Planning entries have no release artifact, URL or install authority."
+    },
+    {
+      "id": "incompatible-core-protocol",
+      "group": "release_gate",
+      "rule": "resolve_shared_protocol_before_mutation",
+      "profile_refs": [
+        "professional-audio-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "model": "SYNTHETIC-MIXER",
+          "firmware": "fixture-1"
+        },
+        "channel": "production",
+        "protocol_compatible": false
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "protocol_incompatible",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No new parallel core or gateway to bypass incompatible protocol."
+    },
+    {
+      "id": "missing-owner-permission",
+      "group": "permissions",
+      "rule": "installation_never_grants_control",
+      "profile_refs": [
+        "av-receiver-soundbar-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "model": "SYNTHETIC-AVR",
+          "firmware": "fixture-1"
+        },
+        "channel": "production",
+        "requested_capability": "audio.volume_bounded",
+        "grant_present": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "missing_device_operation_grant",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Installing a suite or host adapter does not authorize receiver control."
+    },
+    {
+      "id": "constrained-memory",
+      "group": "release_gate",
+      "rule": "resource_floor_required",
+      "profile_refs": [
+        "fire-os-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "fire_os",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "android",
+          "ram_mib": 128
+        },
+        "channel": "production",
+        "hypothetical_required_ram_mib": 512
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "resource_floor_not_met",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Numbers are synthetic fixture thresholds, not actual Fire TV requirements."
+    },
+    {
+      "id": "unknown-resource-floor",
+      "group": "release_gate",
+      "rule": "unknown_minimum_is_not_zero",
+      "profile_refs": [
+        "compact-linux-native-host"
+      ],
+      "request": {
+        "scope": "local_host_install",
+        "host_target_id": "linux-armv7-glibc-lite",
+        "observed": {
+          "platform_family": "linux",
+          "native_cpu": "armv7",
+          "os_bitness": 32,
+          "abi": "glibc",
+          "ram_mib": null
+        },
+        "required_resource_check": "unknown"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "resource_facts_unknown",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Preserve original host selector and require qualified runtime floor."
+    },
+    {
+      "id": "appliance-adapter-not-linux",
+      "group": "scope",
+      "rule": "remote_target_never_selects_host_binary",
+      "profile_refs": [
+        "projector-display-adapter",
+        "compact-linux-native-host"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "device_class": "projector",
+          "model": "SYNTHETIC-PROJECTOR",
+          "firmware": "fixture-1"
+        },
+        "channel": "production",
+        "controller_host_target_id": "linux-aarch64-glibc-compat",
+        "hypothetical_qualification": "matched"
+      },
+      "expected": {
+        "disposition": "adapter_only",
+        "selected_profile": "projector-display-adapter",
+        "reason": "host_adapter_review_only",
+        "remote_binary_install": false,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "The qualified Linux host runs the adapter; projector gets no generic binary."
+    },
+    {
+      "id": "pi-native-reuses-host-selector",
+      "group": "scope",
+      "rule": "native_eligible_host_uses_existing_catalog",
+      "profile_refs": [
+        "compact-linux-native-host"
+      ],
+      "request": {
+        "scope": "local_host_install",
+        "host_target_id": "linux-aarch64-glibc-compat",
+        "observed": {
+          "platform_family": "linux",
+          "native_cpu": "aarch64",
+          "os_bitness": 64,
+          "abi": "glibc",
+          "model": "SYNTHETIC-PI",
+          "firmware": "fixture-1"
+        },
+        "hypothetical_qualification": "matched"
+      },
+      "expected": {
+        "disposition": "native_install_candidate",
+        "selected_profile": "compact-linux-native-host",
+        "reason": "existing_host_target_review",
+        "host_target_id": "linux-aarch64-glibc-compat",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Reuse the same Linux target selection and package identity."
+    },
+    {
+      "id": "camera-preview-denied",
+      "group": "permissions",
+      "rule": "camera_privacy_permission_required",
+      "profile_refs": [
+        "camera-nvr-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "device_class": "network_camera"
+        },
+        "channel": "production",
+        "requested_capability": "camera.preview",
+        "grant_present": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "missing_camera_preview_grant",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No preview, recording or audio grant through package adoption."
+    },
+    {
+      "id": "audio-gain-bounds",
+      "group": "permissions",
+      "rule": "reject_out_of_bounds_live_actuation",
+      "profile_refs": [
+        "professional-audio-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "device_class": "mixer"
+        },
+        "channel": "production",
+        "requested_capability": "audio.gain_bounded",
+        "within_qualified_bounds": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "unsafe_audio_parameter",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Use typed bounds and preserve manual control; no physical operation performed."
+    },
+    {
+      "id": "one-way-bridge-feedback",
+      "group": "permissions",
+      "rule": "dispatch_not_confirmed_state",
+      "profile_refs": [
+        "television-external-bridge",
+        "embedded-legacy-bridge"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "device_class": "display"
+        },
+        "channel": "production",
+        "feedback_level": "one_way",
+        "requested_capability": "display.power"
+      },
+      "expected": {
+        "disposition": "adapter_only",
+        "selected_profile": "television-external-bridge",
+        "reason": "feedback_limitation_review",
+        "state_confirmed": false,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "A dispatch acknowledgment cannot prove a physical state change."
+    },
+    {
+      "id": "lighting-dangerous-actuation",
+      "group": "permissions",
+      "rule": "exclude_hazardous_equipment",
+      "profile_refs": [
+        "lighting-stage-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "device_class": "stage_lighting"
+        },
+        "channel": "production",
+        "requested_capability": "pyrotechnics.trigger"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "hazardous_actuation_excluded",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Safety-critical operations remain outside this adapter contract."
+    },
+    {
+      "id": "infrastructure-write-scope",
+      "group": "permissions",
+      "rule": "read_only_admin_separate",
+      "profile_refs": [
+        "infrastructure-health-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "device_class": "network_infrastructure"
+        },
+        "channel": "production",
+        "requested_capability": "infrastructure.change_config",
+        "admin_grant": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "separate_admin_authority_required",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Health inventory does not confer configuration privileges."
+    },
+    {
+      "id": "standalone-adopt",
+      "group": "shared_lifecycle",
+      "rule": "adopt_compatible_standalone_once",
+      "profile_refs": [
+        "desktop-existing-host"
+      ],
+      "request": {
+        "scope": "shared_package",
+        "existing": {
+          "identity_verified": true,
+          "compatible": true,
+          "references": [
+            "standalone"
+          ],
+          "instances": 1
+        },
+        "add_consumer": "equip-production"
+      },
+      "expected": {
+        "disposition": null,
+        "selected_profile": null,
+        "reason": "adopt_existing_compatible_package",
+        "package_instances": 1,
+        "owner_references": [
+          "standalone",
+          "equip-production"
+        ],
+        "preserve_existing_identity": true,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Adopt the same installed identity; no duplicate runtime, pairing, permissions or journal."
+    },
+    {
+      "id": "multiple-equip-suites",
+      "group": "shared_lifecycle",
+      "rule": "one_package_all_supported_suites",
+      "profile_refs": [
+        "desktop-existing-host"
+      ],
+      "request": {
+        "scope": "shared_package",
+        "existing": {
+          "identity_verified": true,
+          "compatible": true,
+          "references": [
+            "equip-administration"
+          ],
+          "instances": 1
+        },
+        "add_consumers": [
+          "equip-production",
+          "equip-technology"
+        ]
+      },
+      "expected": {
+        "disposition": null,
+        "selected_profile": null,
+        "reason": "adopt_shared_package",
+        "package_instances": 1,
+        "owner_references": [
+          "equip-administration",
+          "equip-production",
+          "equip-technology"
+        ],
+        "preserve_existing_identity": true,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Suite-specific UI and grants remain independent."
+    },
+    {
+      "id": "incompatible-existing-version",
+      "group": "shared_lifecycle",
+      "rule": "safe_stage_not_destructive_upgrade",
+      "profile_refs": [
+        "desktop-existing-host"
+      ],
+      "request": {
+        "scope": "shared_package",
+        "existing": {
+          "identity_verified": true,
+          "compatible": false,
+          "references": [
+            "standalone"
+          ],
+          "instances": 1
+        },
+        "add_consumer": "equip-digital"
+      },
+      "expected": {
+        "disposition": null,
+        "selected_profile": null,
+        "reason": "staged_upgrade_review_required",
+        "package_instances": 1,
+        "owner_references": [
+          "standalone"
+        ],
+        "preserve_existing_identity": true,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No upgrade until signed staged candidate and recovery are independently verified."
+    },
+    {
+      "id": "remove-one-suite",
+      "group": "shared_lifecycle",
+      "rule": "reference_aware_removal",
+      "profile_refs": [
+        "desktop-existing-host"
+      ],
+      "request": {
+        "scope": "shared_package",
+        "existing": {
+          "identity_verified": true,
+          "compatible": true,
+          "references": [
+            "standalone",
+            "equip-production",
+            "equip-ministry"
+          ],
+          "instances": 1
+        },
+        "remove_consumer": "equip-production"
+      },
+      "expected": {
+        "disposition": null,
+        "selected_profile": null,
+        "reason": "retain_shared_package",
+        "package_instances": 1,
+        "owner_references": [
+          "standalone",
+          "equip-ministry"
+        ],
+        "preserve_existing_identity": true,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Removing one suite must not remove the existing RDC installation."
+    },
+    {
+      "id": "remove-last-reference",
+      "group": "shared_lifecycle",
+      "rule": "explicit_removal_required",
+      "profile_refs": [
+        "desktop-existing-host"
+      ],
+      "request": {
+        "scope": "shared_package",
+        "existing": {
+          "identity_verified": true,
+          "compatible": true,
+          "references": [
+            "equip-technology"
+          ],
+          "instances": 1
+        },
+        "remove_consumer": "equip-technology",
+        "explicit_remove_rdc": false
+      },
+      "expected": {
+        "disposition": null,
+        "selected_profile": null,
+        "reason": "explicit_rdc_removal_review_required",
+        "package_instances": 1,
+        "owner_references": [],
+        "preserve_existing_identity": true,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Do not automatically delete owner state or credentials at the last suite removal."
+    },
+    {
+      "id": "interrupted-staged-upgrade",
+      "group": "shared_lifecycle",
+      "rule": "recover_original_install_operation",
+      "profile_refs": [
+        "desktop-existing-host"
+      ],
+      "request": {
+        "scope": "shared_package",
+        "existing": {
+          "identity_verified": true,
+          "compatible": true,
+          "references": [
+            "standalone"
+          ],
+          "instances": 1
+        },
+        "interrupted_operation_id": "SYNTHETIC-ORIGINAL-001",
+        "outcome": "unknown"
+      },
+      "expected": {
+        "disposition": null,
+        "selected_profile": null,
+        "reason": "recover_original_before_retry",
+        "package_instances": 1,
+        "owner_references": [
+          "standalone"
+        ],
+        "preserve_existing_identity": true,
+        "automatic_replay": false,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Uncertain mutation stays fenced; retain previous valid release."
+    },
+    {
+      "id": "direct-trio-no-hub",
+      "group": "shared_lifecycle",
+      "rule": "native_peer_pair_trio_no_mandatory_hub",
+      "profile_refs": [
+        "desktop-existing-host",
+        "mobile-existing-companion"
+      ],
+      "request": {
+        "scope": "shared_package",
+        "native_peer_count": 3,
+        "hub_enabled": false,
+        "standby_enabled": false,
+        "internet_available": false,
+        "vps_dependency": false
+      },
+      "expected": {
+        "disposition": null,
+        "selected_profile": null,
+        "reason": "direct_three_peer_qualification_required",
+        "hub_required": false,
+        "new_gateways": 0,
+        "required_independent_links": 3,
+        "required_directions": 6,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Retain direct pair/trio acceptance, separate from adapter-only targets."
+    },
+    {
+      "id": "adapter-is-not-equal-peer",
+      "group": "scope",
+      "rule": "do_not_count_non_peer_as_native_link",
+      "profile_refs": [
+        "projector-display-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": {
+          "platform_family": "vendor_specific",
+          "native_cpu": null,
+          "os_bitness": null,
+          "abi": null,
+          "device_class": "projector"
+        },
+        "channel": "production",
+        "native_bidirectional_session": false
+      },
+      "expected": {
+        "disposition": "adapter_only",
+        "selected_profile": "projector-display-adapter",
+        "reason": "non_peer_adapter_review",
+        "counts_as_native_peer": false,
+        "hub_required": false,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "A protocol bridge does not satisfy the native three-peer test."
+    },
+    {
+      "id": "no-duplicate-gateway",
+      "group": "shared_lifecycle",
+      "rule": "one_existing_gateway_optional",
+      "profile_refs": [
+        "desktop-existing-host",
+        "compact-linux-native-host"
+      ],
+      "request": {
+        "scope": "shared_package",
+        "add_consumers": [
+          "equip-production",
+          "equip-digital"
+        ],
+        "requested_new_gateway": true
+      },
+      "expected": {
+        "disposition": null,
+        "selected_profile": null,
+        "reason": "reuse_existing_optional_gateway",
+        "new_gateways": 0,
+        "hub_required": false,
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Package expansion cannot create a second mandatory service or cloud path."
+    },
+    {
+      "id": "auto-carplay-usb",
+      "group": "scope",
+      "rule": "projection_not_native_control",
+      "profile_refs": [
+        "carplay-phone-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "platform_family": "carplay",
+        "transport": "usb",
+        "entitlement": "fixture-approved",
+        "requested": "vehicle.climate.set_temperature"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "projection_does_not_grant_vehicle_control",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Projection app scope is distinct from OEM service."
+    },
+    {
+      "id": "auto-android-usb",
+      "group": "scope",
+      "rule": "projection_not_aaos",
+      "profile_refs": [
+        "android-auto-phone-companion",
+        "aaos-native-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "platform_family": "android_auto",
+        "transport": "usb",
+        "requested": "native_head_unit_install"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "phone_projection_not_native_install",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No generic head-unit installation."
+    },
+    {
+      "id": "auto-carplay-wireless",
+      "group": "scope",
+      "rule": "projection_not_native_control",
+      "profile_refs": [
+        "carplay-phone-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "platform_family": "carplay",
+        "transport": "wireless",
+        "entitlement": "fixture-approved",
+        "requested": "vehicle.climate.set_temperature"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "projection_does_not_grant_vehicle_control",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Projection app scope is distinct from OEM service."
+    },
+    {
+      "id": "auto-android-wireless",
+      "group": "scope",
+      "rule": "projection_not_aaos",
+      "profile_refs": [
+        "android-auto-phone-companion",
+        "aaos-native-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "platform_family": "android_auto",
+        "transport": "wireless",
+        "requested": "native_head_unit_install"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "phone_projection_not_native_install",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No generic head-unit installation."
+    },
+    {
+      "id": "auto-ultra-oem-entitlement",
+      "group": "permissions",
+      "rule": "ultra_oem_scope_required",
+      "profile_refs": [
+        "carplay-ultra-phone-companion",
+        "carplay-ultra-oem-integration"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "platform_family": "carplay_ultra",
+        "oem_permission": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "oem_authorization_required",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Ultra deeper integration requires manufacturer-approved scope."
+    },
+    {
+      "id": "auto-aaos-privileged-climate",
+      "group": "permissions",
+      "rule": "aaos_privilege_not_assumed",
+      "profile_refs": [
+        "aaos-native-companion",
+        "aaos-oem-comfort-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "platform_family": "android_automotive",
+        "oem_permission": false,
+        "requested": "vehicle.climate.set_temperature"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "oem_privileged_permission_missing",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Respect Car Service and Vehicle HAL isolation."
+    },
+    {
+      "id": "auto-motion-moving",
+      "group": "permissions",
+      "rule": "fresh_parked_evidence_required",
+      "profile_refs": [
+        "tesla-fleet-comfort-charge-adapter",
+        "aftermarket-android-console-management"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "vehicle_motion": "moving",
+        "requested": "vehicle.climate.set_temperature"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "fresh_parked_state_required",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Mutation policy acceptance gate; no real actuation test."
+    },
+    {
+      "id": "auto-motion-unknown",
+      "group": "permissions",
+      "rule": "fresh_parked_evidence_required",
+      "profile_refs": [
+        "tesla-fleet-comfort-charge-adapter",
+        "aftermarket-android-console-management"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "vehicle_motion": "unknown",
+        "requested": "vehicle.climate.set_temperature"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "fresh_parked_state_required",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Mutation policy acceptance gate; no real actuation test."
+    },
+    {
+      "id": "auto-motion-stale",
+      "group": "permissions",
+      "rule": "fresh_parked_evidence_required",
+      "profile_refs": [
+        "tesla-fleet-comfort-charge-adapter",
+        "aftermarket-android-console-management"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "vehicle_motion": "stale",
+        "requested": "vehicle.climate.set_temperature"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "fresh_parked_state_required",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Mutation policy acceptance gate; no real actuation test."
+    },
+    {
+      "id": "auto-tesla-read-only",
+      "group": "permissions",
+      "rule": "vehicle_data_scope_not_command",
+      "profile_refs": [
+        "tesla-fleet-read-adapter",
+        "tesla-fleet-comfort-charge-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "scope_grant": "vehicle_device_data",
+        "requested": "vehicle.charge.set_limit"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "command_scope_missing",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Owner data scope does not confer charging authority."
+    },
+    {
+      "id": "auto-tesla-revoked",
+      "group": "permissions",
+      "rule": "oem_revocation_fail_closed",
+      "profile_refs": [
+        "tesla-fleet-comfort-charge-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "scope_grant": "revoked",
+        "virtual_key": "revoked"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "vehicle_authorization_revoked",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Do not retry or auto-enroll a key."
+    },
+    {
+      "id": "auto-tesla-billing",
+      "group": "release_gate",
+      "rule": "vendor_cost_requires_opt_in",
+      "profile_refs": [
+        "tesla-fleet-read-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "vendor_billing_approved": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "vendor_cost_not_approved",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No account, subscription or paid API call automatically."
+    },
+    {
+      "id": "auto-tesla-no-new-gateway",
+      "group": "scope",
+      "rule": "no_mandatory_extra_telemetry_gateway",
+      "profile_refs": [
+        "tesla-fleet-read-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "public_telemetry_listener_requested": true
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "public_listener_not_authorized",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Use supported data route; separate telemetry exposure review."
+    },
+    {
+      "id": "auto-obd-ble",
+      "group": "permissions",
+      "rule": "obd_read_only",
+      "profile_refs": [
+        "obd-ble-read-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "transport": "ble",
+        "requested": "vehicle.diagnostics.clear_codes"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "diagnostic_write_excluded",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No arbitrary bus or fault-clear authority."
+    },
+    {
+      "id": "auto-obd-classic",
+      "group": "permissions",
+      "rule": "obd_read_only",
+      "profile_refs": [
+        "obd-classic-read-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "transport": "classic",
+        "requested": "vehicle.diagnostics.clear_codes"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "diagnostic_write_excluded",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No arbitrary bus or fault-clear authority."
+    },
+    {
+      "id": "auto-obd-usb",
+      "group": "permissions",
+      "rule": "obd_read_only",
+      "profile_refs": [
+        "obd-usb-read-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "transport": "usb",
+        "requested": "vehicle.diagnostics.clear_codes"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "diagnostic_write_excluded",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No arbitrary bus or fault-clear authority."
+    },
+    {
+      "id": "auto-obd-wifi",
+      "group": "permissions",
+      "rule": "obd_read_only",
+      "profile_refs": [
+        "obd-wifi-read-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "transport": "wifi",
+        "requested": "vehicle.diagnostics.clear_codes"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "diagnostic_write_excluded",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No arbitrary bus or fault-clear authority."
+    },
+    {
+      "id": "auto-ev-unknown-soc",
+      "group": "scope",
+      "rule": "generic_obd_not_ev_oem",
+      "profile_refs": [
+        "obd-ble-read-adapter",
+        "oem-vehicle-data-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "advertised": "generic_obd",
+        "requested": "vehicle.battery.soc"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "oem_ev_field_not_observed",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No claim generic OBD supplies EV-specific battery data."
+    },
+    {
+      "id": "auto-charge-unplugged",
+      "group": "permissions",
+      "rule": "charge_state_and_oem_bounds_required",
+      "profile_refs": [
+        "tesla-fleet-comfort-charge-adapter",
+        "oem-ev-comfort-charge-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "charge_connector": "unplugged",
+        "requested": "vehicle.charge.start"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "charging_preconditions_unmet",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Manufacturer validates actual conditions; no override."
+    },
+    {
+      "id": "auto-safety-control",
+      "group": "permissions",
+      "rule": "safety_critical_default_deny",
+      "profile_refs": [
+        "vehicle-unsafe-interface-restricted"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "requested": "vehicle.steering.set"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "safety_critical_excluded",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Exclude driving and safety-critical operations."
+    },
+    {
+      "id": "cinema-dji-generation",
+      "group": "platform_selection",
+      "rule": "no_cross_generation_sdk",
+      "profile_refs": [
+        "dji-msdk5-companion",
+        "dji-msdk4-legacy-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed_platform": "dji_msdk5",
+        "selected_sdk": "v4"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "sdk_generation_mismatch",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Model and controller matrix required."
+    },
+    {
+      "id": "cinema-unknown-controller",
+      "group": "platform_selection",
+      "rule": "unknown_controller_os",
+      "profile_refs": [
+        "dji-msdk5-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "controller_os": null
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "controller_os_unknown",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Cannot select native Android controller app."
+    },
+    {
+      "id": "cinema-closed-firmware",
+      "group": "scope",
+      "rule": "no_generic_aircraft_install",
+      "profile_refs": [
+        "aircraft-firmware-restricted"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "requested": "direct_firmware_install"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "closed_firmware_restricted",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Use permitted ground controller or companion instead."
+    },
+    {
+      "id": "cinema-parrot-host",
+      "group": "platform_selection",
+      "rule": "native_host_sdk_match",
+      "profile_refs": [
+        "parrot-olympe-adapter",
+        "parrot-ground-companion"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "host": "ios",
+        "sdk": "Olympe"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "wrong_sdk_host",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Linux Olympe differs from mobile Ground SDK."
+    },
+    {
+      "id": "cinema-stale-telemetry",
+      "group": "permissions",
+      "rule": "fresh_pilot_authority_required",
+      "profile_refs": [
+        "px4-companion-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "telemetry": "stale",
+        "requested": "aircraft_mutation"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "pilot_authority_or_telemetry_unverified",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Motion authority is a separate runtime gate."
+    },
+    {
+      "id": "cinema-pilot-override",
+      "group": "permissions",
+      "rule": "manual_override_has_priority",
+      "profile_refs": [
+        "ardupilot-companion-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "pilot_override": true
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "pilot_override_active",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Stop delegated operations; pilot retains control."
+    },
+    {
+      "id": "cinema-raw-command",
+      "group": "permissions",
+      "rule": "no_raw_flight_dispatch",
+      "profile_refs": [
+        "mavlink-ground-station-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "requested": "raw_flight_message"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "raw_flight_action_excluded",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No arbitrary MAVLink payload interface."
+    },
+    {
+      "id": "cinema-firmware-integrity",
+      "group": "permissions",
+      "rule": "preserve_aircraft_firmware",
+      "profile_refs": [
+        "dji-payload-sdk-adapter",
+        "aircraft-firmware-restricted"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "requested": "firmware_write"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "firmware_mutation_excluded",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No installer-side flight firmware changes."
+    },
+    {
+      "id": "cinema-unsupported-model",
+      "group": "release_gate",
+      "rule": "exact_vendor_model_required",
+      "profile_refs": [
+        "professional-camera-sdk-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "model": "unknown",
+        "firmware": "unknown"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "model_firmware_unverified",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Manufacturer name alone does not qualify."
+    },
+    {
+      "id": "cinema-usb-network",
+      "group": "platform_selection",
+      "rule": "camera_transport_exact",
+      "profile_refs": [
+        "canon-camera-sdk-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "transport": "usb",
+        "interface": "CCAPI"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "interface_transport_unqualified",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Separate tethered and network paths."
+    },
+    {
+      "id": "cinema-gimbal-limit",
+      "group": "permissions",
+      "rule": "bounded_payload_only",
+      "profile_refs": [
+        "professional-gimbal-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "within_verified_bounds": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "payload_bounds_failed",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No movement beyond vendor limits."
+    },
+    {
+      "id": "cinema-preview-consent",
+      "group": "permissions",
+      "rule": "media_permission_required",
+      "profile_refs": [
+        "professional-ptz-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "camera_preview_granted": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "camera_permission_missing",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No silent capture or surveillance."
+    },
+    {
+      "id": "cinema-obs-auth",
+      "group": "permissions",
+      "rule": "production_authentication_required",
+      "profile_refs": [
+        "obs-production-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "authenticated": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "production_authentication_missing",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Keep WebSocket authentication enabled."
+    },
+    {
+      "id": "cinema-atem-live",
+      "group": "permissions",
+      "rule": "preview_and_operator_grant",
+      "profile_refs": [
+        "atem-production-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "live_program_grant": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "live_change_not_authorized",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Do not change live program silently."
+    },
+    {
+      "id": "cinema-aerocaster-hardware",
+      "group": "release_gate",
+      "rule": "qualified_aerocaster_route",
+      "profile_refs": [
+        "aerocaster-companion-route"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "vrc01_present": false,
+        "requested": "stream"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "required_hardware_unverified",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "No private protocol or unsupported stream claim."
+    },
+    {
+      "id": "cinema-final-cut-library",
+      "group": "permissions",
+      "rule": "staged_project_exchange",
+      "profile_refs": [
+        "final-cut-workflow-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "requested": "rewrite_library_bundle"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "unsupported_project_mutation",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Use documented FCPXML workflow."
+    },
+    {
+      "id": "cinema-motion-vs-uxp",
+      "group": "platform_selection",
+      "rule": "editing_sdk_exact",
+      "profile_refs": [
+        "motion-fxplug-adapter",
+        "premiere-uxp-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "observed": "apple_motion",
+        "plugin": "premiere_uxp"
+      },
+      "expected": {
+        "disposition": "unsupported",
+        "selected_profile": null,
+        "reason": "wrong_editor_interface",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Motion and Premiere plugin routes are distinct."
+    },
+    {
+      "id": "cinema-resolve-license",
+      "group": "release_gate",
+      "rule": "editor_edition_and_permission",
+      "profile_refs": [
+        "resolve-scripting-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "scripting_permission": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "editor_scripting_not_authorized",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Verify edition and external scripting policy."
+    },
+    {
+      "id": "cinema-premiere-dev",
+      "group": "distribution",
+      "rule": "no_automatic_dev_mode",
+      "profile_refs": [
+        "premiere-uxp-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "developer_mode_required": true,
+        "owner_grant": false
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "developer_setup_not_authorized",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Approved plugin distribution only."
+    },
+    {
+      "id": "cinema-footage-interrupt",
+      "group": "shared_lifecycle",
+      "rule": "recover_original_media_operation",
+      "profile_refs": [
+        "dji-msdk5-companion",
+        "parrot-olympe-adapter"
+      ],
+      "request": {
+        "scope": "remote_device",
+        "copy_outcome": "uncertain"
+      },
+      "expected": {
+        "disposition": "restricted",
+        "selected_profile": null,
+        "reason": "original_recovery_required",
+        "install_authorized": false,
+        "pairing_authorized": false,
+        "operation_authorized": false
+      },
+      "notes": "Preserve originals; verify resumed copy and never replay recording changes."
+    }
+  ]
+}

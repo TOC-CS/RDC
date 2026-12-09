@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RDC synthetic connected-device selection and shared-lifecycle design cases",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "scope": {
+      "const": "synthetic_expected_outcomes_not_executed"
+    },
+    "all_authorizations_false": {
+      "const": true
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+          },
+          "group": {
+            "enum": [
+              "platform_selection",
+              "distribution",
+              "release_gate",
+              "permissions",
+              "scope",
+              "shared_lifecycle"
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+          },
+          "profile_refs": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "aaos-native-companion",
+                "aaos-oem-comfort-adapter",
+                "aerocaster-companion-route",
+                "aftermarket-android-console-companion",
+                "aftermarket-android-console-management",
+                "aircraft-firmware-restricted",
+                "android-auto-phone-companion",
+                "android-tv-controller-adapter",
+                "android-tv-legacy-companion",
+                "android-tv-play-companion",
+                "apple-tv-companion",
+                "apple-tv-media-adapter",
+                "ardupilot-companion-adapter",
+                "atem-production-adapter",
+                "av-receiver-soundbar-adapter",
+                "brightsign-player-companion",
+                "broadcast-production-adapter",
+                "camera-nvr-adapter",
+                "canon-camera-sdk-adapter",
+                "carplay-phone-companion",
+                "carplay-ultra-oem-integration",
+                "carplay-ultra-phone-companion",
+                "chromeos-existing-controller",
+                "compact-linux-native-host",
+                "desktop-existing-host",
+                "dji-enterprise-edge-adapter",
+                "dji-msdk4-legacy-companion",
+                "dji-msdk5-companion",
+                "dji-payload-sdk-adapter",
+                "embedded-legacy-bridge",
+                "factory-infotainment-adapter",
+                "final-cut-workflow-adapter",
+                "fire-os-adapter",
+                "fire-os-adb-dev-test",
+                "fire-os-companion",
+                "infrastructure-health-adapter",
+                "lg-webos-adapter",
+                "lg-webos-companion",
+                "lg-webos-dev-test",
+                "lighting-stage-adapter",
+                "mavlink-ground-station-adapter",
+                "mobile-existing-companion",
+                "motion-fxplug-adapter",
+                "obd-ble-read-adapter",
+                "obd-classic-read-adapter",
+                "obd-usb-read-adapter",
+                "obd-wifi-read-adapter",
+                "obs-production-adapter",
+                "oem-ev-comfort-charge-adapter",
+                "oem-vehicle-data-adapter",
+                "parrot-ground-companion",
+                "parrot-olympe-adapter",
+                "peripheral-accessibility-adapter",
+                "premiere-uxp-adapter",
+                "professional-audio-adapter",
+                "professional-camera-sdk-adapter",
+                "professional-gimbal-adapter",
+                "professional-ptz-adapter",
+                "projector-display-adapter",
+                "px4-companion-adapter",
+                "qualified-kiosk-host",
+                "resolve-scripting-adapter",
+                "roku-app-research",
+                "roku-ecp-restricted",
+                "samsung-tizen-adapter",
+                "samsung-tizen-companion",
+                "signage-management-adapter",
+                "smart-building-adapter",
+                "television-external-bridge",
+                "tesla-fleet-comfort-charge-adapter",
+                "tesla-fleet-read-adapter",
+                "vega-tv-companion",
+                "vega-vda-dev-test",
+                "vega-virtual-dev-test",
+                "vehicle-unsafe-interface-restricted",
+                "wearable-supported-companion"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "request": {
+            "type": "object",
+            "required": [
+              "scope"
+            ],
+            "properties": {
+              "scope": {
+                "enum": [
+                  "local_host_install",
+                  "remote_device",
+                  "shared_package"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "type": "object",
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "native_install_candidate",
+                  "companion_setup_required",
+                  "adapter_only",
+                  "dev_test_only",
+                  "restricted",
+                  "unsupported",
+                  null
+                ]
+              },
+              "selected_profile": {
+                "enum": [
+                  "aaos-native-companion",
+                  "aaos-oem-comfort-adapter",
+                  "aerocaster-companion-route",
+                  "aftermarket-android-console-companion",
+                  "aftermarket-android-console-management",
+                  "aircraft-firmware-restricted",
+                  "android-auto-phone-companion",
+                  "android-tv-controller-adapter",
+                  "android-tv-legacy-companion",
+                  "android-tv-play-companion",
+                  "apple-tv-companion",
+                  "apple-tv-media-adapter",
+                  "ardupilot-companion-adapter",
+                  "atem-production-adapter",
+                  "av-receiver-soundbar-adapter",
+                  "brightsign-player-companion",
+                  "broadcast-production-adapter",
+                  "camera-nvr-adapter",
+                  "canon-camera-sdk-adapter",
+                  "carplay-phone-companion",
+                  "carplay-ultra-oem-integration",
+                  "carplay-ultra-phone-companion",
+                  "chromeos-existing-controller",
+                  "compact-linux-native-host",
+                  "desktop-existing-host",
+                  "dji-enterprise-edge-adapter",
+                  "dji-msdk4-legacy-companion",
+                  "dji-msdk5-companion",
+                  "dji-payload-sdk-adapter",
+                  "embedded-legacy-bridge",
+                  "factory-infotainment-adapter",
+                  "final-cut-workflow-adapter",
+                  "fire-os-adapter",
+                  "fire-os-adb-dev-test",
+                  "fire-os-companion",
+                  "infrastructure-health-adapter",
+                  "lg-webos-adapter",
+                  "lg-webos-companion",
+                  "lg-webos-dev-test",
+                  "lighting-stage-adapter",
+                  "mavlink-ground-station-adapter",
+                  "mobile-existing-companion",
+                  "motion-fxplug-adapter",
+                  "obd-ble-read-adapter",
+                  "obd-classic-read-adapter",
+                  "obd-usb-read-adapter",
+                  "obd-wifi-read-adapter",
+                  "obs-production-adapter",
+                  "oem-ev-comfort-charge-adapter",
+                  "oem-vehicle-data-adapter",
+                  "parrot-ground-companion",
+                  "parrot-olympe-adapter",
+                  "peripheral-accessibility-adapter",
+                  "premiere-uxp-adapter",
+                  "professional-audio-adapter",
+                  "professional-camera-sdk-adapter",
+                  "professional-gimbal-adapter",
+                  "professional-ptz-adapter",
+                  "projector-display-adapter",
+                  "px4-companion-adapter",
+                  "qualified-kiosk-host",
+                  "resolve-scripting-adapter",
+                  "roku-app-research",
+                  "roku-ecp-restricted",
+                  "samsung-tizen-adapter",
+                  "samsung-tizen-companion",
+                  "signage-management-adapter",
+                  "smart-building-adapter",
+                  "television-external-bridge",
+                  "tesla-fleet-comfort-charge-adapter",
+                  "tesla-fleet-read-adapter",
+                  "vega-tv-companion",
+                  "vega-vda-dev-test",
+                  "vega-virtual-dev-test",
+                  "vehicle-unsafe-interface-restricted",
+                  "wearable-supported-companion",
+                  null
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+              },
+              "install_authorized": {
+                "const": false
+              },
+              "pairing_authorized": {
+                "const": false
+              },
+              "operation_authorized": {
+                "const": false
+              },
+              "remote_binary_install": {
+                "const": false
+              },
+              "host_target_id": {
+                "enum": [
+                  "android-aarch64-companion",
+                  "android-armv7-companion",
+                  "chromeos-aarch64-companion",
+                  "chromeos-x86-64-companion",
+                  "freebsd-aarch64-lite",
+                  "freebsd-x86-64-lite",
+                  "ios-aarch64-companion",
+                  "ipados-aarch64-companion",
+                  "linux-aarch64-glibc-compat",
+                  "linux-aarch64-glibc-standard",
+                  "linux-aarch64-musl-lite",
+                  "linux-armv7-glibc-lite",
+                  "linux-powerpc64-glibc-lite",
+                  "linux-riscv64-glibc-lite",
+                  "linux-x86-64-glibc-compat",
+                  "linux-x86-64-glibc-standard",
+                  "linux-x86-64-musl-lite",
+                  "linux-x86-glibc-lite",
+                  "macos-aarch64-compat",
+                  "macos-aarch64-standard",
+                  "macos-intel-legacy-lite",
+                  "macos-x86-64-compat",
+                  "macos-x86-64-standard",
+                  "windows-aarch64-10-lite",
+                  "windows-aarch64-compat",
+                  "windows-aarch64-standard",
+                  "windows-x86-10-lite",
+                  "windows-x86-64-10-lite",
+                  "windows-x86-64-compat",
+                  "windows-x86-64-legacy-lite",
+                  "windows-x86-64-standard",
+                  "windows-x86-legacy-lite"
+                ]
+              },
+              "state_confirmed": {
+                "const": false
+              },
+              "package_instances": {
+                "const": 1
+              },
+              "owner_references": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 0
+              },
+              "preserve_existing_identity": {
+                "const": true
+              },
+              "automatic_replay": {
+                "const": false
+              },
+              "hub_required": {
+                "const": false
+              },
+              "new_gateways": {
+                "const": 0
+              },
+              "required_independent_links": {
+                "const": 3
+              },
+              "required_directions": {
+                "const": 6
+              },
+              "counts_as_native_peer": {
+                "const": false
+              }
+            },
+            "required": [
+              "disposition",
+              "selected_profile",
+              "reason",
+              "install_authorized",
+              "pairing_authorized",
+              "operation_authorized"
+            ],
+            "additionalProperties": false
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "group",
+          "rule",
+          "profile_refs",
+          "request",
+          "expected",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema",
+    "scope",
+    "all_authorizations_false",
+    "cases"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1861 @@
+{
+  "schema": 1,
+  "scope": "installer_catalog_coverage_inventory_not_release_manifest",
+  "status_as_of": "2026-12-06",
+  "base_host_manifest_sha256": "5746d016729b24a156db433792c95f65ff426fe47b97456029ddd54a4cc429a7",
+  "base_unified_profiles_sha256": "e0c726c98a2cc413e65077d07d0ce8d409f4d5138216c218f0f7a53dd5d89179",
+  "single_shared_product": true,
+  "existing_single_optional_vps": true,
+  "standalone_and_equip": true,
+  "candidate_artifacts": {
+    "arm64-offline-core-v2": {
+      "filename": "RDC-macOS-ARM64-Offline-Core-V2-Development-20261206.tar.gz",
+      "sha256": "5d478f4d5e493db6bb851ff86d1eed17246b5033d06f11562155279ad980f267",
+      "bytes": 11555349,
+      "manifest_sha256": "1cb258bb321a3b963b832f64b07d3b8bd88a03fcfe6eb67a7477dff1c04d0043",
+      "tested_host": "macOS 26.6.2 arm64",
+      "python": "3.14.7",
+      "scope": "offline core+v2 development installation and isolated rollback",
+      "publisher_identity_verified": false,
+      "shared_runtime_retention": {
+        "evidence_filename": "RDC-macOS-ARM64-Shared-Runtime-Retention-Evidence-20261206.tar.gz",
+        "evidence_sha256": "6fb308abbbf9dc1dc603a87f60931496f71d42eda86f790fc76031c90b297cae",
+        "result_sha256": "3ac17182ef92d1bca750ac83e4ebf83f89ac6f4a8b1f45c6ceed88ff14ad079e",
+        "harness_sha256": "f4df53c87a534497f85e920ac81ac6cc19de750f6c441c1b3b096b33ad2be0a1",
+        "scope": "isolated Mac fixture ownership, last-reference retention and rejected staging; no production removal or repair",
+        "runtime_jobs": 9,
+        "same_session_replays": 9,
+        "cross_session_original_recoveries": 21,
+        "registry_original_recoveries": 15,
+        "negative_cases": 4,
+        "last_reference_runtime_retained": true,
+        "production_release_qualified": false
+      }
+    },
+    "intel-native-core": {
+      "wheel": "rdc_agent_workspace-0.1.0a8-py3-none-macosx_12_0_x86_64.whl",
+      "sha256": "7a0a887b14107cd18df4cd3e3dbc104b3ce13bcbae77a3add25c3347bdc1e181",
+      "tested_host": "macOS 12.7.6 x86_64",
+      "python": "3.14.10",
+      "scope": "Exact earlier native wheel and offline core dependency closure; independent real runtime rollback verified; standardized archive separately qualified.",
+      "receipt_sha256": "4e1d8b07e7095da829d6158b17693799dbd9914e89d6f3db16d229ae161e8587",
+      "publisher_identity_verified": false
+    },
+    "existing-mini-reference": {
+      "scope": "Existing host-specific per-user Intel installer and companion GUI, retained; not a universal installer",
+      "reference_only": true
+    },
+    "intel-offline-core": {
+      "filename": "RDC-macOS-Intel-Offline-Core-Development-20261206.tar.gz",
+      "sha256": "20f19e06e1bb9d9419fa58991e1f5c58285b1af5674e819f21013a79febb78cb",
+      "bytes": 15555411,
+      "manifest_sha256": "1634c1da086d7b65b01a8a9543d24d4f3f1c36062096bebdf84d1d15bb02e58b",
+      "tested_host": "macOS 12.7.6 x86_64",
+      "python": "3.14.10",
+      "scope": "offline core-only development installation; real prior isolated rollback and new normalized staging entry point separately verified",
+      "publisher_identity_verified": false
+    },
+    "windows-linux-offline-dependencies": {
+      "filename": "RDC-Windows-Linux-Offline-Dependency-Payload-20261206.tar.gz",
+      "sha256": "40ff2e4af1c2921e713c24ce4359bb639cba08d78adeea4ea89aac3fb41151cb",
+      "bytes": 51552530,
+      "manifest_sha256": "74bc0febcece95f8a894e0eb44cd2509d986bfcf33af4f38ef4c5afa2da0cc25",
+      "scope": "Five cross-target offline core+v2 dependency closures; pure RDC runtime only; no native host install or production qualification",
+      "publisher_identity_verified": false
+    },
+    "linux-x64-offline-core-v2": {
+      "filename": "RDC-Linux-x64-Offline-Core-V2-Development-Bootstrap-20261206.tar.gz",
+      "sha256": "d5dc3bc289ffa4663bfcec1f557aff01e47f419f312906aa37f5cb7b8f52ca0c",
+      "bytes": 12838896,
+      "manifest_sha256": "844507cae7a71880574a0bab2b8c423b9f7a142b023e2811a7b1365e6dbdc255",
+      "debian_filename": "rdc-core-offline-development_0.1.0~a8+dev20261206.2_amd64.deb",
+      "debian_sha256": "2dcf289757ebed37474e7fb22a41ad3fec66492ec9483581e6854cd37493d469",
+      "debian_bytes": 12765340,
+      "tested_host": "Ubuntu 26.04 x86_64, glibc 2.43, CPython 3.14.4",
+      "scope": "actual isolated offline stage from native Debian data archive extraction; two local MCP launches and original job recovery, no system install",
+      "publisher_identity_verified": false
+    },
+    "windows-x64-offline-qualification-kit": {
+      "filename": "RDC-Windows-x64-Offline-Core-V2-Qualification-20261206.zip",
+      "sha256": "7be82ff9ec81e79b66cd89534a52b59517b6aeb6d98292cc20e7ae446281c9c8",
+      "bytes": 21350959,
+      "manifest_sha256": "4c33de6e79d234e765883b0d36ac91313c13a5567f0b39856d9fd50a936bb6ed",
+      "scope": "native Windows host observation candidate and 31-wheel core+v2 plus pinned pip bootstrap; no native execution or installer qualification",
+      "publisher_identity_verified": false
+    },
+    "linux-x64-integrated-desktop-held": {
+      "filename": "RDC-Linux-x64-Integrated-Desktop-Qualification-20261206.tar.gz",
+      "sha256": "182960ea315d8ef76d88af2fb7f4cd0b2f62f0acc9375acbff75e5647ce0acb8",
+      "bytes": 14068995,
+      "manifest_sha256": "d3e2a319a90f57e58b94bd683180f6ce3d78a88e3aba53252dd2c2262e3d6aa9",
+      "source_revision": "04d167bb47fa023b2ed090fad054d9d77ec22b01",
+      "source_manifest_sha256": "e724cf565cfb95fad95879c687276791dc4edd2a30745c97769bd5b1089fbedc",
+      "scope": "held integrated desktop package; actual native Linux stage rejected by v2 relay import check; baseline recovery passed",
+      "qualification_status": "blocked_missing_relay_v2_import",
+      "publisher_identity_verified": false,
+      "release_qualified": false
+    },
+    "windows-x64-full-runtime-qualification": {
+      "filename": "RDC-Windows-x64-Full-Runtime-Offline-Qualification-20261206.zip",
+      "sha256": "5478f9372e6e93a579a31c20274dbb82f0ed6295cf9b0504f88dd075159a8890",
+      "bytes": 54601395,
+      "manifest_sha256": "2e8e8a451331f061cd6c072147509a9dde62bcca2f1bf6aa3f56a14d267e9dc8",
+      "scope": "Full standard CPython x64 runtime plus 31 core+v2 wheels and runtime-matched pip; offline payload only, no native Windows execution",
+      "runtime_source_revision": "e8261a7c35d8ed8d93330fb6f4f79e46a212e5a3",
+      "python_version": "3.14.10",
+      "bootstrap_pip": "26.2.2",
+      "runtime_wheel_count": 31,
+      "evidence_revision": 2,
+      "native_execution_verified": false,
+      "publisher_identity_verified": false,
+      "publisher_signature_verified": false,
+      "production_release_qualified": false,
+      "portable_qa_driver": {
+        "scope": "portable verification and native-only development staging procedure; no native Windows execution",
+        "source_sha256": {
+          "windows_offline_qa.py": "d5c1f24fa0228dd2db43666e03510efe9003eae2ea0cc254c85aaa01ed0debcc",
+          "test_windows_offline_qa.py": "8d20318281dcb0508a273e7c9c49e6d9bd3a5a3ff9515003f40ee2a5760dc5f5",
+          "windows_host_probe.py": "437e72359169180b518a75774778880f84a2eab379381d9ff8dfb092f89ea03f"
+        },
+        "qualification_sha256": "49a65541738955bccf6e1efb55da1bf930745212d3e5f66e9fec8ca21125d4f3",
+        "python_regression_tests": 53,
+        "new_qa_contract_tests": 13,
+        "archive_members": 42,
+        "runtime_members": 2208,
+        "locked_distributions": 32,
+        "native_windows_execution_verified": false,
+        "publisher_signature_verified": false,
+        "acl_verified": false,
+        "production_release_qualified": false,
+        "install_authorized": false,
+        "evidence_packet": "INSTALLER-WINDOWS-OFFLINE-QA-DRIVER-20261206",
+        "deferred_until_current_core_milestone": true
+      }
+    },
+    "arm64-offline-core-v2-abi-preflight": {
+      "filename": "RDC-macOS-ARM64-Offline-Core-V2-ABI-Preflight-20261206.tar.gz",
+      "sha256": "d5fd1cd68c006d83dbf036edd7a9e658ba9a340f7d891984279a21dbd2c097a9",
+      "bytes": 11553777,
+      "manifest_sha256": "1cb258bb321a3b963b832f64b07d3b8bd88a03fcfe6eb67a7477dff1c04d0043",
+      "tested_host": "macOS 26.6.2 arm64",
+      "python": "standard native 64-bit CPython 3.14.7",
+      "scope": "refreshed offline development wrappers; fresh baseline core+v2 staging and local stdio MCP; simulated unsupported-ABI admission",
+      "derived_from": "arm64-offline-core-v2",
+      "original_archive_sha256": "5d478f4d5e493db6bb851ff86d1eed17246b5033d06f11562155279ad980f267",
+      "runtime_payload_files_unchanged": 33,
+      "wrapper_sha256": {
+        "stage_offline_runtime.py": "d15fe333c766f8a5b1e8043315dbcb546ce106ea6a303a95c43f53eb529ffdee",
+        "offline_bundle.py": "7ff0142a192c9754aa9730209a3b8bdddadcceb205952c9cc471db4226c95718"
+      },
+      "source_base_revision": "1ce62f3122ed51ff511ae920fa75753962d0bccf",
+      "qualification": {
+        "gate_receipt_sha256": "da744e0493c36db2eccb58d3068e3fc5efc22b9c044f0d759eaab1bd82d55fe5",
+        "package_provenance_sha256": "9dbb02b11d22cdd8ccd2b94bfb4e8ecbc104db1f77df6c6547993a716cc523c2",
+        "runtime_health_sha256": "37973d6dc0880aea04aafa610be2653ba60358ebd57a34732315b65644858d02",
+        "original_job_recovery_sha256": "a2ba2bbe67d6b04429899056e6810de5427a4ffde7a779288986278f5641f9df",
+        "gate_driver_sha256": "5d81bc3af5dcf48db721eed4dfc931124fe5db99866a684f39eed2a585e2f4d6",
+        "original_rdc_gate_job_id": "45b7e318-a25e-49e9-9427-cb82d092cb68",
+        "unit_tests": 26,
+        "fresh_staged_releases": [
+          "baseline"
+        ],
+        "runtime_package_count": 30,
+        "runtime_files_verified": 49,
+        "mcp_tool_count": 70,
+        "mcp_protocol_version": "2025-11-25",
+        "same_session_replays": 1,
+        "cross_session_original_recoveries": 1,
+        "prior_native_rollback_retention_evidence_reused": true,
+        "actual_unsupported_interpreter_execution": false,
+        "actual_intel_execution": false
+      },
+      "publisher_identity_verified": false,
+      "production_release_qualified": false,
+      "install_authorized": false
+    },
+    "arm64-offline-core-v2-atomic-receipt": {
+      "filename": "RDC-macOS-ARM64-Offline-Core-V2-Atomic-Receipt-20261206.tar.gz",
+      "sha256": "4fcb671ce30b0c19644c50cb0730a4d2d3c88ffb45f6048089e0f9a092a15c3b",
+      "bytes": 11554322,
+      "manifest_sha256": "1cb258bb321a3b963b832f64b07d3b8bd88a03fcfe6eb67a7477dff1c04d0043",
+      "original_archive_sha256": "d5fd1cd68c006d83dbf036edd7a9e658ba9a340f7d891984279a21dbd2c097a9",
+      "runtime_payload_files_unchanged": 33,
+      "archive_members": 37,
+      "wrapper_sha256": {
+        "stage_offline_runtime.py": "061c87055a7070a5a684931a22d20517b72144449083973f7606891aec3112ec",
+        "offline_bundle.py": "7ff0142a192c9754aa9730209a3b8bdddadcceb205952c9cc471db4226c95718"
+      },
+      "publisher_identity_verified": false,
+      "production_release_qualified": false,
+      "install_authorized": false,
+      "tested_host": "macOS 26.6.2 arm64",
+      "python": "standard native 64-bit CPython 3.14.7",
+      "scope": "refreshed atomic receipt wrapper; native isolated baseline core+v2 staging and unchanged destination rejection; simulated and real process-exit receipt checks",
+      "derived_from": "arm64-offline-core-v2-abi-preflight",
+      "source_base_revision": "043afbbf8f5acab2f1724088483067f85a1c8a1e",
+      "qualification": {
+        "gate_receipt_sha256": "900f3385e5b75ac8836211bf975122fa072c07de4fadeba01a0998dcb96d67b5",
+        "package_provenance_sha256": "e2b69714ce06a6422784d2397cb994f1b2e83a6b9d807606e2b9d12d18ad6a26",
+        "gate_driver_sha256": "2644b49c6e4fc98ecaf5bcff335cb613ec838a9b8d2546cc7b47baab50e0a474",
+        "original_rdc_gate_job_id": "0e0ec75a-c109-4cb6-bf76-d3369f7ddece",
+        "unit_tests": 34,
+        "unit_failures": 0,
+        "fresh_staged_releases": [
+          "baseline"
+        ],
+        "runtime_package_count": 30,
+        "selected_payload_files_verified": 31,
+        "stage_receipt_sha256": "a000b323da33be3d757a05831233411502d5f72eac0621671244047309023758",
+        "receipt_mode": "0600",
+        "temporary_receipt_count": 0,
+        "original_receipt_preserved": true,
+        "existing_destination_rejected": true,
+        "fresh_stdio_mcp_qualification": false,
+        "fresh_native_rollback_qualification": false,
+        "power_loss_durability_verified": false
+      }
+    },
+    "linux-x64-offline-core-v2-atomic-receipt": {
+      "filename": "RDC-Linux-x64-Offline-Core-V2-Atomic-Receipt-20261206.tar.gz",
+      "bytes": 12836250,
+      "sha256": "12b7a32f49ffb46f6f03fb0ed750a2bf2d76cd1e70c04edfdd16d1794a0e31ad",
+      "manifest_sha256": "844507cae7a71880574a0bab2b8c423b9f7a142b023e2811a7b1365e6dbdc255",
+      "derived_from": "linux-x64-offline-core-v2",
+      "original_archive_sha256": "d5dc3bc289ffa4663bfcec1f557aff01e47f419f312906aa37f5cb7b8f52ca0c",
+      "source_revision": "8e230be41b3e055981f37ddafa8e934a819d07d9",
+      "host": {
+        "arch": "x86_64",
+        "distribution_id": "ubuntu",
+        "distribution_version": "26.04",
+        "kernel_release": "7.0.0-38-generic",
+        "libc": "glibc",
+        "libc_version": [
+          2,
+          43
+        ],
+        "os": "linux",
+        "python": [
+          3,
+          14,
+          4
+        ],
+        "version": [
+          7,
+          0,
+          0
+        ]
+      },
+      "release_ids": [
+        "baseline"
+      ],
+      "archive_members": 36,
+      "runtime_payload_files_unchanged": 32,
+      "changed_members": [
+        "bundle/README.txt",
+        "bundle/stage_offline_runtime.py"
+      ],
+      "wrapper_sha256": {
+        "stage_offline_runtime.py": "061c87055a7070a5a684931a22d20517b72144449083973f7606891aec3112ec",
+        "offline_bundle.py": "7ff0142a192c9754aa9730209a3b8bdddadcceb205952c9cc471db4226c95718"
+      },
+      "test_sha256": "7d579c32456d60f6cdcbae472593fd7e8bf486662554be2c9d51efafbeb3a5f9",
+      "native_qualification_verified": true,
+      "publisher_identity_verified": false,
+      "production_release_qualified": false,
+      "install_authorized": false,
+      "tested_host": "Ubuntu 26.04 x86_64, glibc 2.43",
+      "python": "standard native 64-bit CPython 3.14.4",
+      "scope": "actual isolated offline baseline core+v2 staging from refreshed native Debian data archive, atomic receipt tests and no-clobber reentry; no system installation",
+      "debian_filename": "rdc-core-offline-development_0.1.0~a8+dev20261206.3_amd64.deb",
+      "debian_sha256": "3e3a6df488646da286792dd06568ccdce4c468b4ed4b7660246c6be26442e460",
+      "debian_bytes": 12765274,
+      "qualification": {
+        "gate_receipt_sha256": "e3bdb9d22d146806dd839d702ab970869b987a12e91a7c8e54ce90fd8708b0df",
+        "package_provenance_sha256": "f38012f976ab9db0bf1cd42ea56f8ac8c66dbde08410a5cce94b878f215c375c",
+        "gate_driver_sha256": "494423a90fbdb08933a40513fd52c6a546be1897a8b86b2a571c220d6b9141c5",
+        "original_rdc_gate_job_id": "b8bdc311-490f-47b8-a862-598a55b05f71",
+        "unit_tests": 8,
+        "unit_failures": 0,
+        "fresh_staged_releases": [
+          "baseline"
+        ],
+        "runtime_package_count": 30,
+        "locked_distribution_count": 31,
+        "selected_payload_files_verified": 32,
+        "stage_receipt_sha256": "45108996ec09febd9710dca50b4d4232206f428ece2ac94ec0354d6374127126",
+        "receipt_mode": "0600",
+        "temporary_receipt_count": 0,
+        "original_receipt_preserved": true,
+        "wrong_pin_rejected": true,
+        "existing_destination_rejected": true,
+        "native_debian_data_extraction": true,
+        "fresh_stdio_mcp_qualification": false,
+        "fresh_native_rollback_qualification": false,
+        "power_loss_durability_verified": false
+      },
+      "missing_only_delivery_qualification": {
+        "scope": "actual native Linux isolated stage from a selected-only projection, using a two-file response delivered over existing authenticated SSH engineering route; not a production network installer",
+        "evidence_packet": "INSTALLER-CROSS-HOST-MISSING-DELIVERY-20261206",
+        "receipt_sha256": "72d21b356a3d92dab7d3e33d5dc56c81a36fed4a4e82a61f766596f23c47dc2f",
+        "selected_manifest_sha256": "00026d6f4971df2a0d8a872b7c568cded1d008ab6f5ec2bb8f3bc0e691187e96",
+        "selected_payload_files": 32,
+        "reused_payload_files": 30,
+        "delivered_payload_files": 2,
+        "delivered_payload_bytes": 1218451,
+        "response_bytes": 1219275,
+        "total_payload_bytes": 13027441,
+        "native_stage_completed": true,
+        "original_cache_and_receipt_preserved": true,
+        "production_network_service": false,
+        "production_release_qualified": false,
+        "install_authorized": false
+      }
+    },
+    "intel-offline-core-atomic-receipt": {
+      "filename": "RDC-macOS-Intel-Offline-Core-Atomic-Receipt-20261206.tar.gz",
+      "bytes": 15553735,
+      "sha256": "6f2ba48edefc458a2f154ac4e20e2cb3a23a5a8a4346421bde1e400ed1c5203e",
+      "manifest_sha256": "1634c1da086d7b65b01a8a9543d24d4f3f1c36062096bebdf84d1d15bb02e58b",
+      "derived_from": "intel-offline-core",
+      "original_archive_sha256": "20f19e06e1bb9d9419fa58991e1f5c58285b1af5674e819f21013a79febb78cb",
+      "source_revision": "8e230be41b3e055981f37ddafa8e934a819d07d9",
+      "host": {
+        "os": "macos",
+        "arch": "x86_64",
+        "version": [
+          12,
+          7,
+          6
+        ],
+        "python": [
+          3,
+          14,
+          10
+        ]
+      },
+      "release_ids": [
+        "baseline",
+        "native"
+      ],
+      "archive_members": 36,
+      "runtime_payload_files_unchanged": 32,
+      "changed_members": [
+        "bundle/README.txt",
+        "bundle/offline_bundle.py",
+        "bundle/stage_offline_runtime.py"
+      ],
+      "wrapper_sha256": {
+        "stage_offline_runtime.py": "061c87055a7070a5a684931a22d20517b72144449083973f7606891aec3112ec",
+        "offline_bundle.py": "7ff0142a192c9754aa9730209a3b8bdddadcceb205952c9cc471db4226c95718"
+      },
+      "test_sha256": "7d579c32456d60f6cdcbae472593fd7e8bf486662554be2c9d51efafbeb3a5f9",
+      "native_qualification_verified": false,
+      "publisher_identity_verified": false,
+      "production_release_qualified": false,
+      "install_authorized": false,
+      "scope": "sealed refreshed Intel core-only development archive; exact byte and manifest checks; awaiting directed native Intel qualification",
+      "qualification_status": "awaiting_session1_or_session2_directed_intel_qa",
+      "qualification_packet": "INSTALLER-INTEL-ATOMIC-RECEIPT-QA-20261206",
+      "qualification_packet_sha256sums_sha256": "1e94ca7c5391092b343662af38994df4ba1de8dd7681e0f94c5d7f8af9b40322",
+      "gate_driver_sha256": "494423a90fbdb08933a40513fd52c6a546be1897a8b86b2a571c220d6b9141c5",
+      "qualification_pending": true,
+      "missing_only_delivery_qualification": {
+        "scope": "portable Intel target-only projection and missing-file bundle reconstruction on ARM64; declared Intel host only",
+        "evidence_packet": "INSTALLER-CROSS-HOST-MISSING-DELIVERY-20261206",
+        "receipt_sha256": "28054211c5e37b3b2cd49716c61f0b87f347d6de2e4a728e54fdce319d33502b",
+        "selected_payload_files": 30,
+        "reused_payload_files": 28,
+        "delivered_payload_files": 2,
+        "native_host_verified": false,
+        "native_stage_completed": false,
+        "production_release_qualified": false,
+        "install_authorized": false
+      }
+    },
+    "arm64-historical-canonical-desktop-08913fc-rehearsal": {
+      "filename": "RDC-macOS-ARM64-Historical-Canonical-Desktop-08913fc-Rehearsal-20261206.tar.gz",
+      "bytes": 10031872,
+      "sha256": "3243edae32f217e581ccad3ee0bc0036133f3992e8d0242102c30a8fe6cc9e5a",
+      "manifest_sha256": "e8d1af83b39e7459c2e150cd24cd584bb178fedd358a5e6f3ad01fff0a46bdef",
+      "source_revision": "08913fca235975efde89b659797d36d8c6b73afa",
+      "wheel_sha256": "e78b1244f963a98b02b48e604dceabcb6d99a3a155664acf55d2917e779de8df",
+      "parent_archive_sha256": "4fcb671ce30b0c19644c50cb0730a4d2d3c88ffb45f6048089e0f9a092a15c3b",
+      "unchanged_dependency_wheels": 29,
+      "members": 35,
+      "production_release_qualified": false,
+      "install_authorized": false,
+      "reference_only": true,
+      "scope": "historical accepted desktop snapshot, isolated native ARM64 offline staging and baseline/candidate/baseline rehearsal; not current integrated Connect Core or released download",
+      "tested_host": "macOS 26.6.2 arm64",
+      "python": "standard native CPython 3.14.7",
+      "publisher_identity_verified": false,
+      "complete_current_core_qualified": false,
+      "qualification_status": "historical_rehearsal_only",
+      "qualification_packet": "INSTALLER-HISTORICAL-CANONICAL-DESKTOP-REHEARSAL-20261206",
+      "qualification_packet_sha256sums_sha256": "8d0ad480cbc88d3c8b570059543d02a152ba852fc4a33eff0fd434f74f291cc9",
+      "qualification": {
+        "native_rehearsal_sha256": "d0c7c83894bd709d12ad432918605313803b6da3ff2894b3fd331773a37e0651",
+        "wheel_rehearsal_sha256": "451922dbbfdc5093827e6315b4ac68506d2f1abffff1734512cbd02da3b1580b",
+        "original_build_job_id": "6bec10b7-8fba-4174-a97c-e922c3c170db",
+        "original_native_gate_job_id": "bb237ec5-fab9-4ff0-8824-90cdfa6a5b43",
+        "committed_source_files_verified": 639,
+        "wheel_runtime_files": 50,
+        "native_staged_releases": 2,
+        "runtime_package_count": 30,
+        "mcp_tool_count": 70,
+        "fresh_job_count": 3,
+        "same_session_replays": 3,
+        "prior_original_job_recoveries": 3,
+        "original_receipts_preserved": true,
+        "power_loss_durability_verified": false
+      }
+    },
+    "arm64-offline-direct-archive-intake-kit": {
+      "scope": "verified ARM64 direct archive intake development kit; no production installation",
+      "filename": "RDC-macOS-ARM64-Offline-Archive-Intake-Kit-20261206.zip",
+      "sha256": "2a3b5dec765706b31e9c1615676a1dd548ca810f53fa04d1a408b38454ff8bc5",
+      "bytes": 11571526,
+      "archive_members": 6,
+      "inner_archive_filename": "RDC-macOS-ARM64-Offline-Core-V2-Atomic-Receipt-20261206.tar.gz",
+      "inner_archive_sha256": "4fcb671ce30b0c19644c50cb0730a4d2d3c88ffb45f6048089e0f9a092a15c3b",
+      "manifest_sha256": "1cb258bb321a3b963b832f64b07d3b8bd88a03fcfe6eb67a7477dff1c04d0043",
+      "member_sha256": {
+        "ARCHIVE-INTAKE.md": "dd65375e0d37a0b9cef74227d2dd4af53fd99d05b5b6723de5e7b40e7b137e3b",
+        "RDC-macOS-ARM64-Offline-Core-V2-Atomic-Receipt-20261206.tar.gz": "4fcb671ce30b0c19644c50cb0730a4d2d3c88ffb45f6048089e0f9a092a15c3b",
+        "SHA256SUMS": "0ee380a94baf311e5370d9fd9169216dc58297b3a9c6e16c1e222b7d7002ea21",
+        "offline_bundle.py": "7ff0142a192c9754aa9730209a3b8bdddadcceb205952c9cc471db4226c95718",
+        "stage_offline_archive.py": "044647813c1c324ceae0df1633677e44650f329bea17c2d263fd74267580c432",
+        "stage_offline_runtime.py": "061c87055a7070a5a684931a22d20517b72144449083973f7606891aec3112ec"
+      },
+      "native_gate_receipt_sha256": "39f5b453b5fc79a6f54ead1c9282ce1c7bd1cf33f18dd40b661e49b28c777325",
+      "extracted_kit_inspection_verified": true,
+      "native_staging_exact_source_and_archive_verified": true,
+      "fresh_native_staging_from_outer_kit": false,
+      "publisher_identity_verified": false,
+      "production_release_qualified": false,
+      "install_authorized": false,
+      "derived_from": "arm64-offline-core-v2-atomic-receipt",
+      "tested_host": "macOS 26.6.2 arm64",
+      "python": "standard native CPython 3.14.7",
+      "qualification": {
+        "focused_tests": 8,
+        "related_python_tests": 68,
+        "runtime_package_count": 30,
+        "inner_archive_members_verified": 37,
+        "inner_payload_files_verified": 33,
+        "wrong_pin_rejected_before_mutation": true,
+        "original_receipt_preserved": true,
+        "existing_destination_rejected": true,
+        "original_rdc_gate_job_id": "0352c746-4458-436f-8fb1-000956825ce1",
+        "fresh_stdio_mcp_qualification": false,
+        "fresh_native_rollback_qualification": false,
+        "power_loss_durability_verified": false
+      }
+    },
+    "linux-x64-offline-direct-archive-intake-kit": {
+      "scope": "verified Linux x64 direct archive intake development kit; no production installation",
+      "filename": "RDC-Linux-x64-Offline-Archive-Intake-Kit-20261206.zip",
+      "sha256": "f821ef9c3a1c3c2f65610bad3d41b8a7a926145c2a537aa735c8ef8a4f3d3201",
+      "bytes": 12853903,
+      "archive_members": 6,
+      "inner_archive_filename": "RDC-Linux-x64-Offline-Core-V2-Atomic-Receipt-20261206.tar.gz",
+      "inner_archive_sha256": "12b7a32f49ffb46f6f03fb0ed750a2bf2d76cd1e70c04edfdd16d1794a0e31ad",
+      "manifest_sha256": "844507cae7a71880574a0bab2b8c423b9f7a142b023e2811a7b1365e6dbdc255",
+      "member_sha256": {
+        "LINUX-ARCHIVE-INTAKE.md": "6a06aca9f9eef3fa03728d3d7e79243ba9f71234df579849bdb3e07b021a8e9d",
+        "RDC-Linux-x64-Offline-Core-V2-Atomic-Receipt-20261206.tar.gz": "12b7a32f49ffb46f6f03fb0ed750a2bf2d76cd1e70c04edfdd16d1794a0e31ad",
+        "SHA256SUMS": "31f5392c3ecf76433d360a99dc7ce7a49d86f7017cb163183683f511077e367c",
+        "offline_bundle.py": "7ff0142a192c9754aa9730209a3b8bdddadcceb205952c9cc471db4226c95718",
+        "stage_offline_archive.py": "0db9aa550be17437960ac5ed4d3340aa60df8498d8f2dfb401bc284fc40efe57",
+        "stage_offline_runtime.py": "061c87055a7070a5a684931a22d20517b72144449083973f7606891aec3112ec"
+      },
+      "native_gate_receipt_sha256": "a8f1c24f4b6181e344b37b123baf0597d71a0a5227887aa44badbafbb066d167",
+      "extracted_kit_inspection_verified": true,
+      "native_staging_exact_source_and_archive_verified": true,
+      "fresh_native_staging_from_outer_kit": false,
+      "publisher_identity_verified": false,
+      "production_release_qualified": false,
+      "install_authorized": false,
+      "derived_from": "linux-x64-offline-core-v2-atomic-receipt",
+      "tested_host": "Ubuntu 26.04 x86_64, glibc 2.43",
+      "python": "standard native 64-bit CPython 3.14.4",
+      "qualification": {
+        "focused_native_tests": 10,
+        "related_python_tests": 70,
+        "runtime_package_count": 30,
+        "locked_distribution_count": 31,
+        "inner_archive_members_verified": 36,
+        "inner_payload_files_verified": 32,
+        "wrong_pins_rejected_before_mutation": true,
+        "original_receipt_preserved": true,
+        "existing_destination_rejected": true,
+        "original_failed_rdc_gate_job_id": "bf0ac2fa-eafa-43d4-bd51-413f5b3fe616",
+        "original_corrected_rdc_gate_job_id": "d71723b2-d1e4-41ab-bb84-21ac75b00c6a",
+        "fresh_stdio_mcp_qualification": false,
+        "fresh_native_rollback_qualification": false,
+        "power_loss_durability_verified": false
+      }
+    },
+    "intel-offline-direct-archive-intake-kit": {
+      "scope": "prepared Intel direct archive intake development kit; native QA pending",
+      "filename": "RDC-macOS-Intel-Offline-Archive-Intake-Kit-20261206.zip",
+      "sha256": "44fdb9f551013d0483aa033d50d70c848f8f8bb1519a4ccd04f3442147f9434f",
+      "bytes": 15580368,
+      "archive_members": 9,
+      "inner_archive_filename": "RDC-macOS-Intel-Offline-Core-Atomic-Receipt-20261206.tar.gz",
+      "inner_archive_sha256": "6f2ba48edefc458a2f154ac4e20e2cb3a23a5a8a4346421bde1e400ed1c5203e",
+      "manifest_sha256": "1634c1da086d7b65b01a8a9543d24d4f3f1c36062096bebdf84d1d15bb02e58b",
+      "member_sha256": {
+        "INTEL-ARCHIVE-INTAKE.md": "6c3c0158c93b54411c83a1938b24da568acb77622e81bb1c2233830f5fb74323",
+        "RDC-macOS-Intel-Offline-Core-Atomic-Receipt-20261206.tar.gz": "6f2ba48edefc458a2f154ac4e20e2cb3a23a5a8a4346421bde1e400ed1c5203e",
+        "SHA256SUMS": "e2241852c71cd70ffc9df08503d4bf13f4de147ca7bebc390962582117a8c605",
+        "offline_bundle.py": "7ff0142a192c9754aa9730209a3b8bdddadcceb205952c9cc471db4226c95718",
+        "qualify-intel-direct-intake.py": "88858a3026b7a2c725edc9f33da2b586b79beae62f63e5dea7ca14dfaa26ab8c",
+        "stage_offline_archive.py": "0db9aa550be17437960ac5ed4d3340aa60df8498d8f2dfb401bc284fc40efe57",
+        "stage_offline_runtime.py": "061c87055a7070a5a684931a22d20517b72144449083973f7606891aec3112ec",
+        "test_stage_offline_archive.py": "92d91b8eac09afbbb1d3766e1185f55be361ace216107747fed8d09aee39eef7",
+        "test_stage_receipt.py": "7d579c32456d60f6cdcbae472593fd7e8bf486662554be2c9d51efafbeb3a5f9"
+      },
+      "original_input_seal": "1e94ca7c5391092b343662af38994df4ba1de8dd7681e0f94c5d7f8af9b40322",
+      "portable_contract_tests": 18,
+      "portable_contract_failures": 0,
+      "extracted_kit_inspection_verified": true,
+      "release_ids": [
+        "baseline",
+        "native"
+      ],
+      "inner_archive_members_verified": 36,
+      "inner_payload_files_verified": 32,
+      "selected_payload_files_per_release": 30,
+      "wrong_native_host_rejected_without_mutation": true,
+      "native_staging_verified": false,
+      "native_execution_verified": false,
+      "qualification_pending": true,
+      "publisher_identity_verified": false,
+      "production_release_qualified": false,
+      "install_authorized": false,
+      "derived_from": "intel-offline-core-atomic-receipt",
+      "reference_only": true,
+      "qualification_status": "awaiting_directed_native_intel_qa",
+      "qualification_packet": "INSTALLER-INTEL-DIRECT-ARCHIVE-INTAKE-KIT-20261206",
+      "source_base_revision": "4b407da6260b99862c00792475b722b216208b8b",
+      "qualification": {
+        "portable_tests_passed": 18,
+        "native_tests_pending": 18,
+        "native_stage_release_ids_pending": [
+          "baseline",
+          "native"
+        ],
+        "expected_runtime_distributions_per_release": 29,
+        "expected_selected_payload_files_per_release": 30,
+        "fresh_stdio_mcp_qualification": false,
+        "fresh_native_rollback_qualification": false,
+        "power_loss_durability_verified": false
+      }
+    },
+    "arm64-core-v2-baseline-target-only-kit": {
+      "scope": "historical baseline ARM64 target-only development kit; actual native private offline staging, no production install",
+      "filename": "RDC-macOS-ARM64-Core-V2-Baseline-Target-Only-Kit-20261206.zip",
+      "sha256": "3a0675a33954e3a8a3873026e3d0fc773939ad33267a77abcd14d28724c26da6",
+      "bytes": 10045747,
+      "archive_members": 6,
+      "inner_archive_filename": "RDC-macOS-ARM64-Core-V2-Baseline-Target-Only-20261206.tar.gz",
+      "inner_archive_sha256": "4ab1df880f4bb3fee55d92cecd6bfaaee2c3ab73ba3b7a7f9f7c0dc2f1235786",
+      "manifest_sha256": "612549b88d32ab524b9e8de7116b9d6e05b7475c51393dcf308b36f914639dfd",
+      "member_sha256": {
+        "RDC-macOS-ARM64-Core-V2-Baseline-Target-Only-20261206.tar.gz": "4ab1df880f4bb3fee55d92cecd6bfaaee2c3ab73ba3b7a7f9f7c0dc2f1235786",
+        "README.txt": "ebd0cdffa7c162695d2c632e73224f51f59b19ad9aeb4b3d996078588dc819fa",
+        "SHA256SUMS": "6c2346bc5d69f67c794951b4a0729eb229fc4df82973c957366d3c5ff4f5bef0",
+        "offline_bundle.py": "7ff0142a192c9754aa9730209a3b8bdddadcceb205952c9cc471db4226c95718",
+        "stage_offline_archive.py": "0db9aa550be17437960ac5ed4d3340aa60df8498d8f2dfb401bc284fc40efe57",
+        "stage_offline_runtime.py": "061c87055a7070a5a684931a22d20517b72144449083973f7606891aec3112ec"
+      },
+      "derived_from": "arm64-offline-core-v2-atomic-receipt",
+      "reference_only": true,
+      "qualification_packet": "INSTALLER-TARGET-ONLY-DOWNLOAD-20261206",
+      "qualification_packet_sha256sums_sha256": "2dfc5dbe748907d79fbabb3552621ea9c11f74a1e2c271460a916757ab7c8011",
+      "native_qualification_packet": "INSTALLER-TARGET-ONLY-NATIVE-QUALIFICATION-20261206",
+      "native_gate_receipt_sha256": "b07d0275f9a891aaf37bbe42a63133b1d1fed3829233e542cb119a792ecbb5bc",
+      "tested_host": "macOS 26.6.2 arm64",
+      "python": "standard native CPython 3.14.7",
+      "full_catalog_included": false,
+      "single_release_only": true,
+      "native_staging_exact_source_and_archive_verified": true,
+      "fresh_native_staging_from_outer_kit": true,
+      "publisher_identity_verified": false,
+      "production_release_qualified": false,
+      "install_authorized": false,
+      "qualification": {
+        "runtime_package_count": 30,
+        "inner_archive_members_verified": 35,
+        "selected_payload_files_verified": 31,
+        "excluded_payload_files": 2,
+        "wrong_pins_and_absent_alternate_release_rejected_before_mutation": true,
+        "original_receipt_preserved": true,
+        "existing_destination_rejected": true,
+        "original_rdc_gate_job_id": "4bdea110-a766-4777-94d0-37867964415c",
+        "fresh_stdio_mcp_qualification": false,
+        "fresh_native_rollback_qualification": false,
+        "power_loss_durability_verified": false
+      },
+      "cache_reuse_observation": {
+        "receipt_sha256": "cfc47371acb300f73f6991df92d977f23332a280e0cbd77aa64d57e5d929f6d9",
+        "scope": "historical same-host variants, exact staged payload comparison only",
+        "verified_reusable_file_count": 29,
+        "additional_file_count": 2,
+        "total_selected_payload_bytes": 10446213,
+        "verified_reusable_payload_bytes": 8921134,
+        "additional_payload_bytes": 1525079,
+        "uncompressed_payload_avoidance_percent": 85.4,
+        "actual_transfer_performed": false,
+        "update_executed": false,
+        "cache_aware_delivery_implemented": false
+      }
+    }
+  },
+  "host_targets": [
+    {
+      "target_id": "macos-x86-64-standard",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Build actual compatible runtime and qualify installation, dependencies, security and recovery on matching host.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "macos-x86-64-compat",
+      "status": "development_archive_rehearsed",
+      "evidence_refs": [
+        "intel-offline-core",
+        "intel-native-core",
+        "existing-mini-reference"
+      ],
+      "next_gate": "Final integrated component content, production publisher trust, bundled interpreter, optional feature dependency closure and production install/update/uninstall.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "macos-aarch64-standard",
+      "status": "development_archive_rehearsed",
+      "evidence_refs": [
+        "arm64-offline-core-v2",
+        "arm64-offline-core-v2-abi-preflight",
+        "arm64-offline-core-v2-atomic-receipt",
+        "arm64-offline-direct-archive-intake-kit",
+        "arm64-core-v2-baseline-target-only-kit"
+      ],
+      "next_gate": "Final integrated component content, production publisher trust, bundled interpreter, optional feature dependencies and production install/update/uninstall.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "macos-aarch64-compat",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Build actual compatible runtime and qualify installation, dependencies, security and recovery on matching host.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "macos-intel-legacy-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Build actual compatible runtime and qualify installation, dependencies, security and recovery on matching host.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-x86-64-standard",
+      "status": "full_runtime_offline_qualification_payload_prepared",
+      "evidence_refs": [
+        "windows-x64-full-runtime-qualification",
+        "windows-x64-offline-qualification-kit",
+        "windows-linux-offline-dependencies"
+      ],
+      "next_gate": "Actual authorized x64 Windows host and publisher-signature checks; independently observed OS/ABI and dependency markers; non-admin private staging, native imports, MCP/recovery/rollback/uninstall and ACL/reparse/elevation qualification; signed installer and final integrated runtime pending.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-x86-64-compat",
+      "status": "full_runtime_offline_qualification_payload_prepared",
+      "evidence_refs": [
+        "windows-x64-full-runtime-qualification",
+        "windows-x64-offline-qualification-kit",
+        "windows-linux-offline-dependencies"
+      ],
+      "next_gate": "Actual authorized x64 Windows host and publisher-signature checks; independently observed OS/ABI and dependency markers; non-admin private staging, native imports, MCP/recovery/rollback/uninstall and ACL/reparse/elevation qualification; signed installer and final integrated runtime pending.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-aarch64-standard",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host detection, architecture/ABI and dependency closure; actual EXE/MSI/portable package tests on matching Windows. Current CPython 3.14 exact cryptography wheel (and CFFI for affected Linux targets) unavailable; separately resolve secure dependency closure.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-aarch64-compat",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host detection, architecture/ABI and dependency closure; actual EXE/MSI/portable package tests on matching Windows. Current CPython 3.14 exact cryptography wheel (and CFFI for affected Linux targets) unavailable; separately resolve secure dependency closure.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-x86-64-legacy-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host detection, architecture/ABI and dependency closure; actual EXE/MSI/portable package tests on matching Windows.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-x86-legacy-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host detection, architecture/ABI and dependency closure; actual EXE/MSI/portable package tests on matching Windows.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-x86-10-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host detection, architecture/ABI and dependency closure; actual EXE/MSI/portable package tests on matching Windows. Current CPython 3.14 exact cryptography wheel (and CFFI for affected Linux targets) unavailable; separately resolve secure dependency closure.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-x86-64-10-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host detection, architecture/ABI and dependency closure; actual EXE/MSI/portable package tests on matching Windows.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "windows-aarch64-10-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host detection, architecture/ABI and dependency closure; actual EXE/MSI/portable package tests on matching Windows. Current CPython 3.14 exact cryptography wheel (and CFFI for affected Linux targets) unavailable; separately resolve secure dependency closure.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-x86-64-glibc-standard",
+      "status": "development_archive_staged_on_native_host",
+      "evidence_refs": [
+        "linux-x64-offline-core-v2",
+        "windows-linux-offline-dependencies",
+        "linux-x64-integrated-desktop-held",
+        "linux-x64-offline-core-v2-atomic-receipt",
+        "linux-x64-offline-direct-archive-intake-kit"
+      ],
+      "next_gate": "Resolve accepted desktop relay_v2 import compatibility before the complete integrated release, then repeat native staged update/rollback. Existing baseline-only Linux qualification preserved.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-x86-64-glibc-compat",
+      "status": "dependency_payload_prepared",
+      "evidence_refs": [
+        "windows-linux-offline-dependencies",
+        "linux-x64-integrated-desktop-held"
+      ],
+      "next_gate": "Resolve accepted desktop relay_v2 import compatibility before the complete integrated release, then repeat native staged update/rollback. Existing baseline-only Linux qualification preserved.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-x86-64-musl-lite",
+      "status": "dependency_payload_prepared",
+      "evidence_refs": [
+        "windows-linux-offline-dependencies"
+      ],
+      "next_gate": "Payload linux-x64-musl: actual OS/native CPU/ABI and Python checks, native host installation, platform-specific launcher, rollback and release qualification. No minimum OS support established.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-aarch64-glibc-standard",
+      "status": "dependency_payload_prepared",
+      "evidence_refs": [
+        "windows-linux-offline-dependencies"
+      ],
+      "next_gate": "Payload linux-arm64-glibc: actual OS/native CPU/ABI and Python checks, native host installation, platform-specific launcher, rollback and release qualification. No minimum OS support established.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-aarch64-glibc-compat",
+      "status": "dependency_payload_prepared",
+      "evidence_refs": [
+        "windows-linux-offline-dependencies"
+      ],
+      "next_gate": "Payload linux-arm64-glibc: actual OS/native CPU/ABI and Python checks, native host installation, platform-specific launcher, rollback and release qualification. No minimum OS support established.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-aarch64-musl-lite",
+      "status": "dependency_payload_prepared",
+      "evidence_refs": [
+        "windows-linux-offline-dependencies"
+      ],
+      "next_gate": "Payload linux-arm64-musl: actual OS/native CPU/ABI and Python checks, native host installation, platform-specific launcher, rollback and release qualification. No minimum OS support established.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-x86-glibc-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host/libc detection, architecture-specific dependency closure; actual deb/rpm/portable package and rollback tests. Current CPython 3.14 exact cryptography wheel (and CFFI for affected Linux targets) unavailable; separately resolve secure dependency closure.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-armv7-glibc-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host/libc detection, architecture-specific dependency closure; actual deb/rpm/portable package and rollback tests. Current CPython 3.14 exact cryptography wheel (and CFFI for affected Linux targets) unavailable; separately resolve secure dependency closure.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "android-aarch64-companion",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Reuse mobile-owner app identities and verified artifacts after coordinated mobile qualification; platform-supported signing and physical test.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "android-armv7-companion",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Reuse mobile-owner app identities and verified artifacts after coordinated mobile qualification; platform-supported signing and physical test.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "ios-aarch64-companion",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Reuse mobile-owner app identities and verified artifacts after coordinated mobile qualification; platform-supported signing and physical test.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "ipados-aarch64-companion",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Reuse mobile-owner app identities and verified artifacts after coordinated mobile qualification; platform-supported signing and physical test.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "chromeos-x86-64-companion",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Approved controller and separately qualified Crostini package; no unrestricted ChromeOS host control.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "chromeos-aarch64-companion",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Approved controller and separately qualified Crostini package; no unrestricted ChromeOS host control.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "freebsd-x86-64-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Build actual compatible runtime and qualify installation, dependencies, security and recovery on matching host.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "freebsd-aarch64-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Build actual compatible runtime and qualify installation, dependencies, security and recovery on matching host.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-riscv64-glibc-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host/libc detection, architecture-specific dependency closure; actual deb/rpm/portable package and rollback tests. Current CPython 3.14 exact cryptography wheel (and CFFI for affected Linux targets) unavailable; separately resolve secure dependency closure.",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "target_id": "linux-powerpc64-glibc-lite",
+      "status": "planned",
+      "evidence_refs": [],
+      "next_gate": "Native host/libc detection, architecture-specific dependency closure; actual deb/rpm/portable package and rollback tests.",
+      "release_qualified": false,
+      "install_authorized": false
+    }
+  ],
+  "device_profiles": [
+    {
+      "profile_id": "desktop-existing-host",
+      "family_id": "DEV-01",
+      "platform_family": "existing_host_selector",
+      "status": "planned",
+      "package_formats": [
+        "pkg",
+        "dmg",
+        "msi",
+        "exe",
+        "deb",
+        "rpm",
+        "portable_archive"
+      ],
+      "disposition": "native_install_candidate",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "chromeos-existing-controller",
+      "family_id": "DEV-01",
+      "platform_family": "chromeos",
+      "status": "planned",
+      "package_formats": [
+        "web_controller",
+        "compatible_linux_package"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "mobile-existing-companion",
+      "family_id": "DEV-02",
+      "platform_family": "existing_mobile_selector",
+      "status": "planned",
+      "package_formats": [
+        "apk",
+        "aab",
+        "signed_ios_app"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "wearable-supported-companion",
+      "family_id": "DEV-02",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "vendor_supported_companion"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "android-tv-play-companion",
+      "family_id": "DEV-03",
+      "platform_family": "android_tv",
+      "status": "planned",
+      "package_formats": [
+        "apk",
+        "aab"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "android-tv-legacy-companion",
+      "family_id": "DEV-03",
+      "platform_family": "android_tv",
+      "status": "planned",
+      "package_formats": [
+        "apk"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "android-tv-controller-adapter",
+      "family_id": "DEV-03",
+      "platform_family": "android_tv",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "fire-os-companion",
+      "family_id": "DEV-03",
+      "platform_family": "fire_os",
+      "status": "planned",
+      "package_formats": [
+        "apk"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "fire-os-adapter",
+      "family_id": "DEV-03",
+      "platform_family": "fire_os",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "fire-os-adb-dev-test",
+      "family_id": "DEV-03",
+      "platform_family": "fire_os",
+      "status": "dev_test_only_planned",
+      "package_formats": [
+        "development_adapter"
+      ],
+      "disposition": "dev_test_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "vega-tv-companion",
+      "family_id": "DEV-03",
+      "platform_family": "vega_os",
+      "status": "planned",
+      "package_formats": [
+        "vpkg"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "vega-vda-dev-test",
+      "family_id": "DEV-03",
+      "platform_family": "vega_os",
+      "status": "dev_test_only_planned",
+      "package_formats": [
+        "development_adapter",
+        "vpkg"
+      ],
+      "disposition": "dev_test_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "vega-virtual-dev-test",
+      "family_id": "DEV-03",
+      "platform_family": "vega_os",
+      "status": "dev_test_only_planned",
+      "package_formats": [
+        "vpkg"
+      ],
+      "disposition": "dev_test_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "samsung-tizen-companion",
+      "family_id": "DEV-03",
+      "platform_family": "tizen_tv",
+      "status": "planned",
+      "package_formats": [
+        "wgt"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "samsung-tizen-adapter",
+      "family_id": "DEV-03",
+      "platform_family": "tizen_tv",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "lg-webos-companion",
+      "family_id": "DEV-03",
+      "platform_family": "webos_tv",
+      "status": "planned",
+      "package_formats": [
+        "ipk"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "lg-webos-dev-test",
+      "family_id": "DEV-03",
+      "platform_family": "webos_tv",
+      "status": "dev_test_only_planned",
+      "package_formats": [
+        "ipk"
+      ],
+      "disposition": "dev_test_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "lg-webos-adapter",
+      "family_id": "DEV-03",
+      "platform_family": "webos_tv",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "apple-tv-companion",
+      "family_id": "DEV-03",
+      "platform_family": "tvos",
+      "status": "planned",
+      "package_formats": [
+        "signed_tvos_app"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "apple-tv-media-adapter",
+      "family_id": "DEV-03",
+      "platform_family": "tvos",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "roku-app-research",
+      "family_id": "DEV-03",
+      "platform_family": "roku_os",
+      "status": "restricted",
+      "package_formats": [
+        "roku_app_package"
+      ],
+      "disposition": "restricted",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "roku-ecp-restricted",
+      "family_id": "DEV-03",
+      "platform_family": "roku_os",
+      "status": "restricted",
+      "package_formats": [],
+      "disposition": "restricted",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "television-external-bridge",
+      "family_id": "DEV-03",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "projector-display-adapter",
+      "family_id": "DEV-04",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "brightsign-player-companion",
+      "family_id": "DEV-05",
+      "platform_family": "brightsign",
+      "status": "planned",
+      "package_formats": [
+        "vendor_player_or_presentation_package"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "signage-management-adapter",
+      "family_id": "DEV-05",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "qualified-kiosk-host",
+      "family_id": "DEV-05",
+      "platform_family": "existing_host_selector",
+      "status": "planned",
+      "package_formats": [
+        "qualified_platform_package"
+      ],
+      "disposition": "native_install_candidate",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "av-receiver-soundbar-adapter",
+      "family_id": "DEV-06",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "professional-audio-adapter",
+      "family_id": "DEV-07",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "camera-nvr-adapter",
+      "family_id": "DEV-08",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "broadcast-production-adapter",
+      "family_id": "DEV-09",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "lighting-stage-adapter",
+      "family_id": "DEV-10",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "smart-building-adapter",
+      "family_id": "DEV-11",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "infrastructure-health-adapter",
+      "family_id": "DEV-12",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "peripheral-accessibility-adapter",
+      "family_id": "DEV-13",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "compact-linux-native-host",
+      "family_id": "DEV-14",
+      "platform_family": "existing_host_selector",
+      "status": "planned",
+      "package_formats": [
+        "deb",
+        "rpm",
+        "portable_archive"
+      ],
+      "disposition": "native_install_candidate",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "embedded-legacy-bridge",
+      "family_id": "DEV-14",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "carplay-phone-companion",
+      "family_id": "DEV-15",
+      "platform_family": "carplay",
+      "status": "planned",
+      "package_formats": [
+        "signed_ios_app"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "carplay-ultra-phone-companion",
+      "family_id": "DEV-15",
+      "platform_family": "carplay_ultra",
+      "status": "planned",
+      "package_formats": [
+        "signed_ios_app"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "carplay-ultra-oem-integration",
+      "family_id": "DEV-15",
+      "platform_family": "carplay_ultra_oem",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle",
+        "oem_approved_integration"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "android-auto-phone-companion",
+      "family_id": "DEV-15",
+      "platform_family": "android_auto",
+      "status": "planned",
+      "package_formats": [
+        "apk",
+        "aab"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "aaos-native-companion",
+      "family_id": "DEV-15",
+      "platform_family": "android_automotive",
+      "status": "planned",
+      "package_formats": [
+        "apk",
+        "aab"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "aaos-oem-comfort-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "android_automotive",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "factory-infotainment-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "factory_infotainment",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle",
+        "oem_approved_companion"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "aftermarket-android-console-companion",
+      "family_id": "DEV-15",
+      "platform_family": "aftermarket_android",
+      "status": "planned",
+      "package_formats": [
+        "apk",
+        "aab"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "aftermarket-android-console-management",
+      "family_id": "DEV-15",
+      "platform_family": "aftermarket_android",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "oem-vehicle-data-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "oem_vehicle",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "oem-ev-comfort-charge-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "oem_vehicle",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "tesla-fleet-read-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "tesla_vehicle",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "tesla-fleet-comfort-charge-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "tesla_vehicle",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "obd-ble-read-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "obd_adapter",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "obd-classic-read-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "obd_adapter",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "obd-usb-read-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "obd_adapter",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "obd-wifi-read-adapter",
+      "family_id": "DEV-15",
+      "platform_family": "obd_adapter",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "vehicle-unsafe-interface-restricted",
+      "family_id": "DEV-15",
+      "platform_family": "vehicle_bus",
+      "status": "restricted",
+      "package_formats": [],
+      "disposition": "restricted",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "dji-msdk5-companion",
+      "family_id": "DEV-16",
+      "platform_family": "dji_msdk5",
+      "status": "planned",
+      "package_formats": [
+        "apk",
+        "aab"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "dji-msdk4-legacy-companion",
+      "family_id": "DEV-16",
+      "platform_family": "dji_msdk4",
+      "status": "planned",
+      "package_formats": [
+        "apk",
+        "signed_ios_app"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "dji-enterprise-edge-adapter",
+      "family_id": "DEV-16",
+      "platform_family": "dji_enterprise_edge",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "dji-payload-sdk-adapter",
+      "family_id": "DEV-16",
+      "platform_family": "dji_payload_sdk",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "parrot-ground-companion",
+      "family_id": "DEV-16",
+      "platform_family": "parrot_groundsdk",
+      "status": "planned",
+      "package_formats": [
+        "apk",
+        "aab",
+        "signed_ios_app"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "parrot-olympe-adapter",
+      "family_id": "DEV-16",
+      "platform_family": "parrot_olympe",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "px4-companion-adapter",
+      "family_id": "DEV-16",
+      "platform_family": "px4",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "ardupilot-companion-adapter",
+      "family_id": "DEV-16",
+      "platform_family": "ardupilot",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "mavlink-ground-station-adapter",
+      "family_id": "DEV-16",
+      "platform_family": "mavlink_ground_station",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "aircraft-firmware-restricted",
+      "family_id": "DEV-16",
+      "platform_family": "aircraft_firmware",
+      "status": "restricted",
+      "package_formats": [],
+      "disposition": "restricted",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "canon-camera-sdk-adapter",
+      "family_id": "DEV-08",
+      "platform_family": "canon_camera",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "professional-camera-sdk-adapter",
+      "family_id": "DEV-08",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "professional-gimbal-adapter",
+      "family_id": "DEV-08",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "professional-ptz-adapter",
+      "family_id": "DEV-08",
+      "platform_family": "vendor_specific",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "obs-production-adapter",
+      "family_id": "DEV-09",
+      "platform_family": "obs_studio",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "atem-production-adapter",
+      "family_id": "DEV-09",
+      "platform_family": "blackmagic_atem",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "aerocaster-companion-route",
+      "family_id": "DEV-09",
+      "platform_family": "roland_aerocaster",
+      "status": "planned",
+      "package_formats": [
+        "signed_mobile_companion",
+        "qualified_ui_route"
+      ],
+      "disposition": "companion_setup_required",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "final-cut-workflow-adapter",
+      "family_id": "DEV-09",
+      "platform_family": "final_cut_pro",
+      "status": "planned",
+      "package_formats": [
+        "signed_workflow_extension",
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "motion-fxplug-adapter",
+      "family_id": "DEV-09",
+      "platform_family": "apple_motion",
+      "status": "planned",
+      "package_formats": [
+        "signed_fxplug_plugin",
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "resolve-scripting-adapter",
+      "family_id": "DEV-09",
+      "platform_family": "davinci_resolve",
+      "status": "planned",
+      "package_formats": [
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    },
+    {
+      "profile_id": "premiere-uxp-adapter",
+      "family_id": "DEV-09",
+      "platform_family": "premiere_pro",
+      "status": "planned",
+      "package_formats": [
+        "ccx_plugin",
+        "signed_adapter_bundle"
+      ],
+      "disposition": "adapter_only",
+      "release_qualified": false,
+      "install_authorized": false
+    }
+  ],
+  "release_gate_order": [
+    "final integrated Mac component artifacts and production installer lifecycle",
+    "Windows/Linux native host and package implementation",
+    "older OS and architecture-specific lightweight runtimes",
+    "approved mobile and connected-device companion packages",
+    "qualified device adapters and automotive runtime gates",
+    "qualified aircraft controller/media and production software packages; Session 1 owns flight policy and execution"
+  ],
+  "counts": {
+    "host_targets": 32,
+    "device_profiles": 76,
+    "device_families": 16,
+    "actual_macos_runtime_lifecycle_targets": 2,
+    "production_qualified_installers": 0,
+    "actual_linux_runtime_staging_targets": 1
+  },
+  "install_authorized": false,
+  "production_release_qualified": false
+}

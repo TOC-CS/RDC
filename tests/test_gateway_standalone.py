@@ -16,6 +16,8 @@ def hash_result(raw):
 class StandaloneGatewayContracts(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(prefix="rdc2-standalone-")
+        # LIFO cleanup closes reopened SQLite handles before Windows removes the directory.
+        self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)/"state"
         initialize(self.root)
         self.state=StandaloneGateway(self.root)
@@ -37,7 +39,6 @@ class StandaloneGatewayContracts(unittest.TestCase):
     def tearDown(self):
         self.client.__exit__(None,None,None)
         self.state.db.close()
-        self.tmp.cleanup()
 
     def auth(self):
         return {"Authorization":"Bearer "+self.client_token}

@@ -168,6 +168,10 @@ Use headless browser sessions for web work that leaves the user's pointer and fo
 
 Report actual observations separately from implemented adapters, fixtures, and planned support. Preserve authentication and permission boundaries on every platform. Do not claim that local Codex success proves production ChatGPT or Claude rendering, that WebKit proves Safari, or that a phone-sized web dashboard proves native phone control. Measure comparable workflows before asserting a speed advantage. Keep the user's existing working route until the replacement they need is verified.
 
+## Install on any device through Core Connect
+
+Use the existing paired controller for installation requests. Check the [installation guide](https://github.com/TOC-CS/RDC/blob/main/INSTALL.md) and current capabilities. If present, run `~/.local/bin/rdc-install discover` through an authorized job. Pass the returned JSON to `rdc-install resolve "my device name"`. Confirm ambiguous targets. Use Core route selection and the matching native provider. Keep the operation UUID, recover uncertain results without resubmitting and verify the installed version. Offer USB only as an explicit fallback. Discovery alone proves neither install authority nor support. Explain missing vendor approval or package availability precisely.
+
 ## Native mobile installation
 
 For “install the latest RDC on my phone” or a tablet update, follow [mobile installation](references/mobile-install.md). Check the selected device for a supported wireless install or native download first. Use USB only if the owner explicitly chooses it. Keep device control setup separate.

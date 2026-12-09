@@ -1,0 +1,2097 @@
+{
+  "schema": 1,
+  "scope": "controller_setup_planning",
+  "rules": [
+    {
+      "id": "android-tv-ip",
+      "profile_id": "android-tv-controller-adapter",
+      "platform_family": "android_tv",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "documented_ip_remote",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "nav.up",
+        "nav.down",
+        "nav.left",
+        "nav.right",
+        "nav.select",
+        "nav.back",
+        "nav.home",
+        "nav.menu",
+        "media.play",
+        "media.pause",
+        "media.stop",
+        "media.seek",
+        "channel.up",
+        "channel.down",
+        "channel.tune",
+        "settings.open",
+        "settings.read",
+        "settings.set",
+        "app.list",
+        "app.launch",
+        "app.install",
+        "app.uninstall",
+        "app.cache_clear",
+        "storage.read"
+      ],
+      "events": [
+        "remote.key_down",
+        "remote.key_up",
+        "remote.key_hold"
+      ],
+      "states": [
+        "media.playback_state",
+        "display.status",
+        "channel.current",
+        "settings.current",
+        "app.inventory",
+        "app.install_status",
+        "storage.available",
+        "app.cache_bytes"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "fire-os-ip",
+      "profile_id": "fire-os-adapter",
+      "platform_family": "fire_os",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "documented_ip_remote",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "nav.up",
+        "nav.down",
+        "nav.left",
+        "nav.right",
+        "nav.select",
+        "nav.back",
+        "nav.home",
+        "nav.menu",
+        "media.play",
+        "media.pause",
+        "media.stop",
+        "media.seek",
+        "channel.up",
+        "channel.down",
+        "channel.tune",
+        "settings.open",
+        "settings.read",
+        "settings.set",
+        "app.list",
+        "app.launch",
+        "app.install",
+        "app.uninstall",
+        "app.cache_clear",
+        "storage.read"
+      ],
+      "events": [
+        "remote.key_down",
+        "remote.key_up",
+        "remote.key_hold"
+      ],
+      "states": [
+        "media.playback_state",
+        "display.status",
+        "channel.current",
+        "settings.current",
+        "app.inventory",
+        "app.install_status",
+        "storage.available",
+        "app.cache_bytes"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "vega-app",
+      "profile_id": "vega-tv-companion",
+      "platform_family": "vega_os",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "companion_app_service",
+      "evidence": "approved_companion_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "media.play",
+        "media.pause",
+        "media.stop",
+        "media.seek"
+      ],
+      "events": [],
+      "states": [
+        "companion.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "samsung-ip",
+      "profile_id": "samsung-tizen-adapter",
+      "platform_family": "tizen_tv",
+      "device_classes": [
+        "tv"
+      ],
+      "interface": "documented_ip_remote",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "nav.up",
+        "nav.down",
+        "nav.left",
+        "nav.right",
+        "nav.select",
+        "nav.back",
+        "nav.home",
+        "nav.menu",
+        "input.select",
+        "channel.up",
+        "channel.down",
+        "channel.tune",
+        "settings.open",
+        "settings.read",
+        "settings.set",
+        "app.list",
+        "app.launch",
+        "app.install",
+        "app.uninstall",
+        "app.cache_clear",
+        "storage.read"
+      ],
+      "events": [
+        "remote.key_down",
+        "remote.key_up",
+        "remote.key_hold"
+      ],
+      "states": [
+        "display.status",
+        "display.input",
+        "channel.current",
+        "settings.current",
+        "app.inventory",
+        "app.install_status",
+        "storage.available",
+        "app.cache_bytes"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "lg-ip",
+      "profile_id": "lg-webos-adapter",
+      "platform_family": "webos_tv",
+      "device_classes": [
+        "tv"
+      ],
+      "interface": "documented_ip_remote",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "nav.up",
+        "nav.down",
+        "nav.left",
+        "nav.right",
+        "nav.select",
+        "nav.back",
+        "nav.home",
+        "nav.menu",
+        "input.select",
+        "channel.up",
+        "channel.down",
+        "channel.tune",
+        "settings.open",
+        "settings.read",
+        "settings.set",
+        "app.list",
+        "app.launch",
+        "app.install",
+        "app.uninstall",
+        "app.cache_clear",
+        "storage.read"
+      ],
+      "events": [
+        "remote.key_down",
+        "remote.key_up",
+        "remote.key_hold"
+      ],
+      "states": [
+        "display.status",
+        "display.input",
+        "channel.current",
+        "settings.current",
+        "app.inventory",
+        "app.install_status",
+        "storage.available",
+        "app.cache_bytes"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "apple-media",
+      "profile_id": "apple-tv-media-adapter",
+      "platform_family": "tvos",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "documented_media_service",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "media.play",
+        "media.pause",
+        "media.stop",
+        "media.seek"
+      ],
+      "events": [],
+      "states": [
+        "media.playback_state",
+        "companion.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "roku-ecp-denied",
+      "profile_id": "roku-ecp-restricted",
+      "platform_family": "roku_os",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "roku_ecp",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [],
+      "states": [],
+      "max_feedback": "none",
+      "disposition": "restricted"
+    },
+    {
+      "id": "tv-cec",
+      "profile_id": "television-external-bridge",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "hdmi_cec",
+      "evidence": "owner_selected_bridge",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "power.on",
+        "power.off",
+        "power.toggle",
+        "input.select",
+        "media.play",
+        "media.pause",
+        "media.stop",
+        "media.seek",
+        "channel.up",
+        "channel.down",
+        "remote.digit_0",
+        "remote.digit_1",
+        "remote.digit_2",
+        "remote.digit_3",
+        "remote.digit_4",
+        "remote.digit_5",
+        "remote.digit_6",
+        "remote.digit_7",
+        "remote.digit_8",
+        "remote.digit_9"
+      ],
+      "events": [
+        "remote.key_down",
+        "remote.key_up",
+        "remote.key_hold"
+      ],
+      "states": [
+        "display.power",
+        "display.input"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "tv-ir",
+      "profile_id": "television-external-bridge",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "infrared_transmit",
+      "evidence": "owner_selected_bridge",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "power.on",
+        "power.off",
+        "power.toggle",
+        "input.select",
+        "media.play",
+        "media.pause",
+        "media.stop",
+        "media.seek",
+        "channel.up",
+        "channel.down",
+        "remote.digit_0",
+        "remote.digit_1",
+        "remote.digit_2",
+        "remote.digit_3",
+        "remote.digit_4",
+        "remote.digit_5",
+        "remote.digit_6",
+        "remote.digit_7",
+        "remote.digit_8",
+        "remote.digit_9"
+      ],
+      "events": [],
+      "states": [],
+      "max_feedback": "one_way",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "projector-pjlink",
+      "profile_id": "projector-display-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "projector"
+      ],
+      "interface": "pjlink",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "power.on",
+        "power.off",
+        "input.select",
+        "display.blank",
+        "display.unblank"
+      ],
+      "events": [],
+      "states": [
+        "display.power",
+        "display.input",
+        "display.blank",
+        "projector.health"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "projector-serial",
+      "profile_id": "projector-display-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "projector"
+      ],
+      "interface": "documented_serial_remote",
+      "evidence": "owner_selected_bridge",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "power.on",
+        "power.off",
+        "input.select",
+        "display.blank",
+        "display.unblank"
+      ],
+      "events": [],
+      "states": [
+        "display.power",
+        "display.input",
+        "projector.health"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "projector-ir",
+      "profile_id": "projector-display-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "projector"
+      ],
+      "interface": "infrared_transmit",
+      "evidence": "owner_selected_bridge",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "power.on",
+        "power.off",
+        "power.toggle",
+        "input.select",
+        "display.blank",
+        "display.unblank"
+      ],
+      "events": [],
+      "states": [],
+      "max_feedback": "one_way",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "av-ip",
+      "profile_id": "av-receiver-soundbar-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "av_receiver",
+        "soundbar"
+      ],
+      "interface": "documented_ip_remote",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "volume.up",
+        "volume.down",
+        "volume.set",
+        "volume.mute",
+        "volume.unmute",
+        "input.select",
+        "media.play",
+        "media.pause",
+        "media.stop",
+        "media.seek"
+      ],
+      "events": [],
+      "states": [
+        "audio.status",
+        "audio.volume",
+        "audio.mute",
+        "audio.source",
+        "audio.zone"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "av-cec",
+      "profile_id": "av-receiver-soundbar-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "av_receiver",
+        "soundbar"
+      ],
+      "interface": "hdmi_cec",
+      "evidence": "owner_selected_bridge",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "volume.up",
+        "volume.down",
+        "volume.mute",
+        "input.select"
+      ],
+      "events": [],
+      "states": [
+        "audio.status",
+        "audio.volume",
+        "audio.mute"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "av-ir",
+      "profile_id": "av-receiver-soundbar-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "av_receiver",
+        "soundbar"
+      ],
+      "interface": "infrared_transmit",
+      "evidence": "owner_selected_bridge",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "volume.up",
+        "volume.down",
+        "volume.set",
+        "volume.mute",
+        "volume.unmute",
+        "input.select"
+      ],
+      "events": [],
+      "states": [],
+      "max_feedback": "one_way",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "accessory-usb-hid",
+      "profile_id": "peripheral-accessibility-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "remote_controller",
+        "accessibility_controller"
+      ],
+      "interface": "usb_hid",
+      "evidence": "owner_enrolled_accessory",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [
+        "remote.key_down",
+        "remote.key_up",
+        "remote.key_hold"
+      ],
+      "states": [
+        "accessory.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "accessory-ble-hid",
+      "profile_id": "peripheral-accessibility-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "remote_controller",
+        "accessibility_controller"
+      ],
+      "interface": "bluetooth_hid",
+      "evidence": "owner_enrolled_accessory",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [
+        "remote.key_down",
+        "remote.key_up",
+        "remote.key_hold"
+      ],
+      "states": [
+        "accessory.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "accessory-ir-learn",
+      "profile_id": "embedded-legacy-bridge",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "remote_controller"
+      ],
+      "interface": "infrared_receive",
+      "evidence": "owner_selected_bridge",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [
+        "remote.key_down",
+        "remote.key_up",
+        "remote.key_hold"
+      ],
+      "states": [],
+      "max_feedback": "none",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "fire-adb-test",
+      "profile_id": "fire-os-adb-dev-test",
+      "platform_family": "fire_os",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "adb_dev",
+      "evidence": "explicit_developer_test",
+      "channel": "developer_test",
+      "requires_valid_entitlement": true,
+      "commands": [
+        "dev.app_test"
+      ],
+      "events": [],
+      "states": [
+        "dev.app_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "dev_test_only"
+    },
+    {
+      "id": "vega-vda-test",
+      "profile_id": "vega-vda-dev-test",
+      "platform_family": "vega_os",
+      "device_classes": [
+        "tv",
+        "streaming_player"
+      ],
+      "interface": "vda_dev",
+      "evidence": "explicit_developer_test",
+      "channel": "developer_test",
+      "requires_valid_entitlement": true,
+      "commands": [],
+      "events": [],
+      "states": [
+        "dev.app_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "dev_test_only"
+    },
+    {
+      "id": "lg-webos-test",
+      "profile_id": "lg-webos-dev-test",
+      "platform_family": "webos_tv",
+      "device_classes": [
+        "tv"
+      ],
+      "interface": "webos_dev",
+      "evidence": "explicit_developer_test",
+      "channel": "developer_test",
+      "requires_valid_entitlement": true,
+      "commands": [],
+      "events": [],
+      "states": [
+        "dev.app_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "dev_test_only"
+    },
+    {
+      "id": "signage-ip",
+      "profile_id": "signage-management-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "digital_signage"
+      ],
+      "interface": "documented_management_api",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "signage.content_publish",
+        "signage.schedule",
+        "signage.rollback"
+      ],
+      "events": [],
+      "states": [
+        "signage.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "camera-onvif",
+      "profile_id": "camera-nvr-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "camera",
+        "ptz_camera",
+        "nvr"
+      ],
+      "interface": "onvif",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.ptz",
+        "camera.preset"
+      ],
+      "events": [],
+      "states": [
+        "camera.status",
+        "camera.recording_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "mixer-osc",
+      "profile_id": "professional-audio-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "audio_mixer"
+      ],
+      "interface": "documented_osc",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "audio.gain_bounded",
+        "audio.mute",
+        "audio.routing",
+        "audio.scene"
+      ],
+      "events": [],
+      "states": [
+        "audio.meter_read"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "production-ip",
+      "profile_id": "broadcast-production-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "video_switcher",
+        "encoder",
+        "broadcast_controller"
+      ],
+      "interface": "documented_production_api",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "production.scene",
+        "production.routing",
+        "production.cue"
+      ],
+      "events": [],
+      "states": [
+        "production.status",
+        "production.tally"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "lighting-control",
+      "profile_id": "lighting-stage-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "lighting_controller"
+      ],
+      "interface": "documented_lighting_api",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "lighting.intensity_bounded",
+        "lighting.color",
+        "lighting.preapproved_cue"
+      ],
+      "events": [],
+      "states": [
+        "lighting.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "smart-building",
+      "profile_id": "smart-building-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "smart_device",
+        "building_controller"
+      ],
+      "interface": "documented_device_api",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "building.lighting",
+        "building.plug",
+        "building.climate_bounded"
+      ],
+      "events": [],
+      "states": [
+        "sensor.status",
+        "energy.telemetry"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "infrastructure-read",
+      "profile_id": "infrastructure-health-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "network_appliance"
+      ],
+      "interface": "documented_read_api",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [],
+      "states": [
+        "infrastructure.health",
+        "infrastructure.inventory",
+        "storage.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "embedded-serial",
+      "profile_id": "embedded-legacy-bridge",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "embedded_device"
+      ],
+      "interface": "documented_serial_remote",
+      "evidence": "owner_selected_bridge",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "device.documented_action"
+      ],
+      "events": [],
+      "states": [
+        "accessory.feedback"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-carplay-usb-projection",
+      "profile_id": "carplay-phone-companion",
+      "platform_family": "carplay",
+      "device_classes": [
+        "vehicle_projection"
+      ],
+      "interface": "carplay_usb_projection",
+      "evidence": "approved_phone_projection",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.media.play",
+        "vehicle.media.pause",
+        "vehicle.media.next",
+        "vehicle.media.previous",
+        "vehicle.media.volume"
+      ],
+      "events": [
+        "vehicle.media.event"
+      ],
+      "states": [
+        "vehicle.media.state"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "auto-carplay-wireless-projection",
+      "profile_id": "carplay-phone-companion",
+      "platform_family": "carplay",
+      "device_classes": [
+        "vehicle_projection"
+      ],
+      "interface": "carplay_wireless_projection",
+      "evidence": "approved_phone_projection",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.media.play",
+        "vehicle.media.pause",
+        "vehicle.media.next",
+        "vehicle.media.previous",
+        "vehicle.media.volume"
+      ],
+      "events": [
+        "vehicle.media.event"
+      ],
+      "states": [
+        "vehicle.media.state"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "auto-carplay-ultra-wireless",
+      "profile_id": "carplay-ultra-phone-companion",
+      "platform_family": "carplay_ultra",
+      "device_classes": [
+        "vehicle_projection"
+      ],
+      "interface": "carplay_ultra_wireless",
+      "evidence": "approved_phone_projection",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.media.play",
+        "vehicle.media.pause",
+        "vehicle.media.next",
+        "vehicle.media.previous",
+        "vehicle.media.volume"
+      ],
+      "events": [
+        "vehicle.media.event"
+      ],
+      "states": [
+        "vehicle.media.state"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "auto-ultra-oem-authorized-service",
+      "profile_id": "carplay-ultra-oem-integration",
+      "platform_family": "carplay_ultra_oem",
+      "device_classes": [
+        "vehicle_console"
+      ],
+      "interface": "ultra_oem_authorized_service",
+      "evidence": "approved_oem_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.climate.set_temperature",
+        "vehicle.climate.precondition_start",
+        "vehicle.climate.precondition_stop"
+      ],
+      "events": [],
+      "states": [
+        "vehicle.climate.state"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-android-auto-usb-projection",
+      "profile_id": "android-auto-phone-companion",
+      "platform_family": "android_auto",
+      "device_classes": [
+        "vehicle_projection"
+      ],
+      "interface": "android_auto_usb_projection",
+      "evidence": "approved_phone_projection",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.media.play",
+        "vehicle.media.pause",
+        "vehicle.media.next",
+        "vehicle.media.previous",
+        "vehicle.media.volume"
+      ],
+      "events": [
+        "vehicle.media.event"
+      ],
+      "states": [
+        "vehicle.media.state",
+        "vehicle.range.estimate",
+        "vehicle.battery.soc"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "auto-android-auto-wireless-projection",
+      "profile_id": "android-auto-phone-companion",
+      "platform_family": "android_auto",
+      "device_classes": [
+        "vehicle_projection"
+      ],
+      "interface": "android_auto_wireless_projection",
+      "evidence": "approved_phone_projection",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.media.play",
+        "vehicle.media.pause",
+        "vehicle.media.next",
+        "vehicle.media.previous",
+        "vehicle.media.volume"
+      ],
+      "events": [
+        "vehicle.media.event"
+      ],
+      "states": [
+        "vehicle.media.state",
+        "vehicle.range.estimate",
+        "vehicle.battery.soc"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "auto-aaos-app-service",
+      "profile_id": "aaos-native-companion",
+      "platform_family": "android_automotive",
+      "device_classes": [
+        "vehicle_console"
+      ],
+      "interface": "aaos_app_service",
+      "evidence": "approved_native_app_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.media.play",
+        "vehicle.media.pause",
+        "vehicle.media.next",
+        "vehicle.media.previous",
+        "vehicle.media.volume"
+      ],
+      "events": [
+        "vehicle.media.event"
+      ],
+      "states": [
+        "vehicle.media.state",
+        "vehicle.battery.soc",
+        "vehicle.range.estimate",
+        "vehicle.charge.state",
+        "vehicle.charge.limit",
+        "vehicle.charge.schedule",
+        "vehicle.maintenance.status",
+        "vehicle.software.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "auto-aaos-oem-property-service",
+      "profile_id": "aaos-oem-comfort-adapter",
+      "platform_family": "android_automotive",
+      "device_classes": [
+        "vehicle_console"
+      ],
+      "interface": "aaos_oem_property_service",
+      "evidence": "approved_oem_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.climate.set_temperature",
+        "vehicle.climate.precondition_start",
+        "vehicle.climate.precondition_stop"
+      ],
+      "events": [],
+      "states": [
+        "vehicle.climate.state"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-factory-approved-console-service",
+      "profile_id": "factory-infotainment-adapter",
+      "platform_family": "factory_infotainment",
+      "device_classes": [
+        "vehicle_console"
+      ],
+      "interface": "factory_approved_console_service",
+      "evidence": "approved_oem_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.media.play",
+        "vehicle.media.pause",
+        "vehicle.media.next",
+        "vehicle.media.previous",
+        "vehicle.media.volume",
+        "vehicle.console.open_settings",
+        "vehicle.console.app_launch"
+      ],
+      "events": [
+        "vehicle.media.event"
+      ],
+      "states": [
+        "vehicle.media.state",
+        "vehicle.console.settings",
+        "vehicle.console.app_inventory",
+        "vehicle.console.storage",
+        "vehicle.maintenance.status",
+        "vehicle.software.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-aftermarket-app-service",
+      "profile_id": "aftermarket-android-console-companion",
+      "platform_family": "aftermarket_android",
+      "device_classes": [
+        "vehicle_console"
+      ],
+      "interface": "aftermarket_app_service",
+      "evidence": "approved_native_app_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.media.play",
+        "vehicle.media.pause",
+        "vehicle.media.next",
+        "vehicle.media.previous",
+        "vehicle.media.volume"
+      ],
+      "events": [
+        "vehicle.media.event"
+      ],
+      "states": [
+        "vehicle.media.state",
+        "vehicle.console.settings",
+        "vehicle.console.app_inventory",
+        "vehicle.console.storage"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "auto-authorized-console-management",
+      "profile_id": "aftermarket-android-console-management",
+      "platform_family": "aftermarket_android",
+      "device_classes": [
+        "vehicle_console"
+      ],
+      "interface": "authorized_console_management",
+      "evidence": "approved_console_management_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.console.open_settings",
+        "vehicle.console.set_setting",
+        "vehicle.console.app_launch",
+        "vehicle.console.app_install",
+        "vehicle.console.app_uninstall",
+        "vehicle.console.cache_clear"
+      ],
+      "events": [],
+      "states": [
+        "vehicle.console.settings",
+        "vehicle.console.app_inventory",
+        "vehicle.console.storage"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-oem-authorized-vehicle-data",
+      "profile_id": "oem-vehicle-data-adapter",
+      "platform_family": "oem_vehicle",
+      "device_classes": [
+        "vehicle",
+        "electric_vehicle"
+      ],
+      "interface": "oem_authorized_vehicle_data",
+      "evidence": "authorized_oem_data_scope",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [],
+      "states": [
+        "vehicle.climate.state",
+        "vehicle.battery.soc",
+        "vehicle.range.estimate",
+        "vehicle.charge.state",
+        "vehicle.charge.limit",
+        "vehicle.charge.schedule",
+        "vehicle.maintenance.status",
+        "vehicle.software.status",
+        "vehicle.odometer",
+        "vehicle.diagnostics.codes",
+        "vehicle.motion.state"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-oem-authorized-comfort-charge",
+      "profile_id": "oem-ev-comfort-charge-adapter",
+      "platform_family": "oem_vehicle",
+      "device_classes": [
+        "electric_vehicle"
+      ],
+      "interface": "oem_authorized_comfort_charge",
+      "evidence": "authorized_oem_command_scope",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.climate.set_temperature",
+        "vehicle.climate.precondition_start",
+        "vehicle.climate.precondition_stop",
+        "vehicle.charge.set_limit",
+        "vehicle.charge.start",
+        "vehicle.charge.stop",
+        "vehicle.charge.set_schedule"
+      ],
+      "events": [],
+      "states": [
+        "vehicle.climate.state",
+        "vehicle.battery.soc",
+        "vehicle.range.estimate",
+        "vehicle.charge.state",
+        "vehicle.charge.limit",
+        "vehicle.charge.schedule"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-tesla-fleet-data",
+      "profile_id": "tesla-fleet-read-adapter",
+      "platform_family": "tesla_vehicle",
+      "device_classes": [
+        "electric_vehicle"
+      ],
+      "interface": "tesla_fleet_data",
+      "evidence": "authorized_oem_data_scope",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [],
+      "states": [
+        "vehicle.climate.state",
+        "vehicle.battery.soc",
+        "vehicle.range.estimate",
+        "vehicle.charge.state",
+        "vehicle.charge.limit",
+        "vehicle.charge.schedule",
+        "vehicle.maintenance.status",
+        "vehicle.software.status",
+        "vehicle.odometer",
+        "vehicle.motion.state"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-tesla-fleet-comfort-charge",
+      "profile_id": "tesla-fleet-comfort-charge-adapter",
+      "platform_family": "tesla_vehicle",
+      "device_classes": [
+        "electric_vehicle"
+      ],
+      "interface": "tesla_fleet_comfort_charge",
+      "evidence": "authorized_oem_command_scope",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "vehicle.climate.set_temperature",
+        "vehicle.climate.precondition_start",
+        "vehicle.climate.precondition_stop",
+        "vehicle.charge.set_limit",
+        "vehicle.charge.start",
+        "vehicle.charge.stop",
+        "vehicle.charge.set_schedule",
+        "vehicle.media.volume"
+      ],
+      "events": [],
+      "states": [
+        "vehicle.climate.state",
+        "vehicle.battery.soc",
+        "vehicle.range.estimate",
+        "vehicle.charge.state",
+        "vehicle.charge.limit",
+        "vehicle.charge.schedule",
+        "vehicle.media.state"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-obd-ble",
+      "profile_id": "obd-ble-read-adapter",
+      "platform_family": "obd_adapter",
+      "device_classes": [
+        "diagnostic_adapter"
+      ],
+      "interface": "obd_ble",
+      "evidence": "owner_enrolled_diagnostic_adapter",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [
+        "vehicle.diagnostics.sample"
+      ],
+      "states": [
+        "vehicle.diagnostics.codes",
+        "vehicle.diagnostics.readiness",
+        "vehicle.diagnostics.mil",
+        "vehicle.diagnostics.supported_values"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-obd-bluetooth-classic",
+      "profile_id": "obd-classic-read-adapter",
+      "platform_family": "obd_adapter",
+      "device_classes": [
+        "diagnostic_adapter"
+      ],
+      "interface": "obd_bluetooth_classic",
+      "evidence": "owner_enrolled_diagnostic_adapter",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [
+        "vehicle.diagnostics.sample"
+      ],
+      "states": [
+        "vehicle.diagnostics.codes",
+        "vehicle.diagnostics.readiness",
+        "vehicle.diagnostics.mil",
+        "vehicle.diagnostics.supported_values"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-obd-usb",
+      "profile_id": "obd-usb-read-adapter",
+      "platform_family": "obd_adapter",
+      "device_classes": [
+        "diagnostic_adapter"
+      ],
+      "interface": "obd_usb",
+      "evidence": "owner_enrolled_diagnostic_adapter",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [
+        "vehicle.diagnostics.sample"
+      ],
+      "states": [
+        "vehicle.diagnostics.codes",
+        "vehicle.diagnostics.readiness",
+        "vehicle.diagnostics.mil",
+        "vehicle.diagnostics.supported_values"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-obd-wifi",
+      "profile_id": "obd-wifi-read-adapter",
+      "platform_family": "obd_adapter",
+      "device_classes": [
+        "diagnostic_adapter"
+      ],
+      "interface": "obd_wifi",
+      "evidence": "owner_enrolled_diagnostic_adapter",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [
+        "vehicle.diagnostics.sample"
+      ],
+      "states": [
+        "vehicle.diagnostics.codes",
+        "vehicle.diagnostics.readiness",
+        "vehicle.diagnostics.mil",
+        "vehicle.diagnostics.supported_values"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "auto-raw-vehicle-bus",
+      "profile_id": "vehicle-unsafe-interface-restricted",
+      "platform_family": "vehicle_bus",
+      "device_classes": [
+        "vehicle_console",
+        "vehicle",
+        "electric_vehicle"
+      ],
+      "interface": "raw_vehicle_bus",
+      "evidence": "approved_service_observation",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [],
+      "states": [],
+      "max_feedback": "none",
+      "disposition": "restricted"
+    },
+    {
+      "id": "cinema-dji-mobile-v5",
+      "profile_id": "dji-msdk5-companion",
+      "platform_family": "dji_msdk5",
+      "device_classes": [
+        "drone_controller"
+      ],
+      "interface": "dji_mobile_v5",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "cinema-dji-mobile-v4",
+      "profile_id": "dji-msdk4-legacy-companion",
+      "platform_family": "dji_msdk4",
+      "device_classes": [
+        "drone_controller"
+      ],
+      "interface": "dji_mobile_v4",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "cinema-dji-edge-service",
+      "profile_id": "dji-enterprise-edge-adapter",
+      "platform_family": "dji_enterprise_edge",
+      "device_classes": [
+        "ground_station",
+        "drone_controller"
+      ],
+      "interface": "dji_edge_service",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-dji-payload-sdk-service",
+      "profile_id": "dji-payload-sdk-adapter",
+      "platform_family": "dji_payload_sdk",
+      "device_classes": [
+        "camera_payload",
+        "companion_computer"
+      ],
+      "interface": "dji_payload_sdk_service",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-parrot-ground-sdk",
+      "profile_id": "parrot-ground-companion",
+      "platform_family": "parrot_groundsdk",
+      "device_classes": [
+        "drone_controller"
+      ],
+      "interface": "parrot_ground_sdk",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "cinema-parrot-olympe-service",
+      "profile_id": "parrot-olympe-adapter",
+      "platform_family": "parrot_olympe",
+      "device_classes": [
+        "ground_station",
+        "companion_computer"
+      ],
+      "interface": "parrot_olympe_service",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-px4-mavsdk-service",
+      "profile_id": "px4-companion-adapter",
+      "platform_family": "px4",
+      "device_classes": [
+        "ground_station",
+        "companion_computer"
+      ],
+      "interface": "px4_mavsdk_service",
+      "evidence": "approved_ground_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-ardupilot-mavlink-service",
+      "profile_id": "ardupilot-companion-adapter",
+      "platform_family": "ardupilot",
+      "device_classes": [
+        "ground_station",
+        "companion_computer"
+      ],
+      "interface": "ardupilot_mavlink_service",
+      "evidence": "approved_ground_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-approved-ground-station-service",
+      "profile_id": "mavlink-ground-station-adapter",
+      "platform_family": "mavlink_ground_station",
+      "device_classes": [
+        "ground_station",
+        "companion_computer"
+      ],
+      "interface": "approved_ground_station_service",
+      "evidence": "approved_ground_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified",
+        "gimbal.orientation_set"
+      ],
+      "events": [
+        "aircraft.telemetry_sample",
+        "camera.recording_event"
+      ],
+      "states": [
+        "aircraft.health",
+        "aircraft.battery",
+        "aircraft.link",
+        "aircraft.flight_state",
+        "aircraft.pilot_authority",
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-raw-aircraft-firmware",
+      "profile_id": "aircraft-firmware-restricted",
+      "platform_family": "aircraft_firmware",
+      "device_classes": [
+        "aircraft"
+      ],
+      "interface": "raw_aircraft_firmware",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [],
+      "events": [],
+      "states": [],
+      "max_feedback": "none",
+      "disposition": "restricted"
+    },
+    {
+      "id": "cinema-canon-edsdk",
+      "profile_id": "canon-camera-sdk-adapter",
+      "platform_family": "canon_camera",
+      "device_classes": [
+        "professional_camera"
+      ],
+      "interface": "canon_edsdk",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified"
+      ],
+      "events": [
+        "camera.recording_event"
+      ],
+      "states": [
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-canon-ccapi",
+      "profile_id": "canon-camera-sdk-adapter",
+      "platform_family": "canon_camera",
+      "device_classes": [
+        "professional_camera"
+      ],
+      "interface": "canon_ccapi",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified"
+      ],
+      "events": [
+        "camera.recording_event"
+      ],
+      "states": [
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-documented-camera-sdk",
+      "profile_id": "professional-camera-sdk-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "professional_camera"
+      ],
+      "interface": "documented_camera_sdk",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.capture",
+        "camera.record_start",
+        "camera.record_stop",
+        "camera.exposure_set",
+        "media.copy_verified"
+      ],
+      "events": [
+        "camera.recording_event"
+      ],
+      "states": [
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-documented-gimbal-api",
+      "profile_id": "professional-gimbal-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "gimbal"
+      ],
+      "interface": "documented_gimbal_api",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "gimbal.orientation_set"
+      ],
+      "events": [],
+      "states": [
+        "gimbal.orientation",
+        "camera.status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-documented-ptz-api",
+      "profile_id": "professional-ptz-adapter",
+      "platform_family": "vendor_specific",
+      "device_classes": [
+        "ptz_camera"
+      ],
+      "interface": "documented_ptz_api",
+      "evidence": "approved_sdk_capabilities",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "camera.ptz",
+        "camera.preset",
+        "camera.record_start",
+        "camera.record_stop"
+      ],
+      "events": [],
+      "states": [
+        "camera.status",
+        "camera.preview",
+        "camera.recording_status",
+        "media.inventory",
+        "gimbal.orientation"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-obs-websocket",
+      "profile_id": "obs-production-adapter",
+      "platform_family": "obs_studio",
+      "device_classes": [
+        "production_switcher"
+      ],
+      "interface": "obs_websocket",
+      "evidence": "approved_production_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "production.preview_select",
+        "production.program_select",
+        "production.record_start",
+        "production.record_stop"
+      ],
+      "events": [
+        "production.tally_event"
+      ],
+      "states": [
+        "production.preview",
+        "production.tally",
+        "production.status",
+        "production.recording_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-atem-sdk",
+      "profile_id": "atem-production-adapter",
+      "platform_family": "blackmagic_atem",
+      "device_classes": [
+        "production_switcher"
+      ],
+      "interface": "atem_sdk",
+      "evidence": "approved_production_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "production.preview_select",
+        "production.program_select",
+        "production.record_start",
+        "production.record_stop"
+      ],
+      "events": [
+        "production.tally_event"
+      ],
+      "states": [
+        "production.preview",
+        "production.tally",
+        "production.status",
+        "production.recording_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-approved-aerocaster-ui",
+      "profile_id": "aerocaster-companion-route",
+      "platform_family": "roland_aerocaster",
+      "device_classes": [
+        "production_switcher"
+      ],
+      "interface": "approved_aerocaster_ui",
+      "evidence": "approved_production_service",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "production.preview_select",
+        "production.program_select",
+        "production.record_start",
+        "production.record_stop"
+      ],
+      "events": [
+        "production.tally_event"
+      ],
+      "states": [
+        "production.preview",
+        "production.tally",
+        "production.status",
+        "production.recording_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "companion_setup_required"
+    },
+    {
+      "id": "cinema-fcpxml-workflow",
+      "profile_id": "final-cut-workflow-adapter",
+      "platform_family": "final_cut_pro",
+      "device_classes": [
+        "editing_application"
+      ],
+      "interface": "fcpxml_workflow",
+      "evidence": "approved_editing_interface",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "media.copy_verified",
+        "edit.project_import",
+        "edit.timeline_export"
+      ],
+      "events": [],
+      "states": [
+        "edit.project_status",
+        "edit.render_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-motion-fxplug",
+      "profile_id": "motion-fxplug-adapter",
+      "platform_family": "apple_motion",
+      "device_classes": [
+        "editing_application"
+      ],
+      "interface": "motion_fxplug",
+      "evidence": "approved_editing_interface",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "edit.effect_parameter_set"
+      ],
+      "events": [],
+      "states": [
+        "edit.effect_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-resolve-scripting",
+      "profile_id": "resolve-scripting-adapter",
+      "platform_family": "davinci_resolve",
+      "device_classes": [
+        "editing_application"
+      ],
+      "interface": "resolve_scripting",
+      "evidence": "approved_editing_interface",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "media.copy_verified",
+        "edit.project_import",
+        "edit.timeline_export",
+        "edit.render_request"
+      ],
+      "events": [],
+      "states": [
+        "edit.project_status",
+        "edit.render_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    },
+    {
+      "id": "cinema-premiere-uxp",
+      "profile_id": "premiere-uxp-adapter",
+      "platform_family": "premiere_pro",
+      "device_classes": [
+        "editing_application"
+      ],
+      "interface": "premiere_uxp",
+      "evidence": "approved_editing_interface",
+      "channel": "production",
+      "requires_valid_entitlement": false,
+      "commands": [
+        "media.copy_verified",
+        "edit.project_import",
+        "edit.timeline_export",
+        "edit.render_request"
+      ],
+      "events": [],
+      "states": [
+        "edit.project_status",
+        "edit.render_status"
+      ],
+      "max_feedback": "state_confirmed",
+      "disposition": "adapter_only"
+    }
+  ]
+}
