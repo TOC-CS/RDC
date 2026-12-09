@@ -16,7 +16,7 @@ This package does not start or install the worker. It contains no credentials, o
 | `mcp.json` | Local stdio bridge configuration |
 | `rdc/assets/rdc-logo.png` | Original square RDC logo, used for composer and listing identity |
 
-The current portable plugin is `0.1.0-alpha.13` for worker `0.1.0a13`. Install the matching worker separately. The archive uses local stdio and does not register a public ChatGPT app.
+The current portable plugin is `0.1.0-alpha.14` for worker `0.1.0a14`. Install the matching worker separately. The archive uses local stdio and does not register a public ChatGPT app.
 
 The historical portable plugin version `0.1.0-alpha.5` is the semantic-version form of the Python package's `0.1.0a5` prerelease. Its frozen macOS gate passed 256 tests with no skips, and the installed runtime's 52 source inputs were independently verified. The matching private gateway and separately managed App-backed plugin **1.0.6** were subsequently verified. The public a5 release matched all 226 reviewed files exactly. Its [hosted workflow](https://github.com/TOC-CS/RDC/actions/runs/43707243784) passed Linux and macOS with 256 tests each, and Windows with 239 executed tests plus 17 explicit platform skips. This does not establish a public ChatGPT directory listing, production embedded rendering, or physical mobile qualification.
 

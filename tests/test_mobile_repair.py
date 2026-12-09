@@ -185,6 +185,7 @@ class MobileRepairTests(unittest.TestCase):
             'endpoint': self.endpoint, 'capabilities': {'appium:udid': 'PRIVATE_DEVICE_ID',
             'appium:bundleId': 'test.example', 'appium:noReset': True}}
         self.driver.source = fixture.IOS_XML
+        self.driver.fixture_bundle = 'test.example'
         self.mobile = Mobile(settings(mobile_profiles=self.profiles))
 
     def test_compact_frame_keeps_logical_coordinates_and_fresh_controls(self):

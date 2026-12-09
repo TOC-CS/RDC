@@ -485,6 +485,23 @@ def _compact_preview(raw, max_edge, source_format='PNG'):
         return encoded,rgb.width,rgb.height
 
 
+def _driver_failure(method,path,raw):
+    try:
+        payload=json.loads(raw)
+        value=payload.get('value') if isinstance(payload,dict) else None
+    except (ValueError,RecursionError):
+        value=None
+    if isinstance(value,dict):
+        if value.get('error')=='invalid session id':
+            fail('mobile_session_gone')
+        message=value.get('message')
+        if (method=='POST' and path=='/session' and isinstance(message,str)
+                and 'unable to launch webdriveragent' in message.casefold()):
+            raise RDCError('mobile_driver_error',MESSAGES['mobile_driver_error'],
+                           {'startup_failure':'wda_launch_failed'}) from None
+    fail('mobile_driver_error')
+
+
 def _destinations(path):
     for point in path.get('via', ()):
         yield point['x'], point['y']
@@ -838,6 +855,8 @@ class Mobile:
             info['active_profile'] = session['active_profile']
         if session.get('setup_status'):
             info['setup_status'] = session['setup_status']
+            if session.get('setup_failure')=='wda_launch_failed':
+                info['setup_failure']='wda_launch_failed'
         return info
 
     def call(self, name, args):
@@ -976,7 +995,7 @@ class Mobile:
         started=time.perf_counter()
         profile = self._profiles.get(profile_name)
         if profile is None: fail('profile_not_found')
-        if any(s['profile'] == profile_name or self._device_key(self._profiles[s['profile']]) == self._device_key(profile)
+        if any(s['profile'] == profile_name or self._physical_device(self._profiles[s['profile']]) == self._physical_device(profile)
                for s in self._sessions.values()): fail('profile_in_use')
         if len(self._sessions) >= MAX_SESSIONS: fail('session_limit')
         session = {'session_id':'mobile-' + str(uuid.uuid4()), 'backend':'appium', 'kind':'mobile',
@@ -1001,7 +1020,9 @@ class Mobile:
                     or not 1 <= len(created['sessionId']) <= 256):
                 fail('mobile_protocol_error')
             session['driver_id'] = created['sessionId']
-        except RDCError:
+        except RDCError as exc:
+            if isinstance(exc.details,dict) and exc.details.get('startup_failure')=='wda_launch_failed':
+                session['setup_failure']='wda_launch_failed'
             session['setup_status'] = 'creation_unknown'
             self._sessions[session['session_id']] = session
             fail('mobile_creation_unknown')
@@ -1027,6 +1048,12 @@ class Mobile:
         self._sessions[session['session_id']] = session
         result=self._info(session)
         return self._ready(session,identity,result,started) if include_observation else result
+
+    @staticmethod
+    def _physical_device(profile):
+        # Endpoint aliases cannot reserve another session on the same hardware.
+        # App scope checks still require the exact driver endpoint below.
+        return profile['platformName'], profile['capabilities']['appium:udid'].casefold()
 
     @staticmethod
     def _device_key(profile):
@@ -1325,9 +1352,13 @@ class Mobile:
 
     def _current(self, session, observation_id):
         if not observation_id or session['observation_id'] != observation_id: fail('stale_observation')
-        identity=self._native(session)
-        self._dimensions(session)
-        tree = self._source(session,identity)
+        try:
+            identity=self._native(session)
+            self._dimensions(session)
+            tree = self._source(session,identity)
+        except Exception:
+            self._invalidate(session)
+            raise
         if (tree['digest'] != session.get('source_digest')
                 or (session['width'],session['height']) != session.get('observation_size')):
             self._invalidate(session)
@@ -1831,12 +1862,7 @@ class Mobile:
                     if response.will_close or not 200<=status<300:
                         self._discard_native_http(endpoint)
                 if not 200<=status<300:
-                    try:
-                        value=json.loads(raw)
-                        expired=isinstance(value,dict) and isinstance(value.get('value'),dict) and value['value'].get('error')=='invalid session id'
-                    except Exception:
-                        expired=False
-                    fail('mobile_session_gone' if expired else 'mobile_driver_error')
+                    _driver_failure(method,path,raw)
                 try: payload=json.loads(raw)
                 except Exception: fail('mobile_protocol_error')
                 if not isinstance(payload,dict) or 'value' not in payload:
@@ -1884,12 +1910,9 @@ class Mobile:
         except urllib.error.HTTPError as exc:
             try:
                 with exc: raw = exc.read(4096)
-                payload = json.loads(raw)
-                expired = isinstance(payload,dict) and isinstance(payload.get('value'),dict) and payload['value'].get('error')=='invalid session id'
             except Exception:
-                expired = False
-            if expired: fail('mobile_session_gone')
-            fail('mobile_driver_error')
+                fail('mobile_driver_error')
+            _driver_failure(method,path,raw)
         except (urllib.error.URLError, OSError, TimeoutError):
             fail('mobile_unavailable')
         except RDCError:

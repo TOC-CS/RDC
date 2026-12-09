@@ -89,6 +89,9 @@ class NativeDriver(BaseHTTPRequestHandler):
                      'capabilities': None if state.malformed_caps else body['capabilities']['alwaysMatch']}
         elif method == 'DELETE' and path.count('/') == 2:
             state.active.discard(path.split('/')[-1])
+        elif (path.endswith('/execute/sync') and getattr(state,'fixture_bundle',None)
+              and body=={'script':'mobile: activeAppInfo','args':[]}):
+            value={'bundleId':state.fixture_bundle,'pid':101}
         elif path.endswith('/context'):
             value = state.context
         elif path.endswith('/window/rect'):

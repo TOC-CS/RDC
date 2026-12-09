@@ -16,7 +16,8 @@ SECRET = 'synthetic-private-value-8462'
 
 
 def settings(backend='playwright'):
-    return SimpleNamespace(browser_backend=backend, webdriver_url='http://127.0.0.1:4444',
+    return SimpleNamespace(browser_backend=backend, background_only=True,
+                           webdriver_url='http://127.0.0.1:4444',
                            webdriver_capabilities={'browserName': 'fixture'})
 
 

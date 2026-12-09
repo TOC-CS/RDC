@@ -40,8 +40,8 @@ class MacSetupTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertFalse(report['ready'])
         self.assertFalse(report['accessibility'])
-        self.assertEqual(calls[0].args, ('request_permission',))
-        self.assertEqual(calls[0].kwargs, {'permission':'accessibility'})
+        self.assertEqual([c.args for c in calls], [('permissions',), ('request_permission',), ('permissions',)])
+        self.assertEqual(calls[1].kwargs, {'permission':'accessibility'})
         self.assertEqual(calls[-1].args, ('permissions',))
 
     def test_walkthrough_names_missing_helper_and_manual_add(self):
@@ -49,8 +49,13 @@ class MacSetupTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('RDC Window Preview', output)
         self.assertIn('Accessibility', output)
-        self.assertIn('Add', output)
+        self.assertIn('add this exact helper', output.lower())
         self.assertIn('setup-macos', output)
+
+    def test_existing_grant_never_prompts_again(self):
+        _, output, calls = self.run_setup('--request', 'accessibility', '--json', allowed=True)
+        self.assertFalse(json.loads(output)['request_dispatched'])
+        self.assertEqual([c.args for c in calls], [('permissions',)])
 
     def test_ready_only_after_permission_readback(self):
         _, output, _ = self.run_setup('--json', allowed=True)
