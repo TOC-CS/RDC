@@ -1,6 +1,6 @@
 # RDC native mobile companions (development source)
 
-**Android downloads.** Choose a [signed build 5 release candidate](installers/android-build-5/README.md). The earlier development downloads below use a different signing certificate.
+**Android downloads.** Choose a [signed build 5 release candidate](installers/android-build-5/README.md). Earlier development APKs used a different signing certificate.
 
 Native iOS SwiftUI and Android Java source for the independent RDC status
 companion. These implement the same least-privilege gateway API as the
@@ -99,7 +99,7 @@ an application. A compatible SDK/toolchain and Apple signing prerequisites
 are still required. The November 23 Xcode route produced a signed development
 app and IPA, installed it on the owner-selected iPhone and, after owner
 developer-profile trust, independently verified successful launch and its
-running process. See [the dated evidence](../docs/releases/RDC-MOBILE-INSTALL-20261123.md).
+running process. See the [mobile verification limits](../docs/MOBILE.md#verification-boundary).
 The direct USB developer-service path is separate and does not require Xcode.
 
 For the optional owner-approved Xcode route, install the compatible official

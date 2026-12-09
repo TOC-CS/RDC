@@ -1,11 +1,8 @@
 # RDC Mobile installation and native device onboarding
 
-Status: development candidate, updated November 23, 2026. A signed native
-iPhone companion was installed and independently verified running; a signed
-Android development APK is included in the source tree. The iPhone IPA and
-provisioned app are private, device-specific owner artifacts. Physical Android
-installation remains unqualified. See [native installers and build steps](../native-mobile/README.md)
-and [the current evidence](releases/RDC-MOBILE-INSTALL-20261123.md).
+For Android, choose a [signed build 5 package](../native-mobile/installers/android-build-5/README.md). For iPhone and iPad, follow the [native build instructions](../native-mobile/README.md) and use provisioning for your own devices.
+
+The December 9 wired installation launched Apple build 6 on an iPad and an iPhone 11. Wireless installation remains unverified. Physical Android qualification was deferred. See [mobile verification limits](MOBILE.md#verification-boundary) before relying on a particular device feature.
 
 The companion reads gateway status and does not operate the phone OS.
 Native control is a separate host-side RDC Appium/ADB workflow after owner

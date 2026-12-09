@@ -1,4 +1,4 @@
-> Follow [current build instructions](../AGENTS.md). The November speed-only scope and fixed test ceiling have been retired. Historical scripts still reproduce selected runs. Preserve the applicable release gates.
+See the [worker installation instructions](../README.md) and [client acceptance guide](ACCEPTANCE.md).
 
 # RDC V2 standalone gateway: self-hosted without ChatGPT Sites
 

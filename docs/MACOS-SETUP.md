@@ -36,7 +36,7 @@ For an installer or support check, `rdc setup-macos --json` returns separate `sc
 
 ## Enabled switch but denied at runtime
 
-Check permissions from the same launch route as the worker. macOS can attribute a directly spawned helper to its parent application. In the v7 live test, the named helper was enabled but its request was attributed to the AI host, and Accessibility remained false. Do not repeatedly toggle the helper or grant the AI host broader access to hide this mismatch. Resolve the supported app/service launch ownership first, then rerun the worker check. Setup is incomplete until that real path succeeds. See [the acceptance queue](PREVIEW-REPAIR-QUEUE.md).
+Check permissions from the same launch route as the worker. macOS can attribute a directly spawned helper to its parent application. In the v7 live test, the named helper was enabled but its request was attributed to the AI host, and Accessibility remained false. Do not repeatedly toggle the helper or grant the AI host broader access to hide this mismatch. Resolve the supported app/service launch ownership first, then rerun the worker check. Setup is incomplete until that real path succeeds.
 
 ## Updates and background operation
 
