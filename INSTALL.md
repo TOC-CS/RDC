@@ -1,60 +1,56 @@
-# Get started with RDC
+# Set up RDC on your Mac
 
-**TOC EQUIP by TOC Ministries** · [Overview](README.md) · [Download Alpha 16](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16)
+**TOC EQUIP by TOC Ministries** · [Overview](README.md) · [Alpha 16 downloads](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16)
 
-You need an Apple silicon Mac running macOS 26 or later, Python 3.11 or newer and a compatible AI assistant. We tested Python 3.14. This preview runs from your assistant or Terminal. It does not add a separate window to the Dock.
+RDC includes Core Connect. The installer checks your Mac, downloads the matching package, verifies it and builds one app. It leaves your existing RDC connection in place.
 
-## Install RDC and Core Connect together
+## What you need
 
-On the [release page](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16), download the file ending in `.whl`. This one file contains RDC, Core Connect and the native device controls. Keep it in Downloads. The source ZIP is for reading the code.
+| Mac | Minimum system |
+| --- | --- |
+| Apple silicon | macOS 26 |
+| Intel | macOS 12 |
 
-For a new setup, open Terminal and paste this block. It checks the download, installs RDC in its own folder and creates a workspace for sample files. Internet access is required for Python dependencies.
+This development preview needs Python 3.11 or newer, Apple's Command Line Tools for Xcode and an internet connection. We tested the complete desktop app on an Apple M4 Mac with Python 3.14. The Intel checks cover the packaged runtime on macOS 15.8.3. The desktop window still needs a check on Intel.
+
+## Install the app
+
+### Download and run setup
+
+1. [Download the setup files](https://github.com/TOC-CS/RDC/releases/download/v0.1.0a16/RDC-Mac-Alpha16.zip) and open the ZIP in Downloads. Leave the folder named **RDC-Mac-Alpha16**.
+2. Open Terminal. Paste these two lines and press Return.
 
 ```sh
-(
-  set -eu
-  cd "$HOME/Downloads"
-  file="rdc_agent_workspace-0.1.0a16-py3-none-macosx_26_0_arm64.whl"
-  printf '%s  %s\n' 'bd13ba192a7db1d5e655465b08983671c12a09641f07718b00c82d8c3266e776' "$file" | shasum -a 256 -c -
-  app="$HOME/RDC-Alpha16"
-  test ! -e "$app" || { echo "RDC-Alpha16 already exists. Keep your current installation."; exit 1; }
-  python3 -m venv "$app"
-  "$app/bin/python" -m pip install "./$file"
-  mkdir -p "$HOME/RDC-Workspace"
-  "$app/bin/rdc" init --state-dir "$app/state" --root "$HOME/RDC-Workspace"
-  printf 'RDC program  %s\nRDC settings  %s\n' "$app/bin/rdc" "$app/state"
-)
+cd "$HOME/Downloads/RDC-Mac-Alpha16" &&
+python3 macos/install.py
 ```
 
-If you already run RDC, keep your current settings and any unfinished jobs. This preview uses its own folder. It will not switch your existing connection to the new version.
+If you have several Python versions, use `python3.14` in place of `python3`. The setup stops if the version folder already exists. Keep that folder if you have work in progress. The app uses a separate folder for your settings and job history.
+
+### Open RDC
+
+In Finder, choose **Go**, then **Home**. Open **RDC-Alpha16** and double-click **RDC**. Keep the app in this folder.
+
+When you see **RDC is ready on this Mac**, choose **Open workspace**. Put a sample file called `hello.txt` in that folder. If you already have a folder named **RDC-Workspace** in your home folder, review its contents before connecting an assistant.
 
 ## Connect your assistant
 
-For an assistant that supports local MCP tools, add one server named **RDC**. MCP is a way for your assistant to call tools on your computer. Use the program and settings paths printed above. Enter three arguments in order, `stdio`, `--state-dir` and the settings path.
+Choose **Copy assistant settings** in RDC. Add the **rdc** entry to your assistant's local MCP settings. MCP is how a compatible assistant asks RDC to work on your Mac. Keep the settings for any other tools you use. The same settings are in **MCP.json** next to the app.
 
-If your app accepts JSON, replace both example paths with the ones from Terminal.
-
-```json
-{
-  "mcpServers": {
-    "rdc": {
-      "command": "/Users/yourname/RDC-Alpha16/bin/rdc",
-      "args": ["stdio", "--state-dir", "/Users/yourname/RDC-Alpha16/state"]
-    }
-  }
-}
-```
-
-Save a short file named `hello.txt` inside **RDC-Workspace**. Ask your assistant to list the folder and read that file. If the assistant cannot find it, check both paths and restart the connection.
+Ask your assistant to list the workspace and read `hello.txt`. You can close the window after setup. The assistant starts the same app when it needs a connection. Command access starts off.
 
 ## Using ChatGPT
 
-If you already have the private RDC connection, keep it. Ask ChatGPT which computer and RDC version are connected and whether device-specific tasks are available. A local installation alone cannot enable a hosted ChatGPT connection. Keep the connection private. Never paste a pairing code into an issue.
+Keep your existing private RDC connection. Ask ChatGPT which computer and version are active and whether device-specific tasks are available. Your local app and the computer connected to ChatGPT can run different versions. A successful check in the window only confirms the local installation.
+
+The desktop setup leaves the shared connection and any running jobs alone. Never post pairing codes or connection settings in a public issue.
 
 ## Optional features
 
-Browser work needs a browser installation. Phone and tablet control requires a supported device adapter and permission on that device. A phone can be connected while its screen controls are unavailable. This release covers the Mac package. It does not install software on your phone.
+Browser tasks require a supported browser. Interacting with a phone screen requires a configured device adapter and permission on the phone. This package runs on your Mac. It does not install anything on your phone.
 
-## About this repository
+## For developers
 
-The [RDC source](rdc/) shows how the desktop tools work. The [tests](tests/) include examples of following a task on the same computer. The published Mac package adds compiled native components. Use the download for a working installation. Read [Permissions and privacy](SECURITY.md) before you allow commands or screen input.
+The [Mac installer](macos/) selects one [release package](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16). The files ending in `.whl` contain the desktop runtime, the compiled Rust Core Connect component and device controls. For an existing Python environment, choose `arm64` for Apple silicon or `x86_64` for Intel and check the file against **SHA256SUMS**. The installer checks this automatically.
+
+The [desktop source](rdc/) and [tests](tests/) show how to follow tasks on the same computer. Read [Permissions and privacy](SECURITY.md) before allowing commands or screen input.

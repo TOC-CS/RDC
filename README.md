@@ -3,12 +3,14 @@
   <h1>RDC · Remote Desktop Commander</h1>
   <p><strong>TOC EQUIP</strong> by <strong>TOC Ministries</strong></p>
   <p>Ask your AI assistant to find files, organize projects and run tasks on your Mac.</p>
-  <p><a href="INSTALL.md"><strong>Get started</strong></a> · <a href="https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16"><strong>Downloads</strong></a> · <a href="INSTALL.md#connect-your-assistant"><strong>Connect an assistant</strong></a></p>
+  <p><a href="INSTALL.md"><strong>Get started</strong></a> · <a href="https://github.com/TOC-CS/RDC/releases/download/v0.1.0a16/RDC-Mac-Alpha16.zip"><strong>Download for Mac</strong></a> · <a href="INSTALL.md#connect-your-assistant"><strong>Connect an assistant</strong></a></p>
 </div>
 
-**One download for your Mac.** RDC includes Core Connect, the part that checks which computer should handle a task. You install RDC once. There is no separate Core Connect app to set up.
+**One app for your Mac.** RDC includes Core Connect, the part that checks which computer should handle a task. You install RDC once. There is no separate Core Connect app to set up.
 
-This [Alpha 16 preview](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16) is for **Apple silicon Macs running macOS 26 or later**. It works with assistants that can start a local tool on your Mac. ChatGPT access uses an existing private connection and depends on the tools enabled there.
+This [Alpha 16 preview](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16) is for **Apple silicon and Intel Macs**. The installer chooses the right download for your Mac. Open RDC to check your workspace and copy the settings for your local AI assistant. ChatGPT access uses an existing private connection and depends on the tools enabled there.
+
+<p align="center"><img src="macos/RDC.jpg" alt="RDC on a Mac with Core Connect ready and buttons to open the workspace and copy assistant settings" width="598"></p>
 
 ## What can I do with RDC?
 
@@ -41,7 +43,7 @@ We measured each task 30 times on an Apple M4 Mac running macOS 26.6.2 with RDC 
 
 ## Try it
 
-1. [Install RDC](INSTALL.md) on your Mac and choose a folder with a few sample files.
+1. [Install RDC](INSTALL.md), open the workspace and add a few sample files.
 2. Connect your assistant and ask it to list the files in that folder.
 3. Ask for a summary of a file you choose. Review the result before giving access to more of your work.
 
