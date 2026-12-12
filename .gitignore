@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+rdc-env/
+*.egg-info/
+build/
+dist/
+target/
+node_modules/
+.DS_Store
+.env
+*.log
+*.p12
+*.key
+*.pem
+*.mobileprovision
