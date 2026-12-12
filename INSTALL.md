@@ -11,7 +11,7 @@ RDC includes Core Connect. The installer checks your Mac, downloads the matching
 | Apple silicon | macOS 26 |
 | Intel | macOS 12 |
 
-This development preview needs Python 3.11 or newer, Apple's Command Line Tools for Xcode and an internet connection. We tested the complete desktop app on an Apple M4 Mac with Python 3.14. The Intel checks cover the packaged runtime on macOS 15.8.3. The desktop window still needs a check on Intel.
+This development preview needs Python 3.11 or newer, Apple's Command Line Tools for Xcode and an internet connection. We opened RDC and verified Core Connect on both an Apple M4 Mac and an Intel Mac running macOS 15.8.3. Both Macs used Python 3.14.
 
 ## Install the app
 
