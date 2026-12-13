@@ -41,6 +41,8 @@ Suppose you ask your assistant to build a project on your Mac. With the device c
 
 We measured each task 30 times on an Apple M4 Mac running macOS 26.6.2 with RDC Alpha 16 already connected. The table shows rounded medians. Your total wait also depends on the assistant, your network and the work you ask it to do.
 
+[Watch the 53-second Mac walkthrough](https://www.tribeofchristians.com/equip/apps/rdc/walkthrough.mp4) to see RDC read a recording schedule and find a line in project notes.
+
 ## Try it
 
 1. [Install RDC](INSTALL.md), open the workspace and add a few sample files.
@@ -49,4 +51,4 @@ We measured each task 30 times on an Apple M4 Mac running macOS 26.6.2 with RDC 
 
 RDC is free to use. Your AI provider may charge for its service and may receive content that RDC reads for it.
 
-[Download RDC](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16) · [Permissions and privacy](SECURITY.md) · [MIT license](LICENSE)
+[Download RDC](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16) · [Permissions](SECURITY.md) · [Privacy policy](https://www.tribeofchristians.com/equip/apps/rdc/privacy/) · [Terms of use](https://www.tribeofchristians.com/equip/apps/rdc/terms/) · [MIT license](LICENSE)
