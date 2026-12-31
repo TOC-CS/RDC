@@ -26,38 +26,50 @@ from .mobile import Mobile, _native_tree, _png_dimensions, MAX_XML_BYTES, MESSAG
 MAX_SESSIONS = 8
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 ELEMENT_KEY = 'element-6066-11e4-a52e-4f735466cecf'
-SELECTOR = 'a,button,input,textarea,select,[role="button"],[contenteditable="true"]'
+SELECTOR = 'a,button,input,textarea,select,[role="button"],[contenteditable="true"],[contenteditable=""],[contenteditable="plaintext-only"],[role="textbox"],[role="menuitem"],[role="option"],[role="tab"],[role="combobox"],[role="switch"],[role="checkbox"],[role="link"],[role="radio"],[role="menuitemradio"]'
 SENSITIVE_SELECTOR = 'input[type="password"],[data-rdc-private-field]'
 DOCUMENT_SCRIPT = "/* RDC_DOCUMENT */ return window.__rdcDocumentId || (window.__rdcDocumentId = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()));"
 OBSERVE_BODY = """
-const selector='a,button,input,textarea,select,[role="button"],[contenteditable="true"]';
-const nodes=[],walkers=[document.createTreeWalker(document,NodeFilter.SHOW_ELEMENT)];
+const selector='a,button,input,textarea,select,[role="button"],[contenteditable="true"],[contenteditable=""],[contenteditable="plaintext-only"],[role="textbox"],[role="menuitem"],[role="option"],[role="tab"],[role="combobox"],[role="switch"],[role="checkbox"],[role="link"],[role="radio"],[role="menuitemradio"]';
+const nodes=[],nearby=[],other=[],walkers=[document.createTreeWalker(document,NodeFilter.SHOW_ELEMENT)];
 let visited=0,candidates=0,controlsTruncated=false,scanTruncated=false;
 while(walkers.length){
  const e=walkers[walkers.length-1].nextNode();
  if(!e){walkers.pop();continue;}
- if(++visited>5000){scanTruncated=true;break;}
+ if(++visited>40000){scanTruncated=true;break;}
  if(e.shadowRoot)walkers.push(document.createTreeWalker(e.shadowRoot,NodeFilter.SHOW_ELEMENT));
  if(!e.matches(selector))continue;
- if(++candidates>300){scanTruncated=true;break;}
+ if(++candidates>2500){scanTruncated=true;break;}
  const style=getComputedStyle(e);
  if(style.visibility==='hidden'||style.visibility==='collapse'||
     !Array.from(e.getClientRects()).some(r=>r.width>0&&r.height>0))continue;
- if(nodes.length===150){controlsTruncated=true;break;}
- nodes.push(e);
+ if(e.parentElement?.closest('[data-rdc-private-field]'))continue;
+ if(e.closest('[inert],[aria-hidden="true"]'))continue;
+ const r=e.getBoundingClientRect();
+ const visible=r.bottom>0&&r.right>0&&r.left<innerWidth&&r.top<innerHeight;
+ const priority=e===document.activeElement||visible&&(e.matches('[role="textbox"],[role="menuitem"],[contenteditable]')||!!e.closest('[role="dialog"],[role="menu"],[role="listbox"]'));
+ const list=priority?nodes:visible?nearby:other;
+ if(list.length<150)list.push(e);else controlsTruncated=true;
 }
-const text=document.body?.innerText||'',sensitive=window.__rdcSensitiveFields;
+if(nodes.length+nearby.length+other.length>150)controlsTruncated=true;
+nodes.push(...nearby.slice(0,150-nodes.length));
+nodes.push(...other.slice(0,150-nodes.length));
+const sensitive=window.__rdcSensitiveFields;
+const masked=!!document.querySelector('[data-rdc-private-field]:not(input)');
+const text=masked?'[redacted]':(document.body?.innerText||'');
 const data={document_id:window.__rdcDocumentId||(window.__rdcDocumentId=String(Math.random())),
- text:text.slice(0,24000),text_truncated:text.length>24000,width:innerWidth,height:innerHeight,
+ text:text.slice(0,24000),text_truncated:masked||text.length>24000,width:innerWidth,height:innerHeight,
  controls_truncated:controlsTruncated||scanTruncated,control_scan_truncated:scanTruncated,
  controls:nodes.map(e=>{
   const remembered=!!sensitive?.has(e);
   if(remembered)e.setAttribute('data-rdc-private-field','');
   const privateField=remembered||e.type==='password'||e.getAttribute('data-rdc-private-field')!==null;
-  const name=e.getAttribute('aria-label')||e.labels?.[0]?.innerText||e.innerText||e.getAttribute('placeholder')||e.name||'';
+  const article=e.closest('article,[role="article"]');
+  const context=masked?'':(article?.getAttribute('aria-label')||'').slice(0,240);
+  const name=privateField||e.querySelector('[data-rdc-private-field]')?'[redacted]':e.getAttribute('aria-label')||(!masked&&e.labels?.[0]?.innerText)||e.innerText||e.getAttribute('placeholder')||e.name||'';
   const value=privateField?'[redacted]':String(e.value||'');
-  return {tag:e.tagName.toLowerCase(),role:e.getAttribute('role')||'',name:name.slice(0,240),
-   name_truncated:name.length>240,type:e.type||'',value:value.slice(0,1000),value_truncated:value.length>1000,disabled:!!e.disabled};
+  return {context,tag:e.tagName.toLowerCase(),role:e.getAttribute('role')||'',name:name.slice(0,240),
+   name_truncated:name.length>240,type:e.type||'',value:value.slice(0,1000),value_truncated:value.length>1000,disabled:!!e.disabled||e.getAttribute("aria-disabled")==="true"};
  })};
 """
 OBSERVE_SCRIPT = '/* RDC_OBSERVE */' + OBSERVE_BODY + 'return {...data,controls:data.controls.map((c,i)=>({...c,element:nodes[i]}))};'
@@ -101,7 +113,7 @@ POINTER=XY | {'action':{'type':'string','enum':['move','click','wheel']}, 'butto
 def _tools():
     rows=[
       ('browser_start','Create a dedicated browser session. Playwright is headless with a fresh context. WebDriver uses the configured driver and capabilities.',True,{'browser':S,'width':{'type':'integer','minimum':320,'maximum':2560},'height':{'type':'integer','minimum':240,'maximum':1600}},()),
-      ('browser_start_navigate_observe','Start a browser session, navigate once and return fresh page controls in one request. A post-start failure retains its session ID for inspection without retry.',True,{'url':S,'browser':S,'width':{'type':'integer','minimum':320,'maximum':2560},'height':{'type':'integer','minimum':240,'maximum':1600}},('url',)),
+      ('browser_start_navigate_observe','Start a browser session, navigate once and return fresh page controls in one request. Use chrome-existing or chrome-new and an exact HTTPS URL only for a locally authorized Chrome binding. Never repeat uncertain actions.',True,{'url':S,'browser':S,'width':{'type':'integer','minimum':320,'maximum':2560},'height':{'type':'integer','minimum':240,'maximum':1600}},('url',)),
       ('browser_list','List active sessions in this daemon.',False,{},()),
       ('browser_observe','Read visible page text and current observation-bound control handles. Refresh before using stale handles.',False,SESSION,('session_id',)),
       ('browser_navigate','Navigate a session. Has worker network access, including local networks.',True,SESSION|{'url':S},('session_id','url')),
@@ -111,7 +123,7 @@ def _tools():
       ('browser_fill','Fill a current observed editable control once.',True,OBS|{'handle':S,'text':S},('session_id','observation_id','handle','text')),
       ('browser_fill_observe','Fill one observed editable control once and return a fresh page observation in the same request. Never retry uncertain input.',True,OBS|{'handle':S,'text':S},('session_id','observation_id','handle','text')),
       ('browser_pointer','Control the workspace pointer by CSS viewport coordinates, with a current observation.',True,OBS|POINTER,('session_id','observation_id','x','y')),
-      ('browser_keys','Press a supported key or chord in the session; e.g. Enter, Tab, Control+A.',True,OBS|{'keys':S},('session_id','observation_id','keys')),
+      ('browser_keys','Press a supported key or chord in the session; Meta+t or Control+t creates a sibling Playwright tab with its own session ID.',True,OBS|{'keys':S},('session_id','observation_id','keys')),
       ('browser_screenshot','Capture the viewport. Returns bounded base64 image data.',False,SESSION,('session_id',)),
       ('browser_close','Close and discard one browser session.',True,SESSION,('session_id',)),
       ('desktop_status','Report explicit desktop mode and whether input is shared.',False,{},()),
@@ -161,6 +173,7 @@ class Adapters:
     """Serialize browsers on their owning thread, including calls from MCP workers."""
     def __init__(self,settings):
         self.settings=settings
+        self.owner_epoch=lambda:None
         self._queue=queue.Queue(); self._thread=None; self._start_lock=threading.Lock()
         self._native_lock=threading.RLock(); self._closed=False
         self._browser_status_lock=threading.Lock()
@@ -178,7 +191,7 @@ class Adapters:
             future=Future(); self._queue.put((future,method,args))
         return future.result()
     def _run(self):
-        worker=_Browsers(self.settings)
+        worker=_Browsers(self.settings, lambda:self.owner_epoch())
         while True:
             future,method,args=self._queue.get()
             self._publish_browser_status(worker,busy=True)
@@ -414,20 +427,67 @@ def _key_parts(keys,desktop=False):
 
 
 class _Browsers:
-    def __init__(self,settings): self.settings=settings;self.sessions={};self.playwright=None
+    def __init__(self, settings, owner_epoch=lambda:None):
+        self.settings=settings
+        self.sessions={}
+        self.playwright=None
+        self.owner_epoch=owner_epoch
+
+    def _track_tab(self, parent, page):
+        page.set_default_timeout(10000)
+        child={key:parent[key] for key in ('backend','browser','width','height','instance','context')}
+        child.update(session_id=str(uuid.uuid4()),page=page,url=page.url,observation_id=None,
+                     handles={},parent_session_id=parent['session_id'],cursor={'x':0,'y':0,'visible':False})
+        self.sessions[child['session_id']]=child
+        return self.info(child)
+
+    def _sync_tabs(self):
+        # Playwright delivers popup events on the owning thread during API calls.
+        groups={}
+        for s in self.sessions.values():
+            if s['backend']=='playwright':
+                groups.setdefault(s['context'],[]).append(s)
+        for context, group in groups.items():
+            for s in group:
+                if not s['page'].is_closed():
+                    try: s['page'].wait_for_timeout(1)
+                    except Exception: pass
+                    break
+            for s in group:
+                if s['page'].is_closed():
+                    self.sessions.pop(s['session_id'],None)
+                    self.invalidate(s)
+            known={s['page']:s for s in group}
+            for page in context.pages:
+                if page in known or page.is_closed(): continue
+                if len(self.sessions)>=MAX_SESSIONS:
+                    page.close()
+                    group[0]['tab_limit_reached']=True
+                    continue
+                self._track_tab(known.get(page.opener(),group[0]),page)
+            if not any(x.get('context') is context for x in self.sessions.values()):
+                group[0]['instance'].close()
+
     def status(self):
         return {'backend':self.settings.browser_backend,'available':self.settings.browser_backend=='playwright' or bool(getattr(self.settings,'webdriver_url',None)),
                 'sessions':[self.info(s) for s in self.sessions.values()],
-                'independent_input':self.settings.browser_backend=='playwright','isolation_notice':'Dedicated headless context' if self.settings.browser_backend=='playwright' else 'Driver-controlled browser windows may share or interfere with the owner desktop; provision a VM for isolation.','profile_isolation': 'fresh contexts' if self.settings.browser_backend=='playwright' else 'depends on configured driver',
+                'independent_input':self.settings.browser_backend=='playwright' and not any(x['backend']=='chrome-existing' for x in self.sessions.values()),'isolation_notice':'Dedicated headless context' if self.settings.browser_backend=='playwright' else 'Driver-controlled browser windows may share or interfere with the owner desktop; provision a VM for isolation.','profile_isolation': 'fresh contexts' if self.settings.browser_backend=='playwright' else 'depends on configured driver',
                 'persistence':'Browser sessions end when the daemon exits.'}
     def info(self,s):
         result={k:s[k] for k in ('session_id','backend','browser','url','width','height','observation_id','cursor')}|{'title':s.get('title','')}
+        for key in ('parent_session_id','tab_limit_reached'):
+            if key in s: result[key]=s[key]
+        if s['backend']=='chrome-existing':
+            result.update(independent_input=False,shared_tab=True)
+            if s['epoch'] != self.owner_epoch():
+                result.update(url='',title='',observation_id=None,setup_status='authorization_expired')
         if s.get('setup_status'): result['setup_status']=s['setup_status']
         return result
     def credentials_validate(self,target):
         from .credentials import fail, origin
         s=self.sessions.get(target['session_id'])
         if s is None: fail('session_not_found')
+        if s['backend']=='chrome-existing': fail('credential_target_invalid')
         self.current(s,target['observation_id'])
         handle=s['handles'].get(target['password_handle'])
         if handle is None: fail('stale_observation')
@@ -475,7 +535,12 @@ class _Browsers:
             code=exc.code if isinstance(exc,RDCError) and exc.code in MESSAGES else 'credential_fill_failed'
             raise RDCError(code,MESSAGES[code]) from None
     def call(self,action,args):
+        if action in ('list','start','start_navigate_observe','close'):
+            self._sync_tabs()
         if action=='start': return self.start(args)
+        if action=='start_navigate_observe' and args.get('browser') in ('chrome-existing','chrome-new'):
+            from . import chrome_tabs
+            return chrome_tabs.attach(self,args['url'],MAX_SESSIONS,create=args['browser']=='chrome-new')
         if action=='start_navigate_observe':
             # Reject unsupported URLs before creating any browser process.
             url=args['url']
@@ -499,6 +564,9 @@ class _Browsers:
         if action=='list': return {'sessions':[self.info(s) for s in self.sessions.values()]}
         s=self.sessions.get(args['session_id'])
         if s is None: raise RDCError('session_not_found','Browser session does not exist in this daemon')
+        if s['backend']=='chrome-existing':
+            from . import chrome_tabs
+            return chrome_tabs.dispatch(self,s,action,args,OBSERVE_BODY)
         if action!='close' and s.get('setup_status')=='cleanup_required':
             raise RDCError('webdriver_cleanup_required','This driver session did not finish setup. Close it before starting a replacement.')
         if action=='observe': return self.observe(s)
@@ -507,7 +575,13 @@ class _Browsers:
             # serialized browser-owner thread. A failed observation must never
             # dispatch the mutation again; the cloud request ID stays authoritative.
             self.call(action.removesuffix('_observe'), args)
-            return self.observe(s)
+            try:
+                self._sync_tabs()
+                result=self.observe(s)
+            except Exception:
+                return {'ok':False,'failure_stage':'observation','action_dispatched':True,
+                        'retry_safe':False,'session_id':s['session_id'],'recover_with':'rdc_browser_list'}
+            return result
         if action=='screenshot': return self.snapshot(s['session_id'])
         if action=='close':
             self.destroy(s);self.sessions.pop(s['session_id']);return {'session_id':s['session_id'],'closed':True}
@@ -547,7 +621,14 @@ class _Browsers:
             # Only a successful source-bound pointer action produces a visible marker.
             s['cursor']={'x':args['x'],'y':args['y'],'visible':True}
         elif action=='keys':
-            parts=_key_parts(args['keys']);self.invalidate(s)
+            parts=_key_parts(args['keys'])
+            if s['backend']=='playwright' and args['keys'].lower() in ('meta+t','control+t'):
+                self._sync_tabs()
+                if len(self.sessions)>=MAX_SESSIONS:
+                    raise RDCError('session_limit','Close a tab before opening another.')
+                self.invalidate(s)
+                return self._track_tab(s,s['context'].new_page())
+            self.invalidate(s)
             if s['backend']=='playwright': s['page'].keyboard.press(args['keys'])
             else:
                 values=[KEYS.get(p,p) for p in parts]
@@ -564,7 +645,19 @@ class _Browsers:
                     if action=='click':
                         handle.scroll_into_view_if_needed(timeout=10000)
                         box = handle.bounding_box()
-                        handle.click(timeout=10000)
+                        opens_tab=handle.evaluate("e=>!!e.closest('a[target=_blank]')")
+                        if opens_tab:
+                            from playwright.sync_api import TimeoutError as PopupTimeout
+                            wait=s['page'].expect_popup(timeout=1000)
+                            clicked=False
+                            try:
+                                with wait:
+                                    handle.click(timeout=10000)
+                                    clicked=True
+                            except PopupTimeout:
+                                if not clicked: raise
+                        else:
+                            handle.click(timeout=10000)
                         if box:
                             s['cursor']={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2,'visible':True}
                         else:
@@ -697,6 +790,8 @@ class _Browsers:
         if session_id is None: session_id=next(iter(self.sessions),None)
         s=self.sessions.get(session_id)
         if s is None: raise RDCError('session_not_found','No active browser session. Start a session first.')
+        if s['backend']=='chrome-existing':
+            raise RDCError('screenshot_redaction_required','Shared Chrome tabs have no safe capture route.')
         if s.get('setup_status')=='cleanup_required':
             raise RDCError('webdriver_cleanup_required','This driver session did not finish setup. Close it before starting a replacement.')
         try:
@@ -752,11 +847,16 @@ class _Browsers:
     def wd(self,s,method,path,body=None):return self.http(method,'/session/'+urllib.parse.quote(s['driver_id'],safe='')+path,body)
     def destroy(self,s):
         self.invalidate(s)
-        if s['backend']=='playwright':s['instance'].close()
+        if s['backend']=='chrome-existing': return
+        if s['backend']=='playwright':
+            if any(page is not s['page'] and not page.is_closed() for page in s['context'].pages):
+                s['page'].close()
+            else: s['instance'].close()
         else:self.wd(s,'DELETE','')
     def close(self):
         for s in list(self.sessions.values()):
             try:self.destroy(s)
             except Exception:pass
+            self.sessions.pop(s['session_id'],None)
         self.sessions.clear()
         if self.playwright:self.playwright.stop();self.playwright=None

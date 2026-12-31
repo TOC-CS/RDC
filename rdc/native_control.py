@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 
-def authenticate_owner(duration_minutes):
+def authenticate_owner(duration_minutes, *, chrome=False):
     """Return true only after the OS authenticates the local owner."""
     if (sys.platform != 'darwin' or type(duration_minutes) is not int
             or not 15 <= duration_minutes <= 480):
@@ -31,7 +31,7 @@ def authenticate_owner(duration_minutes):
             if compiled.returncode != 0:
                 return False
             result = subprocess.run(
-                [str(executable), str(duration_minutes)], env=env,
+                [str(executable), str(duration_minutes)] + (["chrome"] if chrome else []), env=env,
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL, timeout=125, check=False)
             return result.returncode == 0

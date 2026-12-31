@@ -17,7 +17,7 @@ class InstallerTests(unittest.TestCase):
         for arch in ("arm64","x86_64"):
             name, digest = select("Darwin",arch,26)
             self.assertEqual(len(digest),64)
-            self.assertIn("0.1.0a16",name)
+            self.assertIn("0.1.0a21",name)
             with self.assertRaises(ValueError):
                 verify(b"incomplete",digest)
         verify(b"sample",hashlib.sha256(b"sample").hexdigest())
@@ -26,7 +26,7 @@ class InstallerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             home=Path(root)
             base=destination(home)
-            self.assertEqual(base,home/"RDC-Alpha16")
+            self.assertEqual(base,home/"RDC-Alpha21")
             base.mkdir()
             with self.assertRaises(FileExistsError):
                 destination(home)
@@ -40,7 +40,7 @@ class InstallerTests(unittest.TestCase):
                 destination(home)
 
     def test_local_settings(self):
-        server=local_config(Path("/Users/example/RDC-Alpha16"))["mcpServers"]["rdc"]
+        server=local_config(Path("/Users/example/RDC-Alpha21"))["mcpServers"]["rdc"]
         self.assertTrue(server["command"].endswith("/RDC.app/Contents/MacOS/RDC"))
         self.assertEqual(server["args"],["--stdio"])
 

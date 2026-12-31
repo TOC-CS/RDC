@@ -55,11 +55,14 @@ class Engine:
         self._native_control_epoch = 0
         self._native_control_authorizing = False
         self._native_control_closed = False
+        self._chrome_epoch = 0
+        self._chrome_deadline = 0.0
         self.activity = Activity()
         self._desktop_preview = None
         try:
             from .adapters import Adapters
             self.adapters = Adapters(settings)
+            self.adapters.owner_epoch = self._browser_owner_epoch
         except ModuleNotFoundError as exc:
             if exc.name != 'rdc.adapters':
                 raise
@@ -749,6 +752,51 @@ class Engine:
                        ('completed' if approve and result['ok'] else 'failed' if approve else 'rejected',json.dumps(result),request_id))
         return result
 
+    def _chrome_eligible(self):
+        return (self.settings.desktop_mode == 'shared' and self.settings.access_mode == 'full-host'
+                and self.settings.browser_backend == 'playwright' and self._native_control_eligible())
+
+    def _browser_owner_epoch(self):
+        with self._input_lock:
+            if self._chrome_deadline and self._chrome_eligible() and time.monotonic() < self._chrome_deadline:
+                return self._chrome_epoch
+            if self._chrome_deadline:
+                self._clear_chrome()
+            return None
+
+    def _clear_chrome(self):
+        self._chrome_deadline = 0.0
+        self._chrome_epoch += 1
+
+    def revoke_chrome(self):
+        with self._input_lock:
+            self._clear_chrome()
+            return {'ok':True, 'chrome_active':False}
+
+    def authorize_chrome(self, minutes):
+        # Local owner API only. This grant never enables desktop pointer or keys.
+        if type(minutes) is not int or not 15 <= minutes <= 480:
+            raise RDCError('invalid_arguments','Choose 15 to 480 minutes.')
+        with self._input_lock:
+            if not self._chrome_eligible():
+                raise RDCError('chrome_unavailable','A trusted shared Mac worker must be active.')
+            if self._native_control_authorizing:
+                raise RDCError('authorization_in_progress','Complete the current local authentication.')
+            epoch = self._chrome_epoch
+            self._native_control_authorizing = True
+        try:
+            from .native_control import authenticate_owner
+            accepted = authenticate_owner(minutes, chrome=True) is True
+        finally:
+            with self._input_lock:
+                self._native_control_authorizing = False
+        with self._input_lock:
+            if not accepted or epoch != self._chrome_epoch or not self._chrome_eligible():
+                raise RDCError('owner_authentication_failed','Chrome access was declined or revoked.')
+            self._chrome_epoch += 1
+            self._chrome_deadline = time.monotonic() + 60 * minutes
+            return {'ok':True,'chrome_active':True,'duration_minutes':minutes}
+
     def _native_control_eligible(self):
         return (not self._native_control_closed
                 and sys.platform == 'darwin'
@@ -771,6 +819,8 @@ class Engine:
                 self._clear_native_control()
             remaining = max(0.0, self._native_control_deadline - now)
             return {
+                'chrome_authorized': self._browser_owner_epoch() is not None,
+                'chrome_seconds': max(0,int(self._chrome_deadline - time.monotonic())),
                 'supported': sys.platform == 'darwin',
                 'eligible': eligible,
                 'active': eligible and remaining > 0,
@@ -836,6 +886,7 @@ class Engine:
         with self._input_lock:
             self.store.set('paused','true' if paused else 'false')
             if paused:
+                self._clear_chrome()
                 self._clear_native_control()
         return {'ok':True,'paused':paused,'message':'Already-admitted actions may finish. Running jobs continue; cancel them individually when needed.'}
 
@@ -866,6 +917,7 @@ class Engine:
     def close(self):
         with self._input_lock:
             self._native_control_closed = True
+            self._clear_chrome()
             self._clear_native_control()
         try:
             if self._desktop_preview is not None:

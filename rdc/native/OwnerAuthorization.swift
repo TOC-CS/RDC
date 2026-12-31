@@ -18,7 +18,8 @@ struct RDCAuthorization {
 
     @available(macOS 14.0, *)
     private static func authenticate() async -> Int32 {
-        guard CommandLine.arguments.count == 2 else {
+        let chrome = CommandLine.arguments.count == 3 && CommandLine.arguments[2] == "chrome"
+        guard CommandLine.arguments.count == 2 || chrome else {
             return EXIT_FAILURE
         }
 
@@ -30,7 +31,9 @@ struct RDCAuthorization {
             return EXIT_FAILURE
         }
 
-        let reason = "Authorize RDC mouse and keyboard control on this Mac for \(minutes) minutes."
+        let reason = chrome
+            ? "Allow RDC to read and interact with regular Chrome tabs on this Mac for \(minutes) minutes."
+            : "Authorize RDC mouse and keyboard control on this Mac for \(minutes) minutes."
         let context = LAContext()
         context.touchIDAuthenticationAllowableReuseDuration = 0
         defer {

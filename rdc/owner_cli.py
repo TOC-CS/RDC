@@ -9,7 +9,7 @@ from .cli import read_secret
 def owner_command(state, port, group, action, minutes=480, request_id=None):
     if not 1 <= port <= 65535:
         raise ValueError('port must be between 1 and 65535')
-    if action in ('authorize', 'approve') and not sys.stdin.isatty():
+    if action in ('authorize', 'authorize-chrome', 'approve') and not sys.stdin.isatty():
         raise ValueError('Start this explicit owner action in your local interactive terminal.')
     import httpx
     token = read_secret(Path(state) / 'owner-token')
@@ -33,6 +33,11 @@ def owner_command(state, port, group, action, minutes=480, request_id=None):
         if group == 'native-control':
             if action == 'status':
                 result = call('GET', '/api/native-control')
+            elif action == 'authorize-chrome':
+                print('Authenticate locally to allow signed-in Chrome tab control only.', flush=True)
+                result = call('POST', '/api/native-control/authorize-chrome', {'duration_minutes': minutes})
+            elif action == 'revoke-chrome':
+                result = call('POST', '/api/native-control/revoke-chrome', {})
             elif action == 'authorize':
                 if type(minutes) is not int or not 15 <= minutes <= 480:
                     raise ValueError('Choose 15 to 480 minutes.')

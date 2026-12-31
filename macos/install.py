@@ -13,24 +13,24 @@ from pathlib import Path
 from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
-RELEASE = "https://github.com/TOC-CS/RDC/releases/download/v0.1.0a16/"
+RELEASE = "https://github.com/TOC-CS/RDC/releases/download/v0.1.0a21/"
 BUILDS = {
-    "arm64": (26, "macosx_26_0_arm64", "bd13ba192a7db1d5e655465b08983671c12a09641f07718b00c82d8c3266e776"),
-    "x86_64": (12, "macosx_12_0_x86_64", "73191a1259462114e330748efd4c41e8bb4b4849cefe100850b7dcb46c0034be")
+    "arm64": (26, "macosx_26_0_arm64", "2ff62abe05b1d295cacec7952270f39f2b34bb282ca15675fd664d34d00d5993"),
+    "x86_64": (12, "macosx_12_0_x86_64", "fd5787f6507c6272a3f4a8bd8a0a8ab5fa89a652db130e18df23daedf8da820e")
 }
 
 def select(system, arch, major):
     if system != "Darwin" or arch not in BUILDS or major < BUILDS[arch][0]:
         raise ValueError("Use an Apple silicon Mac with macOS 26+ or an Intel Mac with macOS 12+.")
     _, tag, pin = BUILDS[arch]
-    return "rdc_agent_workspace-0.1.0a16-py3-none-" + tag + ".whl", pin
+    return "rdc_agent_workspace-0.1.0a21-py3-none-" + tag + ".whl", pin
 
 def verify(data, pin):
     if hashlib.sha256(data).hexdigest() != pin:
         raise ValueError("The RDC download did not match this release.")
 
 def destination(home):
-    base = home / "RDC-Alpha16"
+    base = home / "RDC-Alpha21"
     workspace = home / "RDC-Workspace"
     if base.exists() or base.is_symlink():
         raise FileExistsError("Existing RDC folder preserved at " + str(base))
@@ -100,7 +100,7 @@ def install(offline=None):
         icon(resources,scratch)
         info = dict(CFBundleExecutable="RDC",CFBundleName="RDC",CFBundleDisplayName="RDC",
                     CFBundleIdentifier="org.tocministries.equip.rdc.preview",
-                    CFBundleVersion="16",CFBundleShortVersionString="0.1.16",
+                    CFBundleVersion="21",CFBundleShortVersionString="0.1.21",
                     CFBundlePackageType="APPL",CFBundleIconFile="RDC",
                     LSMinimumSystemVersion=str(BUILDS[arch][0])+".0",NSHighResolutionCapable=True)
         (contents/"Info.plist").write_bytes(plistlib.dumps(info))

@@ -107,8 +107,8 @@ final class Desktop: NSObject, NSApplicationDelegate {
         status.textColor = ok ? .systemGreen : .systemOrange
         status.stringValue = ok ? "RDC is ready on this Mac" : "Local check incomplete"
         details.stringValue = ok
-            ? "Alpha 16 includes Core Connect. Your RDC-Workspace folder is available. Copy the settings to connect a local AI assistant."
-            : "Check your RDC-Workspace folder and keep the app in RDC-Alpha16. Run the local check again."
+            ? "Alpha 21 includes Core Connect. Your RDC-Workspace folder is available. Copy the settings to connect a local AI assistant."
+            : "Check your RDC-Workspace folder and keep the app in RDC-Alpha21. Run the local check again."
     }
     @objc func showFolder() {
         if (try? folder.resourceValues(forKeys:[.isSymbolicLinkKey]).isSymbolicLink) == false {

@@ -67,7 +67,7 @@ def parser():
         if name in ('native-control', 'owner-review'):
             action.add_argument('--port', type=int, default=8765)
             if name == 'native-control':
-                action.add_argument('action', choices=('status', 'authorize', 'revoke'))
+                action.add_argument('action', choices=('status', 'authorize', 'authorize-chrome', 'revoke-chrome', 'revoke'))
                 action.add_argument('--minutes', type=int, default=480)
             else:
                 action.add_argument('action', choices=('list', 'approve', 'deny', 'pause', 'resume'))

@@ -3,12 +3,12 @@
   <h1>RDC · Remote Desktop Commander</h1>
   <p><strong>TOC EQUIP</strong> by <strong>TOC Ministries</strong></p>
   <p>Ask your AI assistant to find files, organize projects and run tasks on your Mac.</p>
-  <p><a href="INSTALL.md"><strong>Get started</strong></a> · <a href="https://github.com/TOC-CS/RDC/releases/download/v0.1.0a16/RDC-Mac-Alpha16.zip"><strong>Download for Mac</strong></a> · <a href="INSTALL.md#connect-your-assistant"><strong>Connect an assistant</strong></a></p>
+  <p><a href="INSTALL.md"><strong>Get started</strong></a> · <a href="https://github.com/TOC-CS/RDC/releases/download/v0.1.0a21/RDC-Mac-Alpha21.zip"><strong>Download for Mac</strong></a> · <a href="INSTALL.md#connect-your-assistant"><strong>Connect an assistant</strong></a></p>
 </div>
 
 **One app for your Mac.** RDC includes Core Connect, the part that checks which computer should handle a task. You install RDC once. There is no separate Core Connect app to set up.
 
-This [Alpha 16 preview](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16) is for **Apple silicon and Intel Macs**. The installer chooses the right download for your Mac. Open RDC to check your workspace and copy the settings for your local AI assistant. ChatGPT access uses an existing private connection and depends on the tools enabled there.
+The [Alpha 21 preview](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a21) is for **Apple silicon and Intel Macs**. The installer chooses the right download for your Mac. Open RDC to check your workspace and copy the settings for your local AI assistant. ChatGPT access uses an existing private connection and depends on the tools enabled there.
 
 <p align="center"><img src="macos/RDC.jpg" alt="RDC on a Mac with Core Connect ready and buttons to open the workspace and copy assistant settings" width="598"></p>
 
@@ -27,6 +27,14 @@ RDC gives a compatible assistant access to the folders you select. The assistant
 | “Check the links on our website.” | Use an optional browser that runs separately from your usual tabs. |
 | “Run the build and show me the result.” | Start a command, keep its output and return to the same job later. |
 | “Show me what the app looks like on my test phone.” | View a test device after you configure a supported adapter and grant access. |
+
+## Browser tabs in Alpha 21
+
+Ask RDC to open a second tab, compare the two pages and leave the first one open. Each tab has its own session ID. A link that opens another tab appears in the session list. Closing the first tab leaves the second one available.
+
+On long discussion pages, RDC gives visible editors and menus priority. It reports when part of a page falls outside the scan. If a click goes through and the next observation fails, inspect the original thread before doing anything else. A click alone cannot confirm that a reply appeared.
+
+The [optional browser setup](INSTALL.md#browser-setup) uses an isolated profile. Signed-in Chrome control requires a separately configured, locally authorized Mac worker with the native tab selector. The local workspace installer keeps that access off.
 
 ## Keep track of a task
 
@@ -51,4 +59,4 @@ We measured each task 30 times on an Apple M4 Mac running macOS 26.6.2 with RDC 
 
 RDC is free to use. Your AI provider may charge for its service and may receive content that RDC reads for it.
 
-[Download RDC](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16) · [Permissions](SECURITY.md) · [Privacy policy](https://www.tribeofchristians.com/equip/apps/rdc/privacy/) · [Terms of use](https://www.tribeofchristians.com/equip/apps/rdc/terms/) · [MIT license](LICENSE)
+[Download RDC](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a21) · [Permissions](SECURITY.md) · [Privacy policy](https://www.tribeofchristians.com/equip/apps/rdc/privacy/) · [Terms of use](https://www.tribeofchristians.com/equip/apps/rdc/terms/) · [MIT license](LICENSE)

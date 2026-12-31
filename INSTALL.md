@@ -1,6 +1,6 @@
 # Set up RDC on your Mac
 
-**TOC EQUIP by TOC Ministries** · [Overview](README.md) · [Alpha 16 downloads](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16)
+**TOC EQUIP by TOC Ministries** · [Overview](README.md) · [Alpha 21 downloads](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a21)
 
 RDC includes Core Connect. The installer checks your Mac, downloads the matching package, verifies it and builds one app. It leaves your existing RDC connection in place.
 
@@ -11,17 +11,17 @@ RDC includes Core Connect. The installer checks your Mac, downloads the matching
 | Apple silicon | macOS 26 |
 | Intel | macOS 12 |
 
-This development preview needs Python 3.11 or newer, Apple's Command Line Tools for Xcode and an internet connection. We opened RDC and verified Core Connect on both an Apple M4 Mac and an Intel Mac running macOS 15.8.3. Both Macs used Python 3.14.
+This development preview needs Python 3.11 or newer, Apple's Command Line Tools for Xcode and an internet connection. The current browser changes were tested on Apple silicon. Intel packaging retains the prior native components. Physical Intel testing remains open.
 
 ## Install the app
 
 ### Download and run setup
 
-1. [Download the setup files](https://github.com/TOC-CS/RDC/releases/download/v0.1.0a16/RDC-Mac-Alpha16.zip) and open the ZIP in Downloads. Leave the folder named **RDC-Mac-Alpha16**.
+1. [Download the setup files](https://github.com/TOC-CS/RDC/releases/download/v0.1.0a21/RDC-Mac-Alpha21.zip) and open the ZIP in Downloads. Leave the folder named **RDC-Mac-Alpha21**.
 2. Open Terminal. Paste these two lines and press Return.
 
 ```sh
-cd "$HOME/Downloads/RDC-Mac-Alpha16" &&
+cd "$HOME/Downloads/RDC-Mac-Alpha21" &&
 python3 macos/install.py
 ```
 
@@ -29,9 +29,23 @@ If you have several Python versions, use `python3.14` in place of `python3`. The
 
 ### Open RDC
 
-In Finder, choose **Go**, then **Home**. Open **RDC-Alpha16** and double-click **RDC**. Keep the app in this folder.
+In Finder, choose **Go**, then **Home**. Open **RDC-Alpha21** and double-click **RDC**. Keep the app in this folder.
 
 When you see **RDC is ready on this Mac**, choose **Open workspace**. Put a sample file called `hello.txt` in that folder. If you already have a folder named **RDC-Workspace** in your home folder, review its contents before connecting an assistant.
+
+## Browser setup
+
+For a dedicated Chromium session, install the browser extra in the app runtime and download the Chromium headless shell. On a compatible Mac, run the following after setup.
+
+```sh
+runtime="$HOME/RDC-Alpha21/RDC.app/Contents/Resources/runtime/bin/python"
+"$runtime" -IB -m pip install "playwright>=1.55,<2" &&
+"$runtime" -IB -m playwright install chromium --only-shell
+```
+
+Start a browser session, observe the intended page, and send `Meta+t` or `Control+t` with the current observation ID. Use the new session ID to navigate the second tab. Check the list for popups. Tabs within that context share the site session. An independent browser start creates a fresh context.
+
+The workspace installer uses local standard input and output. Existing Chrome tabs require the paired macOS service, the native Rust selector and a time-limited owner grant. They remain unavailable in the workspace profile. Keep passwords, cookies and private profile files on the device.
 
 ## Connect your assistant
 
@@ -51,6 +65,6 @@ Browser tasks require a supported browser. Interacting with a phone screen requi
 
 ## For developers
 
-The [Mac installer](macos/) selects one [release package](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a16). The files ending in `.whl` contain the desktop runtime, the compiled Rust Core Connect component and device controls. For an existing Python environment, choose `arm64` for Apple silicon or `x86_64` for Intel and check the file against **SHA256SUMS**. The installer checks this automatically.
+The [Mac installer](macos/) selects one [release package](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a21). The files ending in `.whl` contain the desktop runtime, the compiled Rust Core Connect component and device controls. For an existing Python environment, choose `arm64` for Apple silicon or `x86_64` for Intel and check the file against **SHA256SUMS**. The installer checks this automatically.
 
 The [desktop source](rdc/) and [tests](tests/) show how to follow tasks on the same computer. Read [Permissions and privacy](SECURITY.md) before allowing commands or screen input.

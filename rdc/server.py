@@ -195,7 +195,8 @@ def create_app(engine, agent_token: str, owner_token: str):
     async def api(request: Request):
         try:
             if request.url.path in ('/api/native-control', '/api/native-control/authorize',
-                                     '/api/native-control/revoke'):
+                                     '/api/native-control/authorize-chrome',
+                                     '/api/native-control/revoke-chrome','/api/native-control/revoke'):
                 # The existing Boundary has already required the distinct owner
                 # bearer. The native consent endpoint is also local-client only.
                 try:
@@ -207,6 +208,12 @@ def create_app(engine, agent_token: str, owner_token: str):
                 if request.url.path == '/api/native-control':
                     result = {'ok': True, 'native_control_session':
                               await anyio.to_thread.run_sync(engine.native_control_status)}
+                elif request.url.path.endswith('/authorize-chrome'):
+                    value = await body(request, ('duration_minutes',))
+                    result = await anyio.to_thread.run_sync(engine.authorize_chrome, value['duration_minutes'])
+                elif request.url.path.endswith('/revoke-chrome'):
+                    await body(request, ())
+                    result = await anyio.to_thread.run_sync(engine.revoke_chrome)
                 elif request.url.path.endswith('/authorize'):
                     value = await body(request, ('duration_minutes',))
                     result = await anyio.to_thread.run_sync(
@@ -282,6 +289,8 @@ def create_app(engine, agent_token: str, owner_token: str):
     routes = [Route('/', retired_dashboard, methods=['GET']),
               Route('/api/native-control', api, methods=['GET']),
               Route('/api/native-control/authorize', api, methods=['POST']),
+              Route('/api/native-control/authorize-chrome', api, methods=['POST']),
+              Route('/api/native-control/revoke-chrome', api, methods=['POST']),
               Route('/api/native-control/revoke', api, methods=['POST']),
               Route('/api/status', api), Route('/api/call', api, methods=['POST']),
               Route('/api/credentials', api),
