@@ -2,13 +2,21 @@
   <img src="rdc/assets/rdc-logo.png" width="132" alt="RDC">
   <h1>RDC · Remote Desktop Commander</h1>
   <p><strong>TOC EQUIP</strong> by <strong>TOC Ministries</strong></p>
-  <p>Ask your AI assistant to find files, organize projects and run tasks on your Mac.</p>
-  <p><a href="INSTALL.md"><strong>Get started</strong></a> · <a href="https://github.com/TOC-CS/RDC/releases/download/v0.1.0a21/RDC-Mac-Alpha21.zip"><strong>Download for Mac</strong></a> · <a href="INSTALL.md#connect-your-assistant"><strong>Connect an assistant</strong></a></p>
+  <p>Open browser tabs in ChatGPT or connect an assistant to your Mac for files and commands.</p>
+  <p><a href="browser/"><strong>Use in ChatGPT</strong></a> · <a href="INSTALL.md"><strong>Set up a Mac</strong></a> · <a href="https://github.com/TOC-CS/RDC/releases/download/v0.1.0a21/RDC-Mac-Alpha21.zip"><strong>Download for Mac</strong></a> · <a href="INSTALL.md#connect-your-assistant"><strong>Connect an assistant</strong></a></p>
 </div>
 
-**One app for your Mac.** RDC includes Core Connect, the part that checks which computer should handle a task. You install RDC once. There is no separate Core Connect app to set up.
+## Browse in ChatGPT
 
-The [Alpha 21 preview](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a21) is for **Apple silicon and Intel Macs**. The installer chooses the right download for your Mac. Open RDC to check your workspace and copy the settings for your local AI assistant. ChatGPT access uses an existing private connection and depends on the tools enabled there.
+If you have the RDC plugin in ChatGPT, ask it to open a new tab or check a page. It uses the browser available in your ChatGPT session. **You can browse without installing RDC on your desktop.** Existing signed-in tabs require a connected browser with access to those tabs.
+
+[See how RDC selects a tab, handles a busy page and checks a reply](browser/).
+
+## Optional Mac workspace
+
+For work on your computer, RDC includes Core Connect. It checks which computer should handle a task. One installation covers both.
+
+The [Alpha 21 preview](https://github.com/TOC-CS/RDC/releases/tag/v0.1.0a21) is for **Apple silicon and Intel Macs**. The installer chooses the right download for your Mac. Open RDC to check your workspace and copy the settings for your local AI assistant. ChatGPT tasks on a specific computer use a private connection to that device.
 
 <p align="center"><img src="macos/RDC.jpg" alt="RDC on a Mac with Core Connect ready and buttons to open the workspace and copy assistant settings" width="598"></p>
 
@@ -28,13 +36,13 @@ RDC gives a compatible assistant access to the folders you select. The assistant
 | “Run the build and show me the result.” | Start a command, keep its output and return to the same job later. |
 | “Show me what the app looks like on my test phone.” | View a test device after you configure a supported adapter and grant access. |
 
-## Browser tabs in Alpha 21
+## Browser tabs in the Mac workspace
 
 Ask RDC to open a second tab, compare the two pages and leave the first one open. Each tab has its own session ID. A link that opens another tab appears in the session list. Closing the first tab leaves the second one available.
 
 On long discussion pages, RDC gives visible editors and menus priority. It reports when part of a page falls outside the scan. If a click goes through and the next observation fails, inspect the original thread before doing anything else. A click alone cannot confirm that a reply appeared.
 
-The [optional browser setup](INSTALL.md#browser-setup) uses an isolated profile. Signed-in Chrome control requires a separately configured, locally authorized Mac worker with the native tab selector. The local workspace installer keeps that access off.
+The [optional browser setup](INSTALL.md#browser-setup) uses an isolated profile. The optional native Mac route for signed-in Chrome requires a separately configured, locally authorized Mac worker with the native tab selector. The local workspace installer keeps that access off.
 
 ## Keep track of a task
 
@@ -51,7 +59,7 @@ We measured each task 30 times on an Apple M4 Mac running macOS 26.6.2 with RDC 
 
 [Watch the 53-second Mac walkthrough](https://www.tribeofchristians.com/equip/apps/rdc/walkthrough.mp4) to see RDC read a recording schedule and find a line in project notes.
 
-## Try it
+## Try the Mac workspace
 
 1. [Install RDC](INSTALL.md), open the workspace and add a few sample files.
 2. Connect your assistant and ask it to list the files in that folder.

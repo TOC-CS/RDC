@@ -1,6 +1,12 @@
 # Permissions and privacy
 
-RDC runs as the computer user who starts it. Begin with a folder containing only the files you want your assistant to use.
+## ChatGPT browser access
+
+The [browser workflow](browser/) uses the browser authorized in ChatGPT. Verify the active account before acting on a page. Keep signed-in profiles and cookies in their original browser. If a tab is busy or a result is uncertain, protect drafts and verify the original outcome before doing more work. A separate inspection tab has no posting controls in the RDC helper.
+
+## Optional desktop access
+
+The Mac worker runs as the computer user who starts it. Begin with a folder containing only the files you want your assistant to use.
 
 - Review requested changes before approving them. Command execution starts disabled. If you enable it, a command can access anything your operating system account allows, including files outside the selected folder.
 - Keep private connection details, local configuration and approval records on your device. Do not post them in issues, screenshots or logs.
